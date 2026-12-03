@@ -20,6 +20,9 @@ import { AddMembersPage } from '../features/groups/AddMembersPage'
 import { ExpenseFormPage } from '../features/expenses/ExpenseFormPage'
 import { ExpenseDetailPage } from '../features/expenses/ExpenseDetailPage'
 import { ActivityPage } from '../pages/ActivityPage'
+import { FriendBalancePage } from '../features/debts/FriendBalancePage'
+import { LoanFormPage } from '../features/debts/LoanFormPage'
+import { SettleUpPage } from '../features/debts/SettleUpPage'
 import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
 import { LanguagePage } from '../features/settings/LanguagePage'
 import { CurrencyPage } from '../features/settings/CurrencyPage'
@@ -59,6 +62,9 @@ export const router = createBrowserRouter([
               { path: '/profile', element: <ProfilePage /> },
               { path: '/profile/edit', element: <EditProfilePage /> },
               { path: '/friends', element: <FriendsPage /> },
+              { path: '/people/:id', element: <FriendBalancePage /> },
+              { path: '/loans/new', element: <LoanFormPage /> },
+              { path: '/settle', element: <SettleUpPage /> },
               { path: '/settings/password', element: <ChangePasswordPage /> },
               { path: '/settings/language', element: <LanguagePage /> },
               { path: '/settings/currency', element: <CurrencyPage /> },

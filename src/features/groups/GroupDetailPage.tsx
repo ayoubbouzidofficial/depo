@@ -10,6 +10,7 @@ import { FullScreenSpinner } from '../../components/ui/Spinner'
 import { FormError } from '../auth/AuthLayout'
 import { useUserId } from '../auth/useAuth'
 import { ExpenseList } from '../expenses/ExpenseList'
+import { GroupBalances } from '../debts/GroupBalances'
 import { useDeleteGroup, useGroup, useRemoveMember, useRenameGroup, type Group } from './api'
 
 export function GroupDetailPage() {
@@ -69,6 +70,8 @@ export function GroupDetailPage() {
           <UserPlus size={18} /> {t('groups.addMembers')}
         </Link>
       </div>
+
+      <GroupBalances group={group} />
 
       <section>
         <div className="flex items-center justify-between px-1 pb-2">

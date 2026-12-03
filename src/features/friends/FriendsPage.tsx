@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, Clock, Search, UserMinus, UserPlus, Users, X } from 'lucide-react'
 import { Avatar } from '../../components/ui/Avatar'
@@ -44,9 +45,9 @@ export function FriendsPage() {
 }
 
 /** A person row: photo, name, @username, and buttons on the end side. */
-function PersonRow({ person, children }: { person: PublicProfile; children?: ReactNode }) {
-  return (
-    <div className="flex min-h-16 items-center gap-3 px-4 py-2.5">
+function PersonRow({ person, children, to }: { person: PublicProfile; children?: ReactNode; to?: string }) {
+  const who = (
+    <>
       <Avatar url={person.avatar_url} name={person.full_name || person.username} size={42} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[15px] font-medium">{person.full_name || person.username}</p>
@@ -54,6 +55,17 @@ function PersonRow({ person, children }: { person: PublicProfile; children?: Rea
           @{person.username}
         </p>
       </div>
+    </>
+  )
+  return (
+    <div className="flex min-h-16 items-center gap-3 px-4 py-2.5">
+      {to ? (
+        <Link to={to} className="flex min-w-0 flex-1 items-center gap-3">
+          {who}
+        </Link>
+      ) : (
+        who
+      )}
       <div className="flex shrink-0 items-center gap-2">{children}</div>
     </div>
   )
@@ -198,7 +210,7 @@ function FriendLists() {
       {friends.length > 0 ? (
         <ListSection title={`${t('friends.list')} · ${friends.length}`}>
           {friends.map((f) => (
-            <PersonRow key={f.id} person={f.other}>
+            <PersonRow key={f.id} person={f.other} to={`/people/${f.other.id}`}>
               <SmallButton variant="icon" label={t('friends.remove')} onClick={() => unfriend(f)} disabled={busy}>
                 <UserMinus size={16} />
               </SmallButton>

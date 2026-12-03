@@ -1,15 +1,18 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowDownLeft, ArrowUpRight, Plus, UserPlus } from 'lucide-react'
-import { Card } from '../components/ui/Card'
+import { formatMoney } from '../lib/money'
+import { HomeBalances } from '../features/debts/HomeBalances'
+import { useMyBalances } from '../features/debts/api'
 import { Avatar } from '../components/ui/Avatar'
 import { CountBadge } from '../components/ui/Badge'
 import { useMyProfile } from '../features/profile/api'
 import { useIncomingCount } from '../features/friends/api'
 
 export function HomePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { data: profile } = useMyProfile()
+  const balances = useMyBalances()
   const incoming = useIncomingCount()
   const firstName = profile?.full_name.split(' ')[0] || profile?.username
   const currency = profile?.main_currency ?? 'DZD'
@@ -36,21 +39,21 @@ export function HomePage() {
 
       <section className="rounded-3xl bg-accent p-6 text-white">
         <p className="text-sm text-white/75">{t('home.totalBalance')}</p>
-        <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">
-          0.00 <span dir="ltr">{currency}</span>
+        <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums" dir="ltr">
+          {formatMoney(balances.owedToMe - balances.iOwe, currency, i18n.language)}
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
           <div className="rounded-2xl bg-white/12 p-3">
             <div className="flex items-center gap-1.5 text-white/75">
               <ArrowDownLeft size={16} className="rtl:-scale-x-100" /> {t('home.owed')}
             </div>
-            <p className="mt-1 font-semibold tabular-nums">0.00</p>
+            <p className="mt-1 font-semibold tabular-nums" dir="ltr">{formatMoney(balances.owedToMe, currency, i18n.language)}</p>
           </div>
           <div className="rounded-2xl bg-white/12 p-3">
             <div className="flex items-center gap-1.5 text-white/75">
               <ArrowUpRight size={16} className="rtl:-scale-x-100" /> {t('home.owe')}
             </div>
-            <p className="mt-1 font-semibold tabular-nums">0.00</p>
+            <p className="mt-1 font-semibold tabular-nums" dir="ltr">{formatMoney(balances.iOwe, currency, i18n.language)}</p>
           </div>
         </div>
       </section>
@@ -62,10 +65,7 @@ export function HomePage() {
         <Plus size={18} /> {t('home.addExpense')}
       </Link>
 
-      <Card>
-        <h2 className="font-semibold">{t('home.recent')}</h2>
-        <p className="mt-2 text-sm text-muted">{t('home.recentEmpty')}</p>
-      </Card>
+      <HomeBalances />
     </div>
   )
 }

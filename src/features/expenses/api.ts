@@ -98,6 +98,7 @@ function useInvalidateExpenses() {
   return () => {
     qc.invalidateQueries({ queryKey: ['expenses'] })
     qc.invalidateQueries({ queryKey: ['expense'] })
+    qc.invalidateQueries({ queryKey: ['ledger'] })
   }
 }
 

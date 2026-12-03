@@ -4,6 +4,7 @@ import { useFriendshipsRealtime } from '../features/friends/api'
 import { useChatRealtime } from '../features/chat/api'
 import { useGroupsRealtime } from '../features/groups/api'
 import { useExpensesRealtime } from '../features/expenses/api'
+import { useDebtsRealtime } from '../features/debts/api'
 
 /** Wraps every logged-in screen (with or without the tab bar): settings sync + live updates. */
 export function AuthedRoot() {
@@ -11,6 +12,7 @@ export function AuthedRoot() {
   useChatRealtime()
   useGroupsRealtime()
   useExpensesRealtime()
+  useDebtsRealtime()
   return (
     <>
       <ProfileSync />
