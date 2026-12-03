@@ -202,7 +202,13 @@
     "addedBy": "Aggiunta da {{name}}",
     "empty": "Ancora nessuna spesa",
     "emptyHint": "Aggiungi la prima spesa per iniziare a dividere.",
-    "noContext": "Crea un gruppo o aggiungi un amico prima di condividere una spesa."
+    "noContext": "Crea un gruppo o aggiungi un amico prima di condividere una spesa.",
+    "splitCount_one": "Diviso tra {{count}} persona",
+    "splitCount_other": "Diviso tra {{count}} persone",
+    "selectAll": "Seleziona tutti",
+    "payerTag": "ha pagato",
+    "onlyOne": "Solo {{name}} è selezionato, quindi dovrà l'intero importo ({{amount}}). Seleziona tutti quelli che condividono la spesa.",
+    "onlyPayer": "È selezionato solo chi ha pagato, quindi nessuno deve niente. Seleziona tutti quelli che condividono la spesa."
   },
   "categories": {
     "food": "Cibo e bevande",

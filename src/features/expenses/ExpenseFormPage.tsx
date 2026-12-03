@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown, TriangleAlert } from 'lucide-react'
 import { Avatar } from '../../components/ui/Avatar'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
@@ -190,9 +190,25 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
   )
   const [submitted, setSubmitted] = useState(false)
 
+  // The payer is always listed first in the split, so it's obvious whether they're included
+  const ordered = useMemo(
+    () => [...people].sort((a, b) => (a.id === paidBy ? -1 : b.id === paidBy ? 1 : 0)),
+    [people, paidBy],
+  )
+
   const amount = parseAmount(amountText)
-  const split = computeSplit({ amount, currency, type, people: ids, included, percents, exacts })
+  const split = computeSplit({ amount, currency, type, people: ordered.map((p) => p.id), included, percents, exacts })
   const name = (p: PublicProfile) => (p.id === uid ? t('expenses.you') : p.full_name || p.username)
+
+  // Who is actually in the split right now (for the count and the "only 1 person" warning)
+  const selectedIds = type === 'equal' ? ordered.filter((p) => included.has(p.id)).map((p) => p.id) : split.shares.map((s) => s.user_id)
+  const onlyPerson = selectedIds.length === 1 ? ordered.find((p) => p.id === selectedIds[0]) : undefined
+  const allTicked = ordered.every((p) => included.has(p.id))
+
+  function changePayer(id: string) {
+    setPaidBy(id)
+    setIncluded((s) => new Set(s).add(id)) // the new payer usually shares the cost too
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -297,7 +313,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
             {t('expenses.paidBy')}
           </label>
           <div className="relative">
-            <select id="paidBy" value={paidBy} onChange={(e) => setPaidBy(e.target.value)} className={`${fieldCls} appearance-none pe-9`}>
+            <select id="paidBy" value={paidBy} onChange={(e) => changePayer(e.target.value)} className={`${fieldCls} appearance-none pe-9`}>
               {people.map((p) => (
                 <option key={p.id} value={p.id}>
                   {name(p)}
@@ -326,8 +342,28 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
           ))}
         </div>
 
+        <div className="mb-2 flex items-center justify-between px-1 text-[13px]">
+          <span className="text-muted">{t('expenses.splitCount', { count: selectedIds.length })}</span>
+          {type === 'equal' && !allTicked && (
+            <button type="button" onClick={() => setIncluded(new Set(ids))} className="font-medium text-accent">
+              {t('expenses.selectAll')}
+            </button>
+          )}
+        </div>
+
+        {onlyPerson && amount !== null && amount > 0 && (
+          <p role="status" className="mb-3 flex gap-2 rounded-xl bg-amber-500/10 px-3.5 py-3 text-sm text-amber-700 dark:text-amber-300">
+            <TriangleAlert size={18} className="mt-px shrink-0" />
+            <span>
+              {onlyPerson.id === paidBy
+                ? t('expenses.onlyPayer')
+                : t('expenses.onlyOne', { name: name(onlyPerson), amount: formatMoney(amount, currency, lang) })}
+            </span>
+          </p>
+        )}
+
         <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
-          {people.map((p) => {
+          {ordered.map((p) => {
             const share = split.byPerson[p.id]
             const shareText = share !== undefined ? formatMoney(share, currency, lang) : formatMoney(0, currency, lang)
             return (
@@ -354,7 +390,14 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
                   </button>
                 ) : null}
                 <Avatar url={p.avatar_url} name={p.full_name || p.username} size={34} />
-                <span className="min-w-0 flex-1 truncate text-[15px]">{name(p)}</span>
+                <span className="flex min-w-0 flex-1 items-center gap-2">
+                  <span className="truncate text-[15px]">{name(p)}</span>
+                  {p.id === paidBy && (
+                    <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent">
+                      {t('expenses.payerTag')}
+                    </span>
+                  )}
+                </span>
 
                 {type === 'equal' && (
                   <span className={`text-sm tabular-nums ${included.has(p.id) ? '' : 'text-muted'}`} dir="ltr">

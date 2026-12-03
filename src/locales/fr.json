@@ -202,7 +202,13 @@
     "addedBy": "Ajoutée par {{name}}",
     "empty": "Aucune dépense",
     "emptyHint": "Ajoutez la première dépense pour commencer à partager.",
-    "noContext": "Créez un groupe ou ajoutez un ami d'abord pour partager une dépense."
+    "noContext": "Créez un groupe ou ajoutez un ami d'abord pour partager une dépense.",
+    "splitCount_one": "Partagée entre {{count}} personne",
+    "splitCount_other": "Partagée entre {{count}} personnes",
+    "selectAll": "Tout sélectionner",
+    "payerTag": "a payé",
+    "onlyOne": "Seul(e) {{name}} est sélectionné(e) et devra donc la totalité ({{amount}}). Cochez tous ceux qui partagent cette dépense.",
+    "onlyPayer": "Seul le payeur est sélectionné, donc personne ne doit rien. Cochez tous ceux qui partagent cette dépense."
   },
   "categories": {
     "food": "Repas & boissons",

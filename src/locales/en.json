@@ -202,7 +202,13 @@
     "addedBy": "Added by {{name}}",
     "empty": "No expenses yet",
     "emptyHint": "Add the first expense to start splitting.",
-    "noContext": "Create a group or add a friend first to share an expense."
+    "noContext": "Create a group or add a friend first to share an expense.",
+    "splitCount_one": "Split between {{count}} person",
+    "splitCount_other": "Split between {{count}} people",
+    "selectAll": "Select all",
+    "payerTag": "paid",
+    "onlyOne": "Only {{name}} is selected, so they will owe the full {{amount}}. Tick everyone who shares this expense.",
+    "onlyPayer": "Only the payer is selected, so nobody owes anything. Tick everyone who shares this expense."
   },
   "categories": {
     "food": "Food & drinks",
