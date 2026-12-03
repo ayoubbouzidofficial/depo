@@ -106,5 +106,21 @@
     "noResults": "Aucun utilisateur trouvé",
     "minChars": "Tapez au moins 2 caractères",
     "open": "Amis"
+  },
+  "chat": {
+    "title": "Messages",
+    "newChat": "Nouvelle discussion",
+    "startChat": "Démarrer une discussion",
+    "empty": "Aucune discussion",
+    "emptyHint": "Démarrez une discussion avec l'un de vos amis.",
+    "noFriends": "Ajoutez d'abord des amis pour discuter avec eux.",
+    "placeholder": "Message",
+    "send": "Envoyer",
+    "you": "Vous",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "loadOlder": "Charger les messages précédents",
+    "noMessages": "Pas encore de messages. Dites bonjour !",
+    "groupFallback": "Groupe"
   }
 }

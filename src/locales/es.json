@@ -106,5 +106,21 @@
     "noResults": "No se encontraron usuarios",
     "minChars": "Escribe al menos 2 caracteres",
     "open": "Amigos"
+  },
+  "chat": {
+    "title": "Chat",
+    "newChat": "Nuevo chat",
+    "startChat": "Iniciar un chat",
+    "empty": "Aún no hay conversaciones",
+    "emptyHint": "Inicia un chat con uno de tus amigos.",
+    "noFriends": "Primero añade amigos para chatear con ellos.",
+    "placeholder": "Mensaje",
+    "send": "Enviar",
+    "you": "Tú",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "loadOlder": "Cargar mensajes anteriores",
+    "noMessages": "Aún no hay mensajes. ¡Saluda!",
+    "groupFallback": "Grupo"
   }
 }

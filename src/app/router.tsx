@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppShell } from './AppShell'
+import { AuthedRoot } from './AuthedRoot'
 import { HomePage } from '../pages/HomePage'
 import { PlaceholderPage } from '../pages/PlaceholderPage'
 import { RequireAuth, PublicOnly } from '../features/auth/guards'
@@ -10,6 +11,9 @@ import { ResetPasswordPage } from '../features/auth/ResetPasswordPage'
 import { ProfilePage } from '../features/profile/ProfilePage'
 import { EditProfilePage } from '../features/profile/EditProfilePage'
 import { FriendsPage } from '../features/friends/FriendsPage'
+import { ChatListPage } from '../features/chat/ChatListPage'
+import { NewChatPage } from '../features/chat/NewChatPage'
+import { ChatRoomPage } from '../features/chat/ChatRoomPage'
 import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
 import { LanguagePage } from '../features/settings/LanguagePage'
 import { CurrencyPage } from '../features/settings/CurrencyPage'
@@ -29,19 +33,28 @@ export const router = createBrowserRouter([
     element: <RequireAuth />,
     children: [
       {
-        element: <AppShell />,
+        element: <AuthedRoot />,
         children: [
-          { path: '/', element: <HomePage /> },
-          { path: '/groups', element: <PlaceholderPage titleKey="tabs.groups" /> },
-          { path: '/chat', element: <PlaceholderPage titleKey="tabs.chat" /> },
-          { path: '/activity', element: <PlaceholderPage titleKey="tabs.activity" /> },
-          { path: '/profile', element: <ProfilePage /> },
-          { path: '/profile/edit', element: <EditProfilePage /> },
-          { path: '/friends', element: <FriendsPage /> },
-          { path: '/settings/password', element: <ChangePasswordPage /> },
-          { path: '/settings/language', element: <LanguagePage /> },
-          { path: '/settings/currency', element: <CurrencyPage /> },
-          { path: '/settings/delete', element: <DeleteAccountPage /> },
+          {
+            // Screens with the bottom tab bar
+            element: <AppShell />,
+            children: [
+              { path: '/', element: <HomePage /> },
+              { path: '/groups', element: <PlaceholderPage titleKey="tabs.groups" /> },
+              { path: '/chat', element: <ChatListPage /> },
+              { path: '/chat/new', element: <NewChatPage /> },
+              { path: '/activity', element: <PlaceholderPage titleKey="tabs.activity" /> },
+              { path: '/profile', element: <ProfilePage /> },
+              { path: '/profile/edit', element: <EditProfilePage /> },
+              { path: '/friends', element: <FriendsPage /> },
+              { path: '/settings/password', element: <ChangePasswordPage /> },
+              { path: '/settings/language', element: <LanguagePage /> },
+              { path: '/settings/currency', element: <CurrencyPage /> },
+              { path: '/settings/delete', element: <DeleteAccountPage /> },
+            ],
+          },
+          // Full-screen chat (no tab bar)
+          { path: '/chat/:id', element: <ChatRoomPage /> },
         ],
       },
     ],

@@ -106,5 +106,21 @@
     "noResults": "No users found",
     "minChars": "Type at least 2 characters",
     "open": "Friends"
+  },
+  "chat": {
+    "title": "Chat",
+    "newChat": "New chat",
+    "startChat": "Start a chat",
+    "empty": "No conversations yet",
+    "emptyHint": "Start a chat with one of your friends.",
+    "noFriends": "Add friends first to chat with them.",
+    "placeholder": "Message",
+    "send": "Send",
+    "you": "You",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "loadOlder": "Load earlier messages",
+    "noMessages": "No messages yet. Say hi!",
+    "groupFallback": "Group"
   }
 }
