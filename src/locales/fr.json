@@ -122,5 +122,14 @@
     "loadOlder": "Charger les messages précédents",
     "noMessages": "Pas encore de messages. Dites bonjour !",
     "groupFallback": "Groupe"
+  },
+  "crop": {
+    "title": "Ajuster la photo",
+    "hint": "Faites glisser pour déplacer · pincez ou utilisez le curseur pour zoomer",
+    "zoom": "Zoom",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "cancel": "Annuler",
+    "use": "Utiliser la photo"
   }
 }

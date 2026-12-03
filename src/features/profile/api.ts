@@ -46,15 +46,32 @@ export function useUpdateProfile() {
   })
 }
 
-/** Crops the photo to a square, shrinks it to 256×256 JPEG, uploads it and returns its public URL. */
-export async function uploadAvatar(userId: string, file: File): Promise<string> {
-  const bitmap = await createImageBitmap(file)
+/** The part of the photo to keep, in pixels of the original image (from the cropper). */
+export interface CropArea {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+const AVATAR_SIZE = 512
+
+/**
+ * Cuts `area` out of the photo (or the centre square if no area), resizes it to 512×512,
+ * compresses it as JPEG, uploads it and returns its public URL.
+ */
+export async function uploadAvatar(userId: string, file: File, area?: CropArea): Promise<string> {
+  const bitmap = await createImageBitmap(file) // respects the phone's photo rotation (EXIF)
   const side = Math.min(bitmap.width, bitmap.height)
+  const src = area ?? { x: (bitmap.width - side) / 2, y: (bitmap.height - side) / 2, width: side, height: side }
+
   const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 256
-  canvas
-    .getContext('2d')!
-    .drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, 256, 256)
+  canvas.width = canvas.height = AVATAR_SIZE
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = '#ffffff' // transparent PNGs get a white background instead of black
+  ctx.fillRect(0, 0, AVATAR_SIZE, AVATAR_SIZE)
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(bitmap, src.x, src.y, src.width, src.height, 0, 0, AVATAR_SIZE, AVATAR_SIZE)
   bitmap.close()
 
   const blob = await new Promise<Blob>((resolve, reject) =>

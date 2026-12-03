@@ -13,7 +13,8 @@ import { ListRow, ListSection } from '../../components/ui/List'
 import { FullScreenSpinner } from '../../components/ui/Spinner'
 import { FormError } from '../auth/AuthLayout'
 import { useAuth } from '../auth/useAuth'
-import { uploadAvatar, useMyProfile, useUpdateProfile, type Profile } from './api'
+import { uploadAvatar, useMyProfile, useUpdateProfile, type CropArea, type Profile } from './api'
+import { AvatarCropper } from './AvatarCropper'
 
 const themeOptions: { mode: ThemeMode; icon: typeof Sun }[] = [
   { mode: 'light', icon: Sun },
@@ -98,20 +99,34 @@ function ProfileHeader({ profile }: { profile: Profile }) {
   const fileInput = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string>()
+  // The picked photo + a temporary local URL to preview it. While set, the cropper is shown.
+  const [picked, setPicked] = useState<{ file: File; url: string }>()
 
-  async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+  function closeCropper() {
+    if (picked) URL.revokeObjectURL(picked.url) // free the preview's memory
+    setPicked(undefined)
+  }
+
+  function onPick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     e.target.value = '' // allow picking the same file again
     if (!file) return
+    setUploadError(undefined)
+    setPicked({ file, url: URL.createObjectURL(file) })
+  }
+
+  async function onCropConfirm(area: CropArea) {
+    if (!picked) return
     setUploading(true)
     setUploadError(undefined)
     try {
-      const url = await uploadAvatar(profile.id, file)
+      const url = await uploadAvatar(profile.id, picked.file, area)
       await update.mutateAsync({ avatar_url: url })
     } catch {
       setUploadError('errors.uploadFailed')
     } finally {
       setUploading(false)
+      closeCropper()
     }
   }
 
@@ -129,6 +144,9 @@ function ProfileHeader({ profile }: { profile: Profile }) {
         </span>
       </button>
       <input ref={fileInput} type="file" accept="image/*" hidden onChange={onPick} />
+      {picked && (
+        <AvatarCropper src={picked.url} busy={uploading} onCancel={closeCropper} onConfirm={onCropConfirm} />
+      )}
       <div className="min-w-0">
         <p className="truncate text-lg font-semibold">{profile.full_name || profile.username}</p>
         <p className="truncate text-sm text-muted" dir="ltr">@{profile.username}</p>

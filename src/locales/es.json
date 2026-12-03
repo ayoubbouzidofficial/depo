@@ -122,5 +122,14 @@
     "loadOlder": "Cargar mensajes anteriores",
     "noMessages": "Aún no hay mensajes. ¡Saluda!",
     "groupFallback": "Grupo"
+  },
+  "crop": {
+    "title": "Ajustar foto",
+    "hint": "Arrastra para mover · pellizca o usa el control para hacer zoom",
+    "zoom": "Zoom",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "cancel": "Cancelar",
+    "use": "Usar foto"
   }
 }

@@ -122,5 +122,14 @@
     "loadOlder": "Load earlier messages",
     "noMessages": "No messages yet. Say hi!",
     "groupFallback": "Group"
+  },
+  "crop": {
+    "title": "Adjust photo",
+    "hint": "Drag to move · pinch or use the slider to zoom",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "cancel": "Cancel",
+    "use": "Use photo"
   }
 }
