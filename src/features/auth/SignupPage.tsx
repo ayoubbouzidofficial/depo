@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { MailCheck } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { validate, type FieldErrors } from '../../lib/forms'
@@ -9,6 +10,7 @@ import { AuthLayout, FormError } from './AuthLayout'
 import { signupSchema } from './schemas'
 
 export function SignupPage() {
+  const { t, i18n } = useTranslation()
   const [form, setForm] = useState({ fullName: '', username: '', email: '', password: '' })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [loading, setLoading] = useState(false)
@@ -28,7 +30,7 @@ export function SignupPage() {
     const { data: available, error: checkError } = await supabase.rpc('username_available', { p_username: username })
     if (checkError || !available) {
       setLoading(false)
-      setErrors({ username: checkError ? checkError.message : 'That username is taken' })
+      setErrors({ username: checkError ? checkError.message : 'errors.usernameTaken' })
       return
     }
 
@@ -36,7 +38,7 @@ export function SignupPage() {
       email: form.email.trim(),
       password: form.password,
       options: {
-        data: { username, full_name: form.fullName.trim() },
+        data: { username, full_name: form.fullName.trim(), language: i18n.language },
         emailRedirectTo: window.location.origin,
       },
     })
@@ -48,12 +50,12 @@ export function SignupPage() {
 
   if (checkEmail) {
     return (
-      <AuthLayout title="Check your inbox" subtitle={`We sent a confirmation link to ${form.email}.`}>
+      <AuthLayout title={t('auth.checkInbox')} subtitle={t('auth.confirmSent', { email: form.email })}>
         <div className="flex justify-center text-accent">
           <MailCheck size={48} strokeWidth={1.5} />
         </div>
         <Link to="/login" className="mt-8 block text-center font-medium text-accent">
-          Back to log in
+          {t('auth.backToLogin')}
         </Link>
       </AuthLayout>
     )
@@ -61,40 +63,42 @@ export function SignupPage() {
 
   return (
     <AuthLayout
-      title="Create your account"
-      subtitle="Split costs and settle up with friends."
+      title={t('auth.signupTitle')}
+      subtitle={t('auth.signupSubtitle')}
       footer={
         <>
-          Already have an account?{' '}
+          {t('auth.haveAccount')}{' '}
           <Link to="/login" className="font-medium text-accent">
-            Log in
+            {t('auth.login')}
           </Link>
         </>
       }
     >
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <FormError message={errors.form} />
-        <Input label="Full name" autoComplete="name" value={form.fullName} onChange={set('fullName')} error={errors.fullName} />
+        <Input label={t('auth.fullName')} autoComplete="name" value={form.fullName} onChange={set('fullName')} error={errors.fullName} />
         <Input
-          label="Username"
+          label={t('auth.username')}
           leading="@"
+          dir="ltr"
           autoCapitalize="none"
           autoCorrect="off"
           value={form.username}
           onChange={set('username')}
           error={errors.username}
         />
-        <Input label="Email" type="email" autoComplete="email" value={form.email} onChange={set('email')} error={errors.email} />
+        <Input label={t('auth.email')} type="email" dir="ltr" autoComplete="email" value={form.email} onChange={set('email')} error={errors.email} />
         <Input
-          label="Password"
+          label={t('auth.password')}
           type="password"
+          dir="ltr"
           autoComplete="new-password"
           value={form.password}
           onChange={set('password')}
           error={errors.password}
         />
         <Button type="submit" loading={loading} className="w-full">
-          Create account
+          {t('auth.signup')}
         </Button>
       </form>
     </AuthLayout>

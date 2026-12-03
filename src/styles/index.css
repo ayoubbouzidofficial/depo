@@ -4,7 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  /* Inter for Latin text; Arabic letters automatically fall back to Noto Sans Arabic */
+  --font-sans: 'Inter Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
   --color-accent: #0f9d8a;
   --color-accent-soft: #e3f4f1;
   --color-bg: #f5f6f8;

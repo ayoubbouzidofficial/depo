@@ -16,7 +16,16 @@ create table public.profiles (
   updated_at    timestamptz not null default now()
 );
 
--- 2. Row Level Security: logged-in users can see profiles (needed to find friends),
+-- 2. Table privileges. Newer Supabase projects grant nothing by default, so we say exactly
+--    what each role may do. RLS (below) then decides WHICH rows.
+--    Users may update only their own editable columns (not id / created_at).
+grant usage on schema public to anon, authenticated, service_role;
+revoke all on public.profiles from anon, authenticated;
+grant select on public.profiles to authenticated;
+grant update (username, full_name, avatar_url, main_currency, language, theme) on public.profiles to authenticated;
+grant all on public.profiles to service_role;
+
+--    Row Level Security: logged-in users can see profiles (needed to find friends),
 --    but only you can edit yours. Nobody can insert/delete from the app directly.
 alter table public.profiles enable row level security;
 

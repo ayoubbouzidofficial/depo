@@ -37,7 +37,7 @@ export function useUpdateProfile() {
       const { data, error } = await supabase.from('profiles').update(patch).eq('id', uid!).select().single()
       if (error) {
         // 23505 = unique violation (username already used)
-        if (error.code === '23505') throw new Error('That username is taken')
+        if (error.code === '23505') throw new Error('errors.usernameTaken')
         throw error
       }
       return data as Profile

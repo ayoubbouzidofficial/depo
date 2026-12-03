@@ -1,13 +1,16 @@
 import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
   label: string
+  /** A translation key (e.g. "errors.email") or a plain message. */
   error?: string
   leading?: ReactNode
 }
 
 export function Input({ label, error, leading, className = '', ...props }: Props) {
   const id = useId()
+  const { t } = useTranslation()
   return (
     <div className={className}>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-muted">
@@ -26,7 +29,7 @@ export function Input({ label, error, leading, className = '', ...props }: Props
           {...props}
         />
       </div>
-      {error && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{t(error)}</p>}
     </div>
   )
 }

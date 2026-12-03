@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { supabase } from '../../lib/supabase'
 import { validate, type FieldErrors } from '../../lib/forms'
 import { Input } from '../../components/ui/Input'
@@ -8,6 +9,7 @@ import { AuthLayout, FormError } from './AuthLayout'
 import { loginSchema } from './schemas'
 
 export function LoginPage() {
+  const { t } = useTranslation()
   const [form, setForm] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [loading, setLoading] = useState(false)
@@ -27,13 +29,13 @@ export function LoginPage() {
 
   return (
     <AuthLayout
-      title="Welcome back"
-      subtitle="Log in to Depo"
+      title={t('auth.loginTitle')}
+      subtitle={t('auth.loginSubtitle')}
       footer={
         <>
-          New here?{' '}
+          {t('auth.newHere')}{' '}
           <Link to="/signup" className="font-medium text-accent">
-            Create an account
+            {t('auth.createAccount')}
           </Link>
         </>
       }
@@ -41,16 +43,18 @@ export function LoginPage() {
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <FormError message={errors.form} />
         <Input
-          label="Email"
+          label={t('auth.email')}
           type="email"
+          dir="ltr"
           autoComplete="email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           error={errors.email}
         />
         <Input
-          label="Password"
+          label={t('auth.password')}
           type="password"
+          dir="ltr"
           autoComplete="current-password"
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -58,11 +62,11 @@ export function LoginPage() {
         />
         <div className="text-end">
           <Link to="/forgot-password" className="text-sm font-medium text-accent">
-            Forgot password?
+            {t('auth.forgot')}
           </Link>
         </div>
         <Button type="submit" loading={loading} className="w-full">
-          Log in
+          {t('auth.login')}
         </Button>
       </form>
     </AuthLayout>

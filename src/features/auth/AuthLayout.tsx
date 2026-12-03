@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface Props {
   title: string
@@ -19,11 +20,13 @@ export function AuthLayout({ title, subtitle, children, footer }: Props) {
   )
 }
 
+/** Shows a form-level error. `message` may be a translation key or a raw server message. */
 export function FormError({ message }: { message?: string }) {
+  const { t } = useTranslation()
   if (!message) return null
   return (
     <p role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
-      {message}
+      {t(message)}
     </p>
   )
 }

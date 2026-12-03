@@ -2,12 +2,17 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppShell } from './AppShell'
 import { HomePage } from '../pages/HomePage'
 import { PlaceholderPage } from '../pages/PlaceholderPage'
-import { ProfilePage } from '../features/profile/ProfilePage'
 import { RequireAuth, PublicOnly } from '../features/auth/guards'
 import { LoginPage } from '../features/auth/LoginPage'
 import { SignupPage } from '../features/auth/SignupPage'
 import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage'
 import { ResetPasswordPage } from '../features/auth/ResetPasswordPage'
+import { ProfilePage } from '../features/profile/ProfilePage'
+import { EditProfilePage } from '../features/profile/EditProfilePage'
+import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
+import { LanguagePage } from '../features/settings/LanguagePage'
+import { CurrencyPage } from '../features/settings/CurrencyPage'
+import { DeleteAccountPage } from '../features/settings/DeleteAccountPage'
 
 export const router = createBrowserRouter([
   {
@@ -26,10 +31,15 @@ export const router = createBrowserRouter([
         element: <AppShell />,
         children: [
           { path: '/', element: <HomePage /> },
-          { path: '/groups', element: <PlaceholderPage title="Groups" /> },
-          { path: '/chat', element: <PlaceholderPage title="Chat" /> },
-          { path: '/activity', element: <PlaceholderPage title="Activity" /> },
+          { path: '/groups', element: <PlaceholderPage titleKey="tabs.groups" /> },
+          { path: '/chat', element: <PlaceholderPage titleKey="tabs.chat" /> },
+          { path: '/activity', element: <PlaceholderPage titleKey="tabs.activity" /> },
           { path: '/profile', element: <ProfilePage /> },
+          { path: '/profile/edit', element: <EditProfilePage /> },
+          { path: '/settings/password', element: <ChangePasswordPage /> },
+          { path: '/settings/language', element: <LanguagePage /> },
+          { path: '/settings/currency', element: <CurrencyPage /> },
+          { path: '/settings/delete', element: <DeleteAccountPage /> },
         ],
       },
     ],

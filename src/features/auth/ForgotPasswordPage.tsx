@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { supabase } from '../../lib/supabase'
 import { validate, type FieldErrors } from '../../lib/forms'
 import { Input } from '../../components/ui/Input'
@@ -8,6 +9,7 @@ import { AuthLayout, FormError } from './AuthLayout'
 import { forgotSchema } from './schemas'
 
 export function ForgotPasswordPage() {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [errors, setErrors] = useState<FieldErrors>({})
   const [loading, setLoading] = useState(false)
@@ -30,25 +32,33 @@ export function ForgotPasswordPage() {
 
   const back = (
     <Link to="/login" className="font-medium text-accent">
-      Back to log in
+      {t('auth.backToLogin')}
     </Link>
   )
 
   if (sent) {
     return (
-      <AuthLayout title="Check your inbox" subtitle="If an account exists for that email, a reset link is on its way." footer={back}>
+      <AuthLayout title={t('auth.checkInbox')} subtitle={t('auth.resetSent')} footer={back}>
         {null}
       </AuthLayout>
     )
   }
 
   return (
-    <AuthLayout title="Reset password" subtitle="We'll email you a link to choose a new one." footer={back}>
+    <AuthLayout title={t('auth.resetTitle')} subtitle={t('auth.resetSubtitle')} footer={back}>
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <FormError message={errors.form} />
-        <Input label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
+        <Input
+          label={t('auth.email')}
+          type="email"
+          dir="ltr"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={errors.email}
+        />
         <Button type="submit" loading={loading} className="w-full">
-          Send reset link
+          {t('auth.sendReset')}
         </Button>
       </form>
     </AuthLayout>
