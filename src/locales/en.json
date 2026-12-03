@@ -62,7 +62,8 @@
     "usernameFormat": "3–20 characters: letters, numbers or _",
     "usernameTaken": "That username is taken",
     "uploadFailed": "Upload failed",
-    "generic": "Something went wrong"
+    "generic": "Something went wrong",
+    "groupName": "Enter a group name (max 60 characters)"
   },
   "profile": {
     "title": "Profile",
@@ -131,5 +132,34 @@
     "zoomOut": "Zoom out",
     "cancel": "Cancel",
     "use": "Use photo"
+  },
+  "groups": {
+    "title": "Groups",
+    "newGroup": "New group",
+    "name": "Group name",
+    "namePlaceholder": "e.g. Weekend trip",
+    "currency": "Group currency",
+    "selectFriends": "Choose friends",
+    "selected": "{{count}} selected",
+    "create": "Create group",
+    "empty": "No groups yet",
+    "emptyHint": "Create a group to chat and share expenses with friends.",
+    "memberCount_one": "{{count}} member",
+    "memberCount_other": "{{count}} members",
+    "members": "Members",
+    "addMembers": "Add members",
+    "add": "Add",
+    "admin": "Admin",
+    "you": "You",
+    "openChat": "Group chat",
+    "rename": "Rename group",
+    "remove": "Remove from group",
+    "removeConfirm": "Remove {{name}} from the group?",
+    "leave": "Leave group",
+    "leaveConfirm": "Leave this group?",
+    "delete": "Delete group",
+    "deleteConfirm": "Delete this group for everyone? Its chat will be deleted too.",
+    "expensesSoon": "Shared expenses for this group are coming in the next phases.",
+    "noFriendsToAdd": "No friends to add. Add friends first, or they are all already in this group."
   }
 }

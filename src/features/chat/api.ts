@@ -8,6 +8,7 @@ export interface ConversationSummary {
   id: string
   type: 'direct' | 'group'
   group_id: string | null
+  group_name: string | null
   last_message_at: string | null
   last_body: string | null
   last_sender_id: string | null
@@ -30,6 +31,7 @@ export interface ConversationDetail {
   id: string
   type: 'direct' | 'group'
   group_id: string | null
+  group_name: string | null
   participants: PublicProfile[]
 }
 
@@ -60,7 +62,7 @@ export function useConversation(id: string) {
     queryFn: async (): Promise<ConversationDetail> => {
       const { data, error } = await supabase
         .from('conversations')
-        .select('id, type, group_id, conversation_participants(profile:profiles(id, username, full_name, avatar_url))')
+        .select('id, type, group_id, group:groups(name), conversation_participants(profile:profiles(id, username, full_name, avatar_url))')
         .eq('id', id)
         .single()
       if (error) throw error
@@ -68,9 +70,10 @@ export function useConversation(id: string) {
         id: string
         type: 'direct' | 'group'
         group_id: string | null
+        group: { name: string } | null
         conversation_participants: { profile: PublicProfile }[]
       }
-      return { id: row.id, type: row.type, group_id: row.group_id, participants: row.conversation_participants.map((p) => p.profile) }
+      return { id: row.id, type: row.type, group_id: row.group_id, group_name: row.group?.name ?? null, participants: row.conversation_participants.map((p) => p.profile) }
     },
   })
 }

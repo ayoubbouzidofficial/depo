@@ -56,7 +56,7 @@ export function ChatListPage() {
 function ConversationRow({ c }: { c: ConversationSummary }) {
   const { t, i18n } = useTranslation()
   const uid = useUserId()
-  const name = c.type === 'direct' ? c.other_full_name || c.other_username || '?' : t('chat.groupFallback')
+  const name = c.type === 'direct' ? c.other_full_name || c.other_username || '?' : c.group_name || t('chat.groupFallback')
   const preview = c.last_body
     ? c.last_sender_id === uid
       ? `${t('chat.you')}: ${c.last_body}`

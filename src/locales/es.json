@@ -62,7 +62,8 @@
     "usernameFormat": "3–20 caracteres: letras, números o _",
     "usernameTaken": "Ese nombre de usuario ya está en uso",
     "uploadFailed": "Error al subir",
-    "generic": "Algo salió mal"
+    "generic": "Algo salió mal",
+    "groupName": "Introduce un nombre de grupo (máx. 60 caracteres)"
   },
   "profile": {
     "title": "Perfil",
@@ -131,5 +132,34 @@
     "zoomOut": "Alejar",
     "cancel": "Cancelar",
     "use": "Usar foto"
+  },
+  "groups": {
+    "title": "Grupos",
+    "newGroup": "Nuevo grupo",
+    "name": "Nombre del grupo",
+    "namePlaceholder": "p. ej. Viaje de fin de semana",
+    "currency": "Moneda del grupo",
+    "selectFriends": "Elegir amigos",
+    "selected": "{{count}} seleccionados",
+    "create": "Crear grupo",
+    "empty": "Aún no hay grupos",
+    "emptyHint": "Crea un grupo para chatear y compartir gastos con amigos.",
+    "memberCount_one": "{{count}} miembro",
+    "memberCount_other": "{{count}} miembros",
+    "members": "Miembros",
+    "addMembers": "Añadir miembros",
+    "add": "Añadir",
+    "admin": "Admin",
+    "you": "Tú",
+    "openChat": "Chat del grupo",
+    "rename": "Renombrar grupo",
+    "remove": "Quitar del grupo",
+    "removeConfirm": "¿Quitar a {{name}} del grupo?",
+    "leave": "Salir del grupo",
+    "leaveConfirm": "¿Salir de este grupo?",
+    "delete": "Eliminar grupo",
+    "deleteConfirm": "¿Eliminar este grupo para todos? También se eliminará su chat.",
+    "expensesSoon": "Los gastos compartidos de este grupo llegarán en las próximas fases.",
+    "noFriendsToAdd": "No hay amigos para añadir. Añade amigos primero, o ya están todos en este grupo."
   }
 }

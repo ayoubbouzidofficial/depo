@@ -28,7 +28,7 @@ export function ChatRoomPage() {
   )
   const other = conversation.data?.participants.find((p) => p.id !== uid)
   const isGroup = conversation.data?.type === 'group'
-  const title = isGroup ? t('chat.groupFallback') : other?.full_name || other?.username || ''
+  const title = isGroup ? conversation.data?.group_name || t('chat.groupFallback') : other?.full_name || other?.username || ''
 
   // New newest message → scroll down and mark as read (loading OLDER messages doesn't change lastId)
   useEffect(() => {
@@ -51,7 +51,16 @@ export function ChatRoomPage() {
           <Avatar url={other?.avatar_url} name={title} size={36} />
         )}
         <div className="min-w-0">
-          <p className="truncate font-semibold">{title}</p>
+          {isGroup && conversation.data?.group_id ? (
+            <Link to={`/groups/${conversation.data.group_id}`} className="block truncate font-semibold">
+              {title}
+            </Link>
+          ) : (
+            <p className="truncate font-semibold">{title}</p>
+          )}
+          {isGroup && (
+            <p className="truncate text-xs text-muted">{t('groups.memberCount', { count: conversation.data?.participants.length ?? 0 })}</p>
+          )}
           {!isGroup && other && (
             <p className="truncate text-xs text-muted" dir="ltr">
               @{other.username}

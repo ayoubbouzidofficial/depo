@@ -14,6 +14,10 @@ import { FriendsPage } from '../features/friends/FriendsPage'
 import { ChatListPage } from '../features/chat/ChatListPage'
 import { NewChatPage } from '../features/chat/NewChatPage'
 import { ChatRoomPage } from '../features/chat/ChatRoomPage'
+import { GroupsPage } from '../features/groups/GroupsPage'
+import { NewGroupPage } from '../features/groups/NewGroupPage'
+import { GroupDetailPage } from '../features/groups/GroupDetailPage'
+import { AddMembersPage } from '../features/groups/AddMembersPage'
 import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
 import { LanguagePage } from '../features/settings/LanguagePage'
 import { CurrencyPage } from '../features/settings/CurrencyPage'
@@ -40,7 +44,10 @@ export const router = createBrowserRouter([
             element: <AppShell />,
             children: [
               { path: '/', element: <HomePage /> },
-              { path: '/groups', element: <PlaceholderPage titleKey="tabs.groups" /> },
+              { path: '/groups', element: <GroupsPage /> },
+              { path: '/groups/new', element: <NewGroupPage /> },
+              { path: '/groups/:id', element: <GroupDetailPage /> },
+              { path: '/groups/:id/add', element: <AddMembersPage /> },
               { path: '/chat', element: <ChatListPage /> },
               { path: '/chat/new', element: <NewChatPage /> },
               { path: '/activity', element: <PlaceholderPage titleKey="tabs.activity" /> },

@@ -62,7 +62,8 @@
     "usernameFormat": "3 à 20 caractères : lettres, chiffres ou _",
     "usernameTaken": "Ce nom d'utilisateur est déjà pris",
     "uploadFailed": "Échec de l'envoi",
-    "generic": "Une erreur s'est produite"
+    "generic": "Une erreur s'est produite",
+    "groupName": "Saisissez un nom de groupe (60 caractères max.)"
   },
   "profile": {
     "title": "Profil",
@@ -131,5 +132,34 @@
     "zoomOut": "Dézoomer",
     "cancel": "Annuler",
     "use": "Utiliser la photo"
+  },
+  "groups": {
+    "title": "Groupes",
+    "newGroup": "Nouveau groupe",
+    "name": "Nom du groupe",
+    "namePlaceholder": "ex. Week-end à la mer",
+    "currency": "Devise du groupe",
+    "selectFriends": "Choisir des amis",
+    "selected": "{{count}} sélectionné(s)",
+    "create": "Créer le groupe",
+    "empty": "Aucun groupe",
+    "emptyHint": "Créez un groupe pour discuter et partager les dépenses entre amis.",
+    "memberCount_one": "{{count}} membre",
+    "memberCount_other": "{{count}} membres",
+    "members": "Membres",
+    "addMembers": "Ajouter des membres",
+    "add": "Ajouter",
+    "admin": "Admin",
+    "you": "Vous",
+    "openChat": "Discussion du groupe",
+    "rename": "Renommer le groupe",
+    "remove": "Retirer du groupe",
+    "removeConfirm": "Retirer {{name}} du groupe ?",
+    "leave": "Quitter le groupe",
+    "leaveConfirm": "Quitter ce groupe ?",
+    "delete": "Supprimer le groupe",
+    "deleteConfirm": "Supprimer ce groupe pour tout le monde ? Sa discussion sera aussi supprimée.",
+    "expensesSoon": "Les dépenses partagées de ce groupe arrivent dans les prochaines phases.",
+    "noFriendsToAdd": "Aucun ami à ajouter. Ajoutez d'abord des amis, ou ils sont déjà tous dans ce groupe."
   }
 }
