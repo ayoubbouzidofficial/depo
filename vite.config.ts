@@ -10,6 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: { importScripts: ['push-sw.js'] }, // push + notification click handlers (public/push-sw.js)
       includeAssets: ['logo.svg', 'icons/apple-touch-icon-180x180.png', 'icons/favicon.ico'],
       manifest: {
         name: 'Depo',

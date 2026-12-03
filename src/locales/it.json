@@ -10,8 +10,7 @@
     "back": "Indietro",
     "save": "Salva modifiche",
     "saved": "Salvato",
-    "comingSoon": "Disponibile in una fase successiva.",
-    "soon": "Presto"
+    "comingSoon": "Disponibile in una fase successiva."
   },
   "home": {
     "hello": "Ciao",
@@ -276,5 +275,29 @@
     "myShare": "La mia quota",
     "prevMonth": "Mese precedente",
     "nextMonth": "Mese successivo"
+  },
+  "notif": {
+    "debtReminders": "Promemoria dei debiti",
+    "onlyWhenOwing": "Inviati solo se devi soldi a qualcuno",
+    "howOften": "Frequenza",
+    "twiceDaily": "Due volte al giorno",
+    "daily": "Ogni giorno",
+    "weekly": "Ogni settimana",
+    "custom": "Personalizzata",
+    "everyHours": "Ogni",
+    "hours": "ore",
+    "sendTest": "Invia una notifica di prova",
+    "testSent": "Inviata! Dovrebbe comparire tra pochi secondi.",
+    "testNoDevice": "Nessun dispositivo è ancora configurato.",
+    "notOnThisDevice": "I promemoria sono attivi, ma non su questo dispositivo.",
+    "enableHere": "Attiva qui",
+    "denied": "Le notifiche sono bloccate. Consentile per Depo nelle impostazioni del browser o del telefono, poi riprova.",
+    "noServiceWorker": "Le notifiche richiedono l’app installata. In sviluppo usa \"npm run build\" e poi \"npm run preview\".",
+    "howItWorks": "Depo controlla ogni ora e ti avvisa con la frequenza scelta, indicando a chi devi e quanto. Non viene inviato nulla se non devi niente.",
+    "support": {
+      "unsupported": "Questo browser non supporta le notifiche push.",
+      "ios-needs-install": "Su iPhone e iPad aggiungi prima Depo alla schermata Home (Condividi → Aggiungi alla schermata Home), poi aprilo da lì per attivare le notifiche.",
+      "no-key": "Le notifiche non sono ancora configurate (manca la chiave pubblica VAPID)."
+    }
   }
 }

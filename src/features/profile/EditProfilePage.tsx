@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { validate, type FieldErrors } from '../../lib/forms'
+import { errorMessage } from '../../lib/errors'
 import { Card } from '../../components/ui/Card'
 import { Input } from '../../components/ui/Input'
 import { Button } from '../../components/ui/Button'
@@ -42,7 +43,7 @@ function EditForm({ profile }: { profile: Profile }) {
       await update.mutateAsync(editSchema.parse(form))
       setSaved(true)
     } catch (err) {
-      setErrors({ form: err instanceof Error ? err.message : 'errors.generic' })
+      setErrors({ form: errorMessage(err) })
     }
   }
 

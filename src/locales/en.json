@@ -10,8 +10,7 @@
     "back": "Back",
     "save": "Save changes",
     "saved": "Saved",
-    "comingSoon": "Coming in a later phase.",
-    "soon": "Soon"
+    "comingSoon": "Coming in a later phase."
   },
   "home": {
     "hello": "Hello",
@@ -276,5 +275,29 @@
     "myShare": "My share",
     "prevMonth": "Previous month",
     "nextMonth": "Next month"
+  },
+  "notif": {
+    "debtReminders": "Debt reminders",
+    "onlyWhenOwing": "Only sent when you owe someone money",
+    "howOften": "How often",
+    "twiceDaily": "Twice a day",
+    "daily": "Every day",
+    "weekly": "Every week",
+    "custom": "Custom",
+    "everyHours": "Every",
+    "hours": "hours",
+    "sendTest": "Send a test notification",
+    "testSent": "Sent! It should appear in a few seconds.",
+    "testNoDevice": "No device is set up for notifications yet.",
+    "notOnThisDevice": "Reminders are on, but not on this device.",
+    "enableHere": "Enable here",
+    "denied": "Notifications are blocked. Allow them for Depo in your browser or phone settings, then try again.",
+    "noServiceWorker": "Notifications need the installed app. In development, use \"npm run build\" then \"npm run preview\".",
+    "howItWorks": "Depo checks every hour and reminds you at the frequency you choose, with who you owe and how much. Nothing is sent if you owe nothing.",
+    "support": {
+      "unsupported": "This browser does not support push notifications.",
+      "ios-needs-install": "On iPhone and iPad, add Depo to your Home Screen first (Share → Add to Home Screen), then open it from there to turn on notifications.",
+      "no-key": "Notifications are not configured yet (missing VAPID public key)."
+    }
   }
 }

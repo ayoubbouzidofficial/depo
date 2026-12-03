@@ -24,6 +24,7 @@ import { FriendBalancePage } from '../features/debts/FriendBalancePage'
 import { LoanFormPage } from '../features/debts/LoanFormPage'
 import { SettleUpPage } from '../features/debts/SettleUpPage'
 import { PersonalExpensePage } from '../features/personal/PersonalExpensePage'
+import { NotificationsPage } from '../features/settings/NotificationsPage'
 import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
 import { LanguagePage } from '../features/settings/LanguagePage'
 import { CurrencyPage } from '../features/settings/CurrencyPage'
@@ -72,6 +73,7 @@ export const router = createBrowserRouter([
               { path: '/settings/language', element: <LanguagePage /> },
               { path: '/settings/currency', element: <CurrencyPage /> },
               { path: '/settings/delete', element: <DeleteAccountPage /> },
+              { path: '/settings/notifications', element: <NotificationsPage /> },
             ],
           },
           // Full-screen chat (no tab bar)

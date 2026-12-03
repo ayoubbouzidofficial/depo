@@ -60,12 +60,7 @@ export function ProfilePage() {
       <ListSection title={t('settings.preferences')}>
         <ListRow icon={Languages} label={t('settings.language')} value={langName} to="/settings/language" />
         <ListRow icon={Coins} label={t('settings.currency')} value={profile.main_currency} to="/settings/currency" />
-        <ListRow
-          icon={Bell}
-          label={t('settings.notifications')}
-          disabled
-          trailing={<span className="rounded-full bg-bg px-2 py-0.5 text-xs text-muted">{t('common.soon')}</span>}
-        />
+        <ListRow icon={Bell} label={t('settings.notifications')} to="/settings/notifications" />
         <div className="px-4 py-3.5">
           <p className="mb-3 text-[15px]">{t('settings.theme')}</p>
           <div className="grid grid-cols-3 gap-1 rounded-xl bg-bg p-1">

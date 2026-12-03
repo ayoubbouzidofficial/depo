@@ -10,8 +10,7 @@
     "back": "Retour",
     "save": "Enregistrer",
     "saved": "Enregistré",
-    "comingSoon": "Disponible dans une prochaine phase.",
-    "soon": "Bientôt"
+    "comingSoon": "Disponible dans une prochaine phase."
   },
   "home": {
     "hello": "Bonjour",
@@ -276,5 +275,29 @@
     "myShare": "Ma part",
     "prevMonth": "Mois précédent",
     "nextMonth": "Mois suivant"
+  },
+  "notif": {
+    "debtReminders": "Rappels de dettes",
+    "onlyWhenOwing": "Envoyés seulement si vous devez de l’argent",
+    "howOften": "Fréquence",
+    "twiceDaily": "Deux fois par jour",
+    "daily": "Tous les jours",
+    "weekly": "Toutes les semaines",
+    "custom": "Personnalisé",
+    "everyHours": "Toutes les",
+    "hours": "heures",
+    "sendTest": "Envoyer une notification de test",
+    "testSent": "Envoyée ! Elle devrait apparaître dans quelques secondes.",
+    "testNoDevice": "Aucun appareil n’est configuré pour les notifications.",
+    "notOnThisDevice": "Les rappels sont activés, mais pas sur cet appareil.",
+    "enableHere": "Activer ici",
+    "denied": "Les notifications sont bloquées. Autorisez-les pour Depo dans les réglages du navigateur ou du téléphone, puis réessayez.",
+    "noServiceWorker": "Les notifications nécessitent l’app installée. En développement, utilisez « npm run build » puis « npm run preview ».",
+    "howItWorks": "Depo vérifie toutes les heures et vous rappelle à la fréquence choisie, avec à qui vous devez et combien. Rien n’est envoyé si vous ne devez rien.",
+    "support": {
+      "unsupported": "Ce navigateur ne prend pas en charge les notifications push.",
+      "ios-needs-install": "Sur iPhone et iPad, ajoutez d’abord Depo à l’écran d’accueil (Partager → Sur l’écran d’accueil), puis ouvrez-le depuis là pour activer les notifications.",
+      "no-key": "Les notifications ne sont pas encore configurées (clé publique VAPID manquante)."
+    }
   }
 }
