@@ -202,7 +202,7 @@ function Composer({ conversationId }: { conversationId: string }) {
           placeholder={t('chat.placeholder')}
           aria-label={t('chat.placeholder')}
           maxLength={4000}
-          className="max-h-36 min-h-11 flex-1 resize-none rounded-2xl border border-line bg-bg px-4 py-2.5 text-[15px] outline-none focus:border-accent"
+          className="max-h-36 min-h-11 flex-1 resize-none rounded-2xl border border-line bg-bg px-4 py-2.5 text-[15px] outline-none focus:border-focus"
         />
         <button
           type="submit"

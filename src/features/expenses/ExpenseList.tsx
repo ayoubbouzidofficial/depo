@@ -24,7 +24,7 @@ export function ExpenseList({ groupId }: { groupId?: string }) {
     )
 
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+    <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card">
       {data.map((e) => (
         <ExpenseRow key={e.id} expense={e} showGroup={!groupId} />
       ))}

@@ -43,7 +43,7 @@ export function ChatListPage() {
       )}
 
       {data && data.length > 0 && (
-        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+        <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card">
           {data.map((c) => (
             <ConversationRow key={c.id} c={c} />
           ))}

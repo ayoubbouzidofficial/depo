@@ -13,7 +13,7 @@ interface Props {
 export function FriendPicker({ people, selected, onToggle }: Props) {
   const { t } = useTranslation()
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+    <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card">
       {people.map((p) => {
         const on = selected.has(p.id)
         return (

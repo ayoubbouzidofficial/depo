@@ -89,7 +89,7 @@ function PersonalForm({ existing, defaultCurrency }: { existing?: PersonalExpens
             value={date}
             max={todayISO()}
             onChange={(e) => setDate(e.target.value)}
-            className="h-12 w-full rounded-xl border border-line bg-card px-3.5 text-[15px] outline-none focus:border-accent"
+            className="h-12 w-full rounded-xl border border-line bg-card px-3.5 text-[15px] outline-none focus:border-focus"
           />
         </div>
 

@@ -30,7 +30,7 @@ export function MoneyFields({
           placeholder="0.00"
           value={amount}
           onChange={(e) => onAmount(e.target.value)}
-          className={`h-14 min-w-0 flex-1 rounded-xl border bg-card px-3.5 text-3xl font-semibold tabular-nums outline-none focus:border-accent ${
+          className={`h-14 min-w-0 flex-1 rounded-xl border bg-card px-3.5 text-3xl font-semibold tabular-nums outline-none focus:border-focus ${
             error ? 'border-danger' : 'border-line'
           }`}
         />
@@ -39,7 +39,7 @@ export function MoneyFields({
             value={currency}
             onChange={(e) => onCurrency(e.target.value)}
             aria-label={t('expenses.currency')}
-            className="h-14 appearance-none rounded-xl border border-line bg-card ps-3 pe-8 text-[15px] font-medium outline-none focus:border-accent"
+            className="h-14 appearance-none rounded-xl border border-line bg-card ps-3 pe-8 text-[15px] font-medium outline-none focus:border-focus"
           >
             {[...new Set([currency, ...currencies])].map((c) => (
               <option key={c}>{c}</option>

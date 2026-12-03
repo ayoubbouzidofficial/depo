@@ -155,7 +155,7 @@ export function NotificationsPage() {
       {s.enabled && (
         <>
           {!deviceOn && support === 'ok' && (
-            <div className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4">
+            <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-card shadow-card p-4">
               <Smartphone size={20} className="shrink-0 text-muted" />
               <p className="flex-1 text-sm text-muted">{t('notif.notOnThisDevice')}</p>
               <Button onClick={setupThisDevice} loading={busy} className="h-10 px-4 text-sm">
@@ -193,7 +193,7 @@ export function NotificationsPage() {
                     e.target.value = String(h)
                     if (h !== s.custom_hours) save.mutate({ ...s, custom_hours: h })
                   }}
-                  className="h-10 w-20 rounded-lg border border-line bg-bg px-2 text-end tabular-nums outline-none focus:border-accent"
+                  className="h-10 w-20 rounded-lg border border-line bg-bg px-2 text-end tabular-nums outline-none focus:border-focus"
                 />
                 <span className="text-sm text-muted">{t('notif.hours')}</span>
               </div>

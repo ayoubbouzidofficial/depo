@@ -25,7 +25,7 @@ export function FriendsPage() {
   return (
     <div>
       <PageHeader title={t('friends.title')} />
-      <label className="mb-6 flex h-12 items-center gap-2.5 rounded-xl border border-line bg-card px-3.5 focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15">
+      <label className="mb-6 flex h-12 items-center gap-2.5 rounded-xl border border-line bg-card px-3.5 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/20">
         <Search size={18} className="shrink-0 text-muted" />
         <input
           type="search"

@@ -66,7 +66,7 @@ export function LoanFormPage() {
                 id="loan-friend"
                 value={friendId}
                 onChange={(e) => setFriendId(e.target.value)}
-                className={`h-12 w-full appearance-none rounded-xl border bg-card ps-3.5 pe-10 text-[15px] outline-none focus:border-accent ${
+                className={`h-12 w-full appearance-none rounded-xl border bg-card ps-3.5 pe-10 text-[15px] outline-none focus:border-focus ${
                   errors.friend ? 'border-danger' : 'border-line'
                 }`}
               >

@@ -40,7 +40,7 @@ export function GroupsPage() {
           <Link
             key={g.id}
             to={`/groups/${g.id}`}
-            className="flex items-center gap-4 rounded-2xl border border-line bg-card p-4 transition hover:border-accent/40 active:scale-[0.99]"
+            className="flex items-center gap-4 rounded-[var(--radius-card)] border border-line bg-card shadow-card p-4 transition hover:border-accent/40 active:scale-[0.99]"
           >
             <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
               <Users size={22} />

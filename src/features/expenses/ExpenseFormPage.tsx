@@ -128,7 +128,7 @@ function WithSelect({
           id="with"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-12 w-full appearance-none rounded-xl border border-line bg-card ps-3.5 pe-10 text-[15px] outline-none focus:border-accent"
+          className="h-12 w-full appearance-none rounded-xl border border-line bg-card ps-3.5 pe-10 text-[15px] outline-none focus:border-focus"
         >
           <option value="" disabled>
             {t('expenses.chooseWith')}
@@ -231,7 +231,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
     onSaved(savedId)
   }
 
-  const fieldCls = 'h-12 w-full rounded-xl border border-line bg-card px-3.5 text-[15px] outline-none focus:border-accent'
+  const fieldCls = 'h-12 w-full rounded-xl border border-line bg-card px-3.5 text-[15px] outline-none focus:border-focus'
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
@@ -251,7 +251,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
               placeholder="0.00"
               value={amountText}
               onChange={(e) => setAmountText(e.target.value)}
-              className={`h-14 min-w-0 flex-1 rounded-xl border bg-card px-3.5 text-3xl font-semibold tabular-nums outline-none focus:border-accent ${
+              className={`h-14 min-w-0 flex-1 rounded-xl border bg-card px-3.5 text-3xl font-semibold tabular-nums outline-none focus:border-focus ${
                 submitted && split.error === 'errors.amount' ? 'border-danger' : 'border-line'
               }`}
             />
@@ -260,7 +260,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
                 aria-label={t('expenses.currency')}
-                className="h-14 appearance-none rounded-xl border border-line bg-card ps-3 pe-8 text-[15px] font-medium outline-none focus:border-accent"
+                className="h-14 appearance-none rounded-xl border border-line bg-card ps-3 pe-8 text-[15px] font-medium outline-none focus:border-focus"
               >
                 {currencies.map((c) => (
                   <option key={c}>{c}</option>
@@ -341,7 +341,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
           </p>
         )}
 
-        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+        <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card">
           {ordered.map((p) => {
             const share = split.byPerson[p.id]
             const shareText = share !== undefined ? formatMoney(share, currency, lang) : formatMoney(0, currency, lang)
@@ -385,7 +385,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
                 )}
                 {type === 'percent' && (
                   <div className="flex flex-col items-end gap-0.5" dir="ltr">
-                    <div className="flex items-center rounded-lg border border-line bg-bg pe-2 focus-within:border-accent">
+                    <div className="flex items-center rounded-lg border border-line bg-bg pe-2 focus-within:border-focus">
                       <input
                         inputMode="decimal"
                         aria-label={`${name(p)} %`}
@@ -407,7 +407,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
                     placeholder="0.00"
                     value={exacts[p.id] ?? ''}
                     onChange={(e) => setExacts({ ...exacts, [p.id]: e.target.value })}
-                    className="h-9 w-28 rounded-lg border border-line bg-bg px-2 text-end text-sm tabular-nums outline-none focus:border-accent"
+                    className="h-9 w-28 rounded-lg border border-line bg-bg px-2 text-end text-sm tabular-nums outline-none focus:border-focus"
                   />
                 )}
               </div>
