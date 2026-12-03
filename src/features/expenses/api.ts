@@ -59,7 +59,7 @@ export function useExpenses(opts: { groupId?: string } = {}) {
         .select(SELECT)
         .order('spent_at', { ascending: false })
         .order('created_at', { ascending: false })
-        .limit(200)
+        .limit(1000)
       if (opts.groupId) q = q.eq('group_id', opts.groupId)
       const { data, error } = await q
       if (error) throw error

@@ -257,5 +257,24 @@
     "everyoneSettled": "Everyone is settled up",
     "simplified": "Simplified to the fewest payments, shown in {{currency}}.",
     "rateMissing": "Some amounts couldn't be converted (exchange rate missing)."
+  },
+  "personal": {
+    "title": "Personal expense",
+    "add": "Add personal expense",
+    "edit": "Edit personal expense",
+    "justMe": "Just me (personal)",
+    "label": "Personal",
+    "privateHint": "Only you can see this. It counts in your spending, not in any balance."
+  },
+  "spending": {
+    "thisMonth": "Spent this month",
+    "spentIn": "Spent in {{month}}",
+    "last6": "Spending over the last 6 months",
+    "byCategory": "By category",
+    "items": "This month",
+    "empty": "Nothing spent this month.",
+    "myShare": "My share",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month"
   }
 }

@@ -257,5 +257,24 @@
     "everyoneSettled": "Todos están al día",
     "simplified": "Simplificado al menor número de pagos, en {{currency}}.",
     "rateMissing": "Algunos importes no se pudieron convertir (falta el tipo de cambio)."
+  },
+  "personal": {
+    "title": "Gasto personal",
+    "add": "Añadir gasto personal",
+    "edit": "Editar gasto personal",
+    "justMe": "Solo yo (personal)",
+    "label": "Personal",
+    "privateHint": "Solo tú puedes verlo. Cuenta en tus gastos, no en ningún saldo."
+  },
+  "spending": {
+    "thisMonth": "Gastado este mes",
+    "spentIn": "Gastado en {{month}}",
+    "last6": "Gastos de los últimos 6 meses",
+    "byCategory": "Por categoría",
+    "items": "Este mes",
+    "empty": "Nada gastado este mes.",
+    "myShare": "Mi parte",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente"
   }
 }

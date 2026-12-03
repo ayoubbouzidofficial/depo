@@ -17,7 +17,8 @@ import { useUserId } from '../auth/useAuth'
 import { useFriends, type PublicProfile } from '../friends/api'
 import { useGroups } from '../groups/api'
 import { useMyProfile } from '../profile/api'
-import { categories, categoryIcon, type Category } from './categories'
+import { type Category } from './categories'
+import { CategoryPicker } from './CategoryPicker'
 import { useExpense, useSaveExpense, type Expense } from './api'
 
 /** "g:<groupId>" or "f:<friendId>": who the expense is shared with. */
@@ -84,7 +85,7 @@ export function ExpenseFormPage() {
           {!id && (
             <WithSelect
               value={ctx}
-              onChange={setChosen}
+              onChange={(v) => (v === 'me' ? navigate('/personal/new') : setChosen(v))}
               groups={groups.data ?? []}
               friends={friends.data}
             />
@@ -132,6 +133,7 @@ function WithSelect({
           <option value="" disabled>
             {t('expenses.chooseWith')}
           </option>
+          <option value="me">{t('personal.justMe')}</option>
           {groups.length > 0 && (
             <optgroup label={t('groups.title')}>
               {groups.map((g) => (
@@ -275,30 +277,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
         <Input label={t('expenses.note')} placeholder={t('expenses.notePlaceholder')} maxLength={200} dir="auto" value={note} onChange={(e) => setNote(e.target.value)} />
       </Card>
 
-      {/* Category */}
-      <section>
-        <h2 className="px-1 pb-2 text-[13px] font-medium text-muted">{t('expenses.category')}</h2>
-        <div className="grid grid-cols-5 gap-2">
-          {categories.map((c) => {
-            const Icon = categoryIcon[c]
-            const on = c === category
-            return (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCategory(c)}
-                aria-pressed={on}
-                className={`flex flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-[11px] leading-tight transition ${
-                  on ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-card text-muted hover:text-ink'
-                }`}
-              >
-                <Icon size={20} />
-                <span className="line-clamp-2 text-center">{t(`categories.${c}`)}</span>
-              </button>
-            )
-          })}
-        </div>
-      </section>
+      <CategoryPicker value={category} onChange={setCategory} />
 
       {/* Date + paid by */}
       <div className="grid grid-cols-2 gap-3">

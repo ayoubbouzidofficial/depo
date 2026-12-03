@@ -23,6 +23,7 @@ import { ActivityPage } from '../pages/ActivityPage'
 import { FriendBalancePage } from '../features/debts/FriendBalancePage'
 import { LoanFormPage } from '../features/debts/LoanFormPage'
 import { SettleUpPage } from '../features/debts/SettleUpPage'
+import { PersonalExpensePage } from '../features/personal/PersonalExpensePage'
 import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
 import { LanguagePage } from '../features/settings/LanguagePage'
 import { CurrencyPage } from '../features/settings/CurrencyPage'
@@ -59,6 +60,8 @@ export const router = createBrowserRouter([
               { path: '/expenses/new', element: <ExpenseFormPage /> },
               { path: '/expenses/:id', element: <ExpenseDetailPage /> },
               { path: '/expenses/:id/edit', element: <ExpenseFormPage /> },
+              { path: '/personal/new', element: <PersonalExpensePage /> },
+              { path: '/personal/:id', element: <PersonalExpensePage /> },
               { path: '/profile', element: <ProfilePage /> },
               { path: '/profile/edit', element: <EditProfilePage /> },
               { path: '/friends', element: <FriendsPage /> },

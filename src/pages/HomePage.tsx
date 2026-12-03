@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowDownLeft, ArrowUpRight, Plus, UserPlus } from 'lucide-react'
 import { formatMoney } from '../lib/money'
 import { HomeBalances } from '../features/debts/HomeBalances'
+import { MonthSpentCard } from '../features/personal/MonthSpentCard'
 import { useMyBalances } from '../features/debts/api'
 import { Avatar } from '../components/ui/Avatar'
 import { CountBadge } from '../components/ui/Badge'
@@ -64,6 +65,8 @@ export function HomePage() {
       >
         <Plus size={18} /> {t('home.addExpense')}
       </Link>
+
+      <MonthSpentCard />
 
       <HomeBalances />
     </div>

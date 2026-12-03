@@ -257,5 +257,24 @@
     "everyoneSettled": "Tout le monde est à jour",
     "simplified": "Simplifié au plus petit nombre de paiements, en {{currency}}.",
     "rateMissing": "Certains montants n’ont pas pu être convertis (taux manquant)."
+  },
+  "personal": {
+    "title": "Dépense personnelle",
+    "add": "Ajouter une dépense perso",
+    "edit": "Modifier la dépense perso",
+    "justMe": "Juste moi (personnelle)",
+    "label": "Personnelle",
+    "privateHint": "Vous seul pouvez la voir. Elle compte dans vos dépenses, pas dans les soldes."
+  },
+  "spending": {
+    "thisMonth": "Dépensé ce mois-ci",
+    "spentIn": "Dépensé en {{month}}",
+    "last6": "Dépenses des 6 derniers mois",
+    "byCategory": "Par catégorie",
+    "items": "Ce mois-ci",
+    "empty": "Aucune dépense ce mois-ci.",
+    "myShare": "Ma part",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant"
   }
 }

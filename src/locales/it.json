@@ -257,5 +257,24 @@
     "everyoneSettled": "Tutti sono in pari",
     "simplified": "Semplificato al minor numero di pagamenti, in {{currency}}.",
     "rateMissing": "Alcuni importi non sono stati convertiti (tasso mancante)."
+  },
+  "personal": {
+    "title": "Spesa personale",
+    "add": "Aggiungi spesa personale",
+    "edit": "Modifica spesa personale",
+    "justMe": "Solo io (personale)",
+    "label": "Personale",
+    "privateHint": "Solo tu puoi vederla. Conta nelle tue spese, non nei saldi."
+  },
+  "spending": {
+    "thisMonth": "Speso questo mese",
+    "spentIn": "Speso a {{month}}",
+    "last6": "Spese degli ultimi 6 mesi",
+    "byCategory": "Per categoria",
+    "items": "Questo mese",
+    "empty": "Nessuna spesa questo mese.",
+    "myShare": "La mia quota",
+    "prevMonth": "Mese precedente",
+    "nextMonth": "Mese successivo"
   }
 }
