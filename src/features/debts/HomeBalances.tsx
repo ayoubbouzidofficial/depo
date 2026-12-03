@@ -17,7 +17,7 @@ export function HomeBalances() {
   if (people.length === 0)
     return (
       <div className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4 text-sm text-muted">
-        <CircleCheck size={20} className="text-accent" /> {t('debts.allSettled')}
+        <CircleCheck size={20} className="text-accent-fg" /> {t('debts.allSettled')}
       </div>
     )
 
@@ -28,14 +28,14 @@ export function HomeBalances() {
         const name = prof ? prof.full_name || prof.username : '…'
         const several = Object.keys(p.byCurrency).length > 1
         return (
-          <Link key={p.id} to={`/people/${p.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-bg active:bg-bg">
+          <Link key={p.id} to={`/people/${p.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-raised active:bg-raised">
             <Avatar url={prof?.avatar_url} name={name} size={40} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[15px] font-medium">{name}</p>
               <BalanceText byCurrency={p.byCurrency} className="text-sm" />
             </div>
             {several && (
-              <span className={`text-sm font-medium tabular-nums ${p.total >= 0 ? 'text-accent' : 'text-red-600 dark:text-red-400'}`} dir="ltr">
+              <span className={`text-sm font-medium tabular-nums ${p.total >= 0 ? 'text-accent-fg' : 'text-danger'}`} dir="ltr">
                 ≈ {formatMoney(Math.abs(p.total), main, i18n.language)}
               </span>
             )}

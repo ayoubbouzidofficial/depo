@@ -27,7 +27,7 @@ export function NewChatPage() {
       {!isLoading && friends.length === 0 && (
         <div className="px-6 py-12 text-center text-sm text-muted">
           <p>{t('chat.noFriends')}</p>
-          <Link to="/friends" className="mt-4 inline-block font-medium text-accent">
+          <Link to="/friends" className="mt-4 inline-block font-medium text-accent-fg">
             {t('friends.title')}
           </Link>
         </div>
@@ -40,7 +40,7 @@ export function NewChatPage() {
               type="button"
               disabled={start.isPending}
               onClick={() => open(f.id)}
-              className="flex w-full items-center gap-3 px-4 py-3 text-start transition hover:bg-bg disabled:opacity-60"
+              className="flex w-full items-center gap-3 px-4 py-3 text-start transition hover:bg-raised disabled:opacity-60"
             >
               <Avatar url={f.avatar_url} name={f.full_name || f.username} size={42} />
               <div className="min-w-0">

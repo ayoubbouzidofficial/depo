@@ -31,7 +31,7 @@ export function ForgotPasswordPage() {
   }
 
   const back = (
-    <Link to="/login" className="font-medium text-accent">
+    <Link to="/login" className="font-medium text-accent-fg">
       {t('auth.backToLogin')}
     </Link>
   )

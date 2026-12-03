@@ -75,7 +75,7 @@ export function ExpenseFormPage() {
       ) : noOptions ? (
         <Card className="text-center text-sm text-muted">
           <p>{t('expenses.noContext')}</p>
-          <div className="mt-4 flex justify-center gap-4 font-medium text-accent">
+          <div className="mt-4 flex justify-center gap-4 font-medium text-accent-fg">
             <Link to="/groups/new">{t('groups.newGroup')}</Link>
             <Link to="/friends">{t('friends.title')}</Link>
           </div>
@@ -252,7 +252,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
               value={amountText}
               onChange={(e) => setAmountText(e.target.value)}
               className={`h-14 min-w-0 flex-1 rounded-xl border bg-card px-3.5 text-3xl font-semibold tabular-nums outline-none focus:border-accent ${
-                submitted && split.error === 'errors.amount' ? 'border-red-500' : 'border-line'
+                submitted && split.error === 'errors.amount' ? 'border-danger' : 'border-line'
               }`}
             />
             <div className="relative">
@@ -270,7 +270,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
             </div>
           </div>
           {submitted && split.error === 'errors.amount' && (
-            <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{t('errors.amount')}</p>
+            <p className="mt-1.5 text-sm text-danger">{t('errors.amount')}</p>
           )}
         </div>
 
@@ -324,14 +324,14 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
         <div className="mb-2 flex items-center justify-between px-1 text-[13px]">
           <span className="text-muted">{t('expenses.splitCount', { count: selectedIds.length })}</span>
           {type === 'equal' && !allTicked && (
-            <button type="button" onClick={() => setIncluded(new Set(ids))} className="font-medium text-accent">
+            <button type="button" onClick={() => setIncluded(new Set(ids))} className="font-medium text-accent-fg">
               {t('expenses.selectAll')}
             </button>
           )}
         </div>
 
         {onlyPerson && amount !== null && amount > 0 && (
-          <p role="status" className="mb-3 flex gap-2 rounded-xl bg-amber-500/10 px-3.5 py-3 text-sm text-amber-700 dark:text-amber-300">
+          <p role="status" className="mb-3 flex gap-2 rounded-xl bg-warning/10 px-3.5 py-3 text-sm text-warning">
             <TriangleAlert size={18} className="mt-px shrink-0" />
             <span>
               {onlyPerson.id === paidBy
@@ -372,7 +372,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
                 <span className="flex min-w-0 flex-1 items-center gap-2">
                   <span className="truncate text-[15px]">{name(p)}</span>
                   {p.id === paidBy && (
-                    <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent">
+                    <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-fg">
                       {t('expenses.payerTag')}
                     </span>
                   )}
@@ -418,7 +418,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
         {/* Live check for % and exact splits */}
         {type !== 'equal' && amount !== null && amount > 0 && (
           <p
-            className={`mt-2 px-1 text-sm tabular-nums ${split.remaining === 0 ? 'text-accent' : 'text-amber-600 dark:text-amber-400'}`}
+            className={`mt-2 px-1 text-sm tabular-nums ${split.remaining === 0 ? 'text-accent-fg' : 'text-warning'}`}
             dir="auto"
           >
             {split.remaining === 0
@@ -431,7 +431,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
           </p>
         )}
         {submitted && split.error && split.error !== 'errors.amount' && (
-          <p className="mt-2 px-1 text-sm text-red-600 dark:text-red-400">{t(split.error)}</p>
+          <p className="mt-2 px-1 text-sm text-danger">{t(split.error)}</p>
         )}
       </section>
 

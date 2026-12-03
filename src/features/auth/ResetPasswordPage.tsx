@@ -18,7 +18,7 @@ export function ResetPasswordPage() {
         title={t('auth.linkExpired')}
         subtitle={t('auth.linkExpiredText')}
         footer={
-          <Link to="/forgot-password" className="font-medium text-accent">
+          <Link to="/forgot-password" className="font-medium text-accent-fg">
             {t('auth.requestNewLink')}
           </Link>
         }

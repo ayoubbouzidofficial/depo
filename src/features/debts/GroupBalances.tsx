@@ -34,7 +34,7 @@ export function GroupBalances({ group }: { group: Group }) {
       <ListSection title={t('debts.whoOwesWhom')}>
         {transfers.length === 0 ? (
           <p className="flex items-center gap-2 px-4 py-4 text-sm text-muted">
-            <CircleCheck size={18} className="text-accent" /> {t('debts.everyoneSettled')}
+            <CircleCheck size={18} className="text-accent-fg" /> {t('debts.everyoneSettled')}
           </p>
         ) : (
           transfers.map((tr) => {
@@ -66,7 +66,7 @@ export function GroupBalances({ group }: { group: Group }) {
       </ListSection>
       <p className="mt-2 px-1 text-xs text-muted">{t('debts.simplified', { currency: group.currency })}</p>
       {missing && (
-        <p className="mt-1 flex items-center gap-1.5 px-1 text-xs text-amber-600 dark:text-amber-400">
+        <p className="mt-1 flex items-center gap-1.5 px-1 text-xs text-warning">
           <TriangleAlert size={13} /> {t('debts.rateMissing')}
         </p>
       )}

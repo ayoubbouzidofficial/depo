@@ -156,7 +156,7 @@ function ProfileHeader({ profile }: { profile: Profile }) {
         <p className="truncate text-lg font-semibold">{profile.full_name || profile.username}</p>
         <p className="truncate text-sm text-muted" dir="ltr">@{profile.username}</p>
         <p className="truncate text-sm text-muted">{email}</p>
-        {uploadError && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{t(uploadError)}</p>}
+        {uploadError && <p className="mt-1 text-sm text-danger">{t(uploadError)}</p>}
       </div>
     </Card>
   )

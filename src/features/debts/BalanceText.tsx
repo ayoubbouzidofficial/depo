@@ -13,7 +13,7 @@ export function BalanceText({ byCurrency, className = '' }: { byCurrency: ByCurr
   return (
     <span className={`flex flex-col ${className}`}>
       {entries.map(([cur, v]) => (
-        <span key={cur} className={v > 0 ? 'text-accent' : 'text-red-600 dark:text-red-400'}>
+        <span key={cur} className={v > 0 ? 'text-accent-fg' : 'text-danger'}>
           {v > 0
             ? t('debts.owesYou', { amount: formatMoney(v, cur, i18n.language) })
             : t('debts.youOwe', { amount: formatMoney(-v, cur, i18n.language) })}

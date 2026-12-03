@@ -40,11 +40,11 @@ export function ChatRoomPage() {
   return (
     <div className="mx-auto flex h-dvh max-w-lg flex-col">
       <header className="flex items-center gap-3 border-b border-line bg-card/90 px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 backdrop-blur-lg">
-        <Link to="/chat" aria-label={t('common.back')} className="flex size-10 items-center justify-center rounded-full hover:bg-bg">
+        <Link to="/chat" aria-label={t('common.back')} className="flex size-10 items-center justify-center rounded-full hover:bg-raised">
           <ChevronLeft size={24} className="rtl:rotate-180" />
         </Link>
         {isGroup ? (
-          <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent">
+          <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent-fg">
             <Users size={18} />
           </span>
         ) : (
@@ -138,7 +138,7 @@ function Bubble({
           mine ? 'rounded-ee-md bg-accent text-white' : 'rounded-es-md border border-line bg-card'
         }`}
       >
-        {senderName && <p className="mb-0.5 text-xs font-semibold text-accent">{senderName}</p>}
+        {senderName && <p className="mb-0.5 text-xs font-semibold text-accent-fg">{senderName}</p>}
         <p dir="auto" className="text-[15px] leading-snug break-words whitespace-pre-wrap">
           {message.body}
         </p>
@@ -187,7 +187,7 @@ function Composer({ conversationId }: { conversationId: string }) {
       onSubmit={submit}
       className="border-t border-line bg-card px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
-      {send.error && <p className="mb-2 text-sm text-red-600 dark:text-red-400">{send.error.message}</p>}
+      {send.error && <p className="mb-2 text-sm text-danger">{send.error.message}</p>}
       <div className="flex items-end gap-2">
         <textarea
           ref={box}

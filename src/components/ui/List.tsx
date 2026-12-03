@@ -6,7 +6,7 @@ export function ListSection({ title, children }: { title?: string; children: Rea
   return (
     <section>
       {title && <h2 className="px-1 pb-2 text-[13px] font-medium text-muted">{title}</h2>}
-      <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">{children}</div>
+      <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card">{children}</div>
     </section>
   )
 }
@@ -29,20 +29,20 @@ export function ListRow({ icon: Icon, label, value, to, onClick, danger, disable
       {Icon && (
         <span
           className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${
-            danger ? 'bg-red-500/10 text-red-600 dark:text-red-400' : 'bg-accent-soft text-accent'
+            danger ? 'bg-danger/10 text-danger' : 'bg-accent-soft text-accent-fg'
           }`}
         >
-          <Icon size={18} />
+          <Icon size={18} strokeWidth={1.75} />
         </span>
       )}
-      <span className={`flex-1 text-start text-[15px] ${danger ? 'text-red-600 dark:text-red-400' : ''}`}>{label}</span>
+      <span className={`flex-1 text-start text-[15px] ${danger ? 'text-danger' : ''}`}>{label}</span>
       {value && <span className="truncate text-sm text-muted">{value}</span>}
       {trailing}
       {to && <ChevronRight size={18} className="shrink-0 text-muted rtl:rotate-180" />}
     </>
   )
-  const cls = `flex min-h-14 w-full items-center gap-3 px-4 py-2.5 transition ${
-    disabled ? 'opacity-50' : 'hover:bg-bg active:bg-bg'
+  const cls = `flex min-h-14 w-full items-center gap-3 px-4 py-2.5 transition-colors duration-150 ${
+    disabled ? 'opacity-50' : 'hover:bg-raised active:bg-raised'
   }`
 
   if (to && !disabled)

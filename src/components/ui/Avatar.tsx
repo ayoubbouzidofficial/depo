@@ -16,7 +16,7 @@ export function Avatar({ url, name = '', size = 40, className = '' }: Props) {
   return (
     <div
       style={{ width: size, height: size, fontSize: size * 0.38 }}
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-soft font-semibold text-accent ${className}`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-soft font-semibold text-accent-fg ${className}`}
     >
       {url ? <img src={url} alt="" className="size-full object-cover" /> : initials || '?'}
     </div>

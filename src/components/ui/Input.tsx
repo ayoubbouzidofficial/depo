@@ -10,6 +10,7 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
 
 export function Input({ label, error, leading, className = '', ...props }: Props) {
   const id = useId()
+  const errorId = `${id}-error`
   const { t } = useTranslation()
   return (
     <div className={className}>
@@ -17,19 +18,24 @@ export function Input({ label, error, leading, className = '', ...props }: Props
         {label}
       </label>
       <div
-        className={`flex h-12 items-center rounded-xl border bg-card px-3.5 transition focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15 ${
-          error ? 'border-red-500' : 'border-line'
+        className={`flex h-12 items-center rounded-[var(--radius-control)] border bg-card px-3.5 transition-[border-color,box-shadow] duration-150 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/20 ${
+          error ? 'border-danger' : 'border-line hover:border-muted/40'
         }`}
       >
         {leading && <span className="me-1 text-muted">{leading}</span>}
         <input
           id={id}
           aria-invalid={!!error}
-          className="h-full w-full bg-transparent text-[15px] outline-none placeholder:text-muted/70"
+          aria-describedby={error ? errorId : undefined}
+          className="h-full w-full bg-transparent text-[15px] outline-none placeholder:text-muted/70 disabled:opacity-50"
           {...props}
         />
       </div>
-      {error && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{t(error)}</p>}
+      {error && (
+        <p id={errorId} className="mt-1.5 text-sm text-danger">
+          {t(error)}
+        </p>
+      )}
     </div>
   )
 }

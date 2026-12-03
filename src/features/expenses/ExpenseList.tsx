@@ -15,7 +15,7 @@ export function ExpenseList({ groupId }: { groupId?: string }) {
   if (!data?.length)
     return (
       <div className="flex flex-col items-center rounded-2xl border border-dashed border-line px-6 py-10 text-center">
-        <span className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+        <span className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
           <Receipt size={22} />
         </span>
         <p className="font-medium">{t('expenses.empty')}</p>

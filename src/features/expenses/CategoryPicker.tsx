@@ -18,7 +18,7 @@ export function CategoryPicker({ value, onChange }: { value: Category; onChange:
               onClick={() => onChange(c)}
               aria-pressed={on}
               className={`flex flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-[11px] leading-tight transition ${
-                on ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-card text-muted hover:text-ink'
+                on ? 'border-accent bg-accent-soft text-accent-fg' : 'border-line bg-card text-muted hover:text-ink'
               }`}
             >
               <Icon size={20} />

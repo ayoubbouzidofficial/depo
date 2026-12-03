@@ -51,10 +51,10 @@ export function SignupPage() {
   if (checkEmail) {
     return (
       <AuthLayout title={t('auth.checkInbox')} subtitle={t('auth.confirmSent', { email: form.email })}>
-        <div className="flex justify-center text-accent">
+        <div className="flex justify-center text-accent-fg">
           <MailCheck size={48} strokeWidth={1.5} />
         </div>
-        <Link to="/login" className="mt-8 block text-center font-medium text-accent">
+        <Link to="/login" className="mt-8 block text-center font-medium text-accent-fg">
           {t('auth.backToLogin')}
         </Link>
       </AuthLayout>
@@ -68,7 +68,7 @@ export function SignupPage() {
       footer={
         <>
           {t('auth.haveAccount')}{' '}
-          <Link to="/login" className="font-medium text-accent">
+          <Link to="/login" className="font-medium text-accent-fg">
             {t('auth.login')}
           </Link>
         </>

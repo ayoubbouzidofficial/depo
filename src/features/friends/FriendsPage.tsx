@@ -134,7 +134,7 @@ function SearchResults({ query }: { query: string }) {
                 </SmallButton>
               )}
               {f?.status === 'accepted' && (
-                <span className="flex items-center gap-1 text-sm text-accent">
+                <span className="flex items-center gap-1 text-sm text-accent-fg">
                   <Users size={16} /> {t('friends.isFriend')}
                 </span>
               )}
@@ -228,7 +228,7 @@ function Empty({ text, icon }: { text: string; icon?: boolean }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center text-muted">
       {icon && (
-        <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+        <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
           <Users size={26} />
         </span>
       )}

@@ -38,7 +38,7 @@ export function DeleteAccountPage() {
     <div>
       <PageHeader title={t('settings.deleteAccount')} />
       <Card className="space-y-4">
-        <div className="flex gap-3 rounded-xl bg-red-500/10 p-4 text-sm text-red-700 dark:text-red-300">
+        <div className="flex gap-3 rounded-xl bg-danger/10 p-4 text-sm text-danger">
           <TriangleAlert size={20} className="shrink-0" />
           <p>{t('settings.deleteWarning')}</p>
         </div>
@@ -55,7 +55,7 @@ export function DeleteAccountPage() {
           onClick={onDelete}
           disabled={!confirmed}
           loading={loading}
-          className="w-full bg-red-600! text-white! hover:brightness-110"
+          className="w-full bg-danger! text-white! hover:brightness-110"
         >
           {t('settings.deleteButton')}
         </Button>

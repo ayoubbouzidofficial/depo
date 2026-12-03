@@ -51,7 +51,7 @@ export function ExpenseDetailPage() {
       <FormError message={del.error?.message} />
 
       <Card className="text-center">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
           <Icon size={26} />
         </span>
         <p dir="auto" className="mt-3 text-lg font-semibold">
@@ -69,7 +69,7 @@ export function ExpenseDetailPage() {
           {t(`categories.${e.category}`)} · {formatDay(e.spent_at, lang)}
         </p>
         {e.group && (
-          <Link to={`/groups/${e.group.id}`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+          <Link to={`/groups/${e.group.id}`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg">
             <Users size={15} /> {e.group.name}
           </Link>
         )}

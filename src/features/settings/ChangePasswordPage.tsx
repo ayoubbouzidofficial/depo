@@ -13,7 +13,7 @@ export function ChangePasswordPage() {
       <PageHeader title={t('settings.changePassword')} />
       <Card>
         {done && (
-          <p className="mb-4 flex items-center gap-2 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent">
+          <p className="mb-4 flex items-center gap-2 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-fg">
             <CircleCheck size={18} /> {t('settings.passwordChanged')}
           </p>
         )}

@@ -34,7 +34,7 @@ export function LoginPage() {
       footer={
         <>
           {t('auth.newHere')}{' '}
-          <Link to="/signup" className="font-medium text-accent">
+          <Link to="/signup" className="font-medium text-accent-fg">
             {t('auth.createAccount')}
           </Link>
         </>
@@ -61,7 +61,7 @@ export function LoginPage() {
           error={errors.password}
         />
         <div className="text-end">
-          <Link to="/forgot-password" className="text-sm font-medium text-accent">
+          <Link to="/forgot-password" className="text-sm font-medium text-accent-fg">
             {t('auth.forgot')}
           </Link>
         </div>

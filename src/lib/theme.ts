@@ -14,9 +14,13 @@ export const useTheme = create<ThemeState>()(
 
 const media = window.matchMedia('(prefers-color-scheme: dark)')
 
+/** Same logic as the inline script in index.html (which runs before the first paint). */
 function apply(mode: ThemeMode) {
   const dark = mode === 'dark' || (mode === 'system' && media.matches)
-  document.documentElement.classList.toggle('dark', dark)
+  const root = document.documentElement
+  root.classList.toggle('dark', dark)
+  root.style.colorScheme = dark ? 'dark' : 'light' // native scrollbars, date pickers, selects follow the theme
+  root.style.backgroundColor = dark ? '#08090b' : '#f5f6f8'
 }
 
 /** Call once at startup: keeps the <html> "dark" class in sync with the setting and the OS. */

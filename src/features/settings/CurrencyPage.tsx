@@ -28,7 +28,7 @@ export function CurrencyPage() {
           t('currency.updated', { when: relativeTime(fx.data.fetched_at, lang) })
         ) : (
           <>
-            <TriangleAlert size={13} className="text-amber-500" /> {t('currency.unavailable')}
+            <TriangleAlert size={13} className="text-warning" /> {t('currency.unavailable')}
           </>
         )}
       </p>
@@ -48,7 +48,7 @@ export function CurrencyPage() {
                 </span>
               }
               onClick={() => update.mutate({ main_currency: code })}
-              trailing={<Check size={20} className={current === code ? 'text-accent' : 'invisible'} aria-hidden={current !== code} />}
+              trailing={<Check size={20} className={current === code ? 'text-accent-fg' : 'invisible'} aria-hidden={current !== code} />}
             />
           )
         })}

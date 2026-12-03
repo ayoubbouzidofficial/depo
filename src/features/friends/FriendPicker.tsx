@@ -23,7 +23,7 @@ export function FriendPicker({ people, selected, onToggle }: Props) {
             role="checkbox"
             aria-checked={on}
             onClick={() => onToggle(p.id)}
-            className="flex w-full items-center gap-3 px-4 py-3 text-start transition hover:bg-bg"
+            className="flex w-full items-center gap-3 px-4 py-3 text-start transition hover:bg-raised"
           >
             <Avatar url={p.avatar_url} name={p.full_name || p.username} size={40} />
             <div className="min-w-0 flex-1">

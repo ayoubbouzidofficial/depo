@@ -81,7 +81,7 @@ export function ActivityPage() {
               <MonthlyChart data={monthly.totals} selected={month} currency={main} onSelect={setMonth} />
             </div>
             {(monthly.missing || cats.missing) && (
-              <p className="mt-2 flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400">
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-warning">
                 <TriangleAlert size={13} /> {t('debts.rateMissing')}
               </p>
             )}
@@ -94,7 +94,7 @@ export function ActivityPage() {
                 const pct = Math.round(r.share * 100)
                 return (
                   <div key={r.category} className="flex items-center gap-3 px-4 py-3" title={`${t(`categories.${r.category}`)}: ${pct}%`}>
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-fg">
                       <Icon size={18} />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -106,7 +106,7 @@ export function ActivityPage() {
                       </div>
                       <div className="mt-1.5 flex items-center gap-2">
                         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-bg">
-                          <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(pct, 2)}%` }} />
+                          <div className="h-full rounded-full bg-chart" style={{ width: `${Math.max(pct, 2)}%` }} />
                         </div>
                         <span className="w-9 shrink-0 text-end text-xs text-muted tabular-nums">{pct}%</span>
                       </div>
@@ -126,9 +126,9 @@ export function ActivityPage() {
                 <Link
                   key={`${it.kind}-${it.id}`}
                   to={it.kind === 'shared' ? `/expenses/${it.id}` : `/personal/${it.id}`}
-                  className="flex items-center gap-3 px-4 py-3 transition hover:bg-bg"
+                  className="flex items-center gap-3 px-4 py-3 transition hover:bg-raised"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-fg">
                     <Icon size={18} />
                   </span>
                   <div className="min-w-0 flex-1">

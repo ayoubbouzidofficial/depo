@@ -25,7 +25,7 @@ export function FormError({ message }: { message?: string }) {
   const { t } = useTranslation()
   if (!message) return null
   return (
-    <p role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
+    <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
       {t(message)}
     </p>
   )

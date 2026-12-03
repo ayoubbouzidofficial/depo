@@ -23,7 +23,7 @@ export function LanguagePage() {
             key={l.code}
             label={l.name}
             onClick={() => choose(l.code)}
-            trailing={i18n.language === l.code ? <Check size={20} className="text-accent" /> : null}
+            trailing={i18n.language === l.code ? <Check size={20} className="text-accent-fg" /> : null}
           />
         ))}
       </ListSection>

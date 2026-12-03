@@ -121,7 +121,7 @@ export function NotificationsPage() {
       <PageHeader title={t('settings.notifications')} />
 
       {support !== 'ok' && (
-        <p className="flex gap-2.5 rounded-xl bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
+        <p className="flex gap-2.5 rounded-xl bg-warning/10 px-4 py-3 text-sm text-warning">
           {support === 'ios-needs-install' ? <Smartphone size={18} className="mt-px shrink-0" /> : <TriangleAlert size={18} className="mt-px shrink-0" />}
           <span>{t(`notif.support.${support}`)}</span>
         </p>
@@ -130,7 +130,7 @@ export function NotificationsPage() {
 
       <ListSection>
         <label className="flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-fg">
             <BellRing size={18} />
           </span>
           <span className="min-w-0 flex-1">
@@ -170,11 +170,11 @@ export function NotificationsPage() {
                 key={f.value}
                 type="button"
                 onClick={() => save.mutate({ ...s, frequency: f.value })}
-                className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-start transition hover:bg-bg"
+                className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-start transition hover:bg-raised"
                 aria-pressed={s.frequency === f.value}
               >
                 <span className="flex-1 text-[15px]">{f.label}</span>
-                <Check size={20} className={s.frequency === f.value ? 'text-accent' : 'invisible'} />
+                <Check size={20} className={s.frequency === f.value ? 'text-accent-fg' : 'invisible'} />
               </button>
             ))}
             {s.frequency === 'custom' && (
@@ -204,7 +204,7 @@ export function NotificationsPage() {
             <Button variant="secondary" onClick={sendTest} disabled={!deviceOn} className="w-full">
               {t('notif.sendTest')}
             </Button>
-            {testResult && <p className="text-center text-sm text-accent">{t(testResult)}</p>}
+            {testResult && <p className="text-center text-sm text-accent-fg">{t(testResult)}</p>}
           </div>
         </>
       )}

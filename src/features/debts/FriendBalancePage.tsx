@@ -97,7 +97,7 @@ export function FriendBalancePage() {
           const inMyFavour = e.creditor === uid
           const body = (
             <>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-fg">
                 <Icon size={18} />
               </span>
               <div className="min-w-0 flex-1">
@@ -109,7 +109,7 @@ export function FriendBalancePage() {
               <span
                 dir="ltr"
                 className={`text-sm font-medium tabular-nums ${
-                  e.kind === 'settlement' ? 'text-muted' : inMyFavour ? 'text-accent' : 'text-red-600 dark:text-red-400'
+                  e.kind === 'settlement' ? 'text-muted' : inMyFavour ? 'text-accent-fg' : 'text-danger'
                 }`}
               >
                 {e.kind === 'settlement' ? '' : inMyFavour ? '+' : '−'}
@@ -120,7 +120,7 @@ export function FriendBalancePage() {
           return (
             <div key={`${e.kind}-${e.ref_id}-${e.debtor}`} className="flex items-center">
               {e.kind === 'expense' ? (
-                <Link to={`/expenses/${e.ref_id}`} className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 hover:bg-bg">
+                <Link to={`/expenses/${e.ref_id}`} className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 hover:bg-raised">
                   {body}
                 </Link>
               ) : (
@@ -132,7 +132,7 @@ export function FriendBalancePage() {
                   onClick={() => remove(e)}
                   aria-label={t('debts.delete')}
                   title={t('debts.delete')}
-                  className="mx-2 flex size-9 shrink-0 items-center justify-center rounded-full text-muted hover:text-red-600"
+                  className="mx-2 flex size-9 shrink-0 items-center justify-center rounded-full text-muted hover:text-danger"
                 >
                   <Trash2 size={16} />
                 </button>

@@ -31,12 +31,12 @@ export function ChatListPage() {
 
       {data && data.length === 0 && (
         <div className="flex flex-col items-center px-6 py-14 text-center">
-          <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+          <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
             <MessageCircle size={26} />
           </span>
           <p className="font-medium">{t('chat.empty')}</p>
           <p className="mt-1 text-sm text-muted">{t('chat.emptyHint')}</p>
-          <Link to="/chat/new" className="mt-5 text-sm font-medium text-accent">
+          <Link to="/chat/new" className="mt-5 text-sm font-medium text-accent-fg">
             {t('chat.startChat')}
           </Link>
         </div>
@@ -65,11 +65,11 @@ function ConversationRow({ c }: { c: ConversationSummary }) {
   const unread = c.unread > 0
 
   return (
-    <Link to={`/chat/${c.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-bg active:bg-bg">
+    <Link to={`/chat/${c.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-raised active:bg-raised">
       {c.type === 'direct' ? (
         <Avatar url={c.other_avatar_url} name={name} size={48} />
       ) : (
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-fg">
           <Users size={22} />
         </span>
       )}
@@ -77,7 +77,7 @@ function ConversationRow({ c }: { c: ConversationSummary }) {
         <div className="flex items-baseline justify-between gap-2">
           <p className="truncate text-[15px] font-medium">{name}</p>
           {c.last_message_at && (
-            <span className={`shrink-0 text-xs ${unread ? 'font-medium text-accent' : 'text-muted'}`}>
+            <span className={`shrink-0 text-xs ${unread ? 'font-medium text-accent-fg' : 'text-muted'}`}>
               {shortWhen(c.last_message_at, i18n.language)}
             </span>
           )}

@@ -51,7 +51,7 @@ export function MonthlyChart({ data, selected, currency, onSelect }: { data: Row
             />
             <Bar dataKey="total" radius={[4, 4, 0, 0]} maxBarSize={34} minPointSize={2} onClick={(_, i) => onSelect(rows[i].month)}>
               {rows.map((r) => (
-                <Cell key={r.month} cursor="pointer" fill={r.month === selected ? 'var(--color-accent)' : 'var(--color-chart-dim)'} />
+                <Cell key={r.month} cursor="pointer" fill={r.month === selected ? 'var(--color-chart)' : 'var(--color-chart-dim)'} />
               ))}
             </Bar>
           </BarChart>

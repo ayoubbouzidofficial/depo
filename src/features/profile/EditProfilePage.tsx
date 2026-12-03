@@ -70,7 +70,7 @@ function EditForm({ profile }: { profile: Profile }) {
         <Button type="submit" loading={update.isPending} disabled={!dirty} className="w-full">
           {t('common.save')}
         </Button>
-        {saved && !dirty && <p className="text-center text-sm text-accent">{t('common.saved')}</p>}
+        {saved && !dirty && <p className="text-center text-sm text-accent-fg">{t('common.saved')}</p>}
       </form>
     </Card>
   )

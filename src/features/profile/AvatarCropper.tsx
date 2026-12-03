@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import Cropper, { type Area } from "react-easy-crop";
@@ -36,13 +36,23 @@ export function AvatarCropper({ src, busy, onCancel, onConfirm }: Props) {
     };
   }, [busy, onCancel]);
 
+  // Keyboard focus: move into the dialog when it opens, give it back to the photo button when it closes
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+    return () => previous?.focus?.();
+  }, []);
+
   // Rendered into <body> (portal) so no parent's overflow/transform can squash or clip it.
   return createPortal(
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={t("crop.title")}
-      className="fixed inset-0 z-50 flex h-dvh flex-col bg-black text-white"
+      className="fixed inset-0 z-50 flex h-dvh flex-col bg-black text-white outline-none"
     >
       <header className="shrink-0 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-3 text-center">
         <h2 className="text-lg font-semibold">{t("crop.title")}</h2>

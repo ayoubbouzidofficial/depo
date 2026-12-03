@@ -76,7 +76,7 @@ export function GroupDetailPage() {
       <section>
         <div className="flex items-center justify-between px-1 pb-2">
           <h2 className="text-[13px] font-medium text-muted">{t('expenses.title')}</h2>
-          <Link to={`/expenses/new?group=${group.id}`} className="flex items-center gap-1 text-sm font-medium text-accent">
+          <Link to={`/expenses/new?group=${group.id}`} className="flex items-center gap-1 text-sm font-medium text-accent-fg">
             <Plus size={16} /> {t('expenses.add')}
           </Link>
         </div>
@@ -99,7 +99,7 @@ export function GroupDetailPage() {
                 </p>
               </div>
               {m.role === 'admin' && (
-                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">{t('groups.admin')}</span>
+                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-fg">{t('groups.admin')}</span>
               )}
               {isAdmin && m.id !== uid && (
                 <button
@@ -108,7 +108,7 @@ export function GroupDetailPage() {
                   disabled={remove.isPending}
                   aria-label={t('groups.remove')}
                   title={t('groups.remove')}
-                  className="flex size-9 items-center justify-center rounded-full border border-line text-muted transition hover:text-red-600"
+                  className="flex size-9 items-center justify-center rounded-full border border-line text-muted transition hover:text-danger"
                 >
                   <X size={16} />
                 </button>
@@ -142,7 +142,7 @@ function GroupHeader({ group, canRename }: { group: Group; canRename: boolean })
 
   return (
     <Card className="flex items-center gap-4">
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent-fg">
         <Users size={26} />
       </span>
       <div className="min-w-0 flex-1">
@@ -172,7 +172,7 @@ function GroupHeader({ group, canRename }: { group: Group; canRename: boolean })
                 }}
                 aria-label={t('groups.rename')}
                 title={t('groups.rename')}
-                className="flex size-8 items-center justify-center rounded-full text-muted hover:bg-bg"
+                className="flex size-8 items-center justify-center rounded-full text-muted hover:bg-raised"
               >
                 <Pencil size={15} />
               </button>
@@ -182,7 +182,7 @@ function GroupHeader({ group, canRename }: { group: Group; canRename: boolean })
         <p className="text-sm text-muted">
           {t('groups.memberCount', { count: group.members.length })} · <span dir="ltr">{group.currency}</span>
         </p>
-        {rename.error && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{rename.error.message}</p>}
+        {rename.error && <p className="mt-1 text-sm text-danger">{rename.error.message}</p>}
       </div>
     </Card>
   )

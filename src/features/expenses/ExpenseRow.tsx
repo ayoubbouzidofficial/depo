@@ -17,13 +17,13 @@ export function ExpenseRow({ expense: e, showGroup }: { expense: Expense; showGr
 
   let status: { text: string; cls: string }
   if (!involved) status = { text: t('expenses.notInvolved'), cls: 'text-muted' }
-  else if (net > 0.004) status = { text: t('expenses.youLent', { amount: formatMoney(net, e.currency, lang) }), cls: 'text-accent' }
-  else if (net < -0.004) status = { text: t('expenses.youOwe', { amount: formatMoney(myShare, e.currency, lang) }), cls: 'text-red-600 dark:text-red-400' }
+  else if (net > 0.004) status = { text: t('expenses.youLent', { amount: formatMoney(net, e.currency, lang) }), cls: 'text-accent-fg' }
+  else if (net < -0.004) status = { text: t('expenses.youOwe', { amount: formatMoney(myShare, e.currency, lang) }), cls: 'text-danger' }
   else status = { text: t('expenses.settledShare'), cls: 'text-muted' }
 
   return (
-    <Link to={`/expenses/${e.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-bg active:bg-bg">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+    <Link to={`/expenses/${e.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-raised active:bg-raised">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-fg">
         <Icon size={20} />
       </span>
       <div className="min-w-0 flex-1">

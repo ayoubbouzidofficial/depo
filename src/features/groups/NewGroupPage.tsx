@@ -57,7 +57,7 @@ export function NewGroupPage() {
         <section>
           <div className="flex items-baseline justify-between px-1 pb-2">
             <h2 className="text-[13px] font-medium text-muted">{t('groups.selectFriends')}</h2>
-            {selected.size > 0 && <span className="text-[13px] text-accent">{t('groups.selected', { count: selected.size })}</span>}
+            {selected.size > 0 && <span className="text-[13px] text-accent-fg">{t('groups.selected', { count: selected.size })}</span>}
           </div>
           {isLoading ? (
             <FullScreenSpinner />

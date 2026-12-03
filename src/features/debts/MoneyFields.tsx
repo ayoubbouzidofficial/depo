@@ -31,7 +31,7 @@ export function MoneyFields({
           value={amount}
           onChange={(e) => onAmount(e.target.value)}
           className={`h-14 min-w-0 flex-1 rounded-xl border bg-card px-3.5 text-3xl font-semibold tabular-nums outline-none focus:border-accent ${
-            error ? 'border-red-500' : 'border-line'
+            error ? 'border-danger' : 'border-line'
           }`}
         />
         <div className="relative">
@@ -48,7 +48,7 @@ export function MoneyFields({
           <ChevronDown size={16} className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-muted" />
         </div>
       </div>
-      {error && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{t(error)}</p>}
+      {error && <p className="mt-1.5 text-sm text-danger">{t(error)}</p>}
     </div>
   )
 }
