@@ -34,3 +34,14 @@ body {
   @apply bg-bg text-ink font-sans antialiased;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Photo cropper: undo Tailwind's base rule (img { max-width: 100%; height: auto })
+   which fights react-easy-crop's own image sizing and can leave the crop area blank. */
+.avatar-cropper img {
+  max-width: none;
+  height: auto;
+}
+.avatar-cropper .reactEasyCrop_Contain {
+  max-width: 100%;
+  max-height: 100%;
+}
