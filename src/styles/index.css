@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/* Dark mode is toggled by a "dark" class on <html> (set from the theme store). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-accent: #0f9d8a;
+  --color-accent-soft: #e3f4f1;
+  --color-bg: #f5f6f8;
+  --color-card: #ffffff;
+  --color-line: #e7e8ec;
+  --color-ink: #121316;
+  --color-muted: #6b6f78;
+}
+
+.dark {
+  --color-accent-soft: #10302c;
+  --color-bg: #0b0c0e;
+  --color-card: #16181c;
+  --color-line: #24272d;
+  --color-ink: #f3f4f6;
+  --color-muted: #8d929c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
