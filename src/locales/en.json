@@ -63,7 +63,11 @@
     "usernameTaken": "That username is taken",
     "uploadFailed": "Upload failed",
     "generic": "Something went wrong",
-    "groupName": "Enter a group name (max 60 characters)"
+    "groupName": "Enter a group name (max 60 characters)",
+    "amount": "Enter an amount greater than 0",
+    "noOne": "Choose at least one person",
+    "percentSum": "Percentages must add up to 100%",
+    "exactSum": "Amounts must add up to the total"
   },
   "profile": {
     "title": "Profile",
@@ -159,12 +163,57 @@
     "leaveConfirm": "Leave this group?",
     "delete": "Delete group",
     "deleteConfirm": "Delete this group for everyone? Its chat will be deleted too.",
-    "expensesSoon": "Shared expenses for this group are coming in the next phases.",
     "noFriendsToAdd": "No friends to add. Add friends first, or they are all already in this group."
   },
   "currency": {
     "updated": "Exchange rates updated {{when}}",
     "unavailable": "Exchange rates unavailable right now",
     "attribution": "Rates by Exchange Rate API"
+  },
+  "expenses": {
+    "title": "Expenses",
+    "add": "Add expense",
+    "edit": "Edit",
+    "with": "Shared with",
+    "chooseWith": "Choose a group or a friend",
+    "amount": "Amount",
+    "currency": "Currency",
+    "note": "Note",
+    "notePlaceholder": "What was it for?",
+    "category": "Category",
+    "date": "Date",
+    "paidBy": "Paid by",
+    "split": "Split",
+    "equal": "Equally",
+    "percent": "By %",
+    "exact": "Exact",
+    "remaining": "{{value}} left to assign",
+    "over": "{{value}} too much",
+    "balanced": "Adds up to the total",
+    "save": "Save expense",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this expense for everyone?",
+    "you": "You",
+    "paidByLine": "{{name}} paid {{amount}}",
+    "youLent": "you lent {{amount}}",
+    "youOwe": "you owe {{amount}}",
+    "notInvolved": "not involved",
+    "settledShare": "your share",
+    "addedBy": "Added by {{name}}",
+    "empty": "No expenses yet",
+    "emptyHint": "Add the first expense to start splitting.",
+    "noContext": "Create a group or add a friend first to share an expense."
+  },
+  "categories": {
+    "food": "Food & drinks",
+    "groceries": "Groceries",
+    "transport": "Transport",
+    "housing": "Housing",
+    "bills": "Bills",
+    "shopping": "Shopping",
+    "entertainment": "Fun",
+    "travel": "Travel",
+    "health": "Health",
+    "other": "Other"
   }
 }

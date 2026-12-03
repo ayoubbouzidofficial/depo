@@ -55,9 +55,12 @@ export function HomePage() {
         </div>
       </section>
 
-      <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ink py-3.5 font-medium text-bg transition active:scale-[0.98]">
+      <Link
+        to="/expenses/new"
+        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ink py-3.5 font-medium text-bg transition active:scale-[0.98]"
+      >
         <Plus size={18} /> {t('home.addExpense')}
-      </button>
+      </Link>
 
       <Card>
         <h2 className="font-semibold">{t('home.recent')}</h2>

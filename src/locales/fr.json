@@ -63,7 +63,11 @@
     "usernameTaken": "Ce nom d'utilisateur est déjà pris",
     "uploadFailed": "Échec de l'envoi",
     "generic": "Une erreur s'est produite",
-    "groupName": "Saisissez un nom de groupe (60 caractères max.)"
+    "groupName": "Saisissez un nom de groupe (60 caractères max.)",
+    "amount": "Saisissez un montant supérieur à 0",
+    "noOne": "Choisissez au moins une personne",
+    "percentSum": "Les pourcentages doivent faire 100 %",
+    "exactSum": "Les montants doivent égaler le total"
   },
   "profile": {
     "title": "Profil",
@@ -159,12 +163,57 @@
     "leaveConfirm": "Quitter ce groupe ?",
     "delete": "Supprimer le groupe",
     "deleteConfirm": "Supprimer ce groupe pour tout le monde ? Sa discussion sera aussi supprimée.",
-    "expensesSoon": "Les dépenses partagées de ce groupe arrivent dans les prochaines phases.",
     "noFriendsToAdd": "Aucun ami à ajouter. Ajoutez d'abord des amis, ou ils sont déjà tous dans ce groupe."
   },
   "currency": {
     "updated": "Taux de change mis à jour {{when}}",
     "unavailable": "Taux de change indisponibles pour le moment",
     "attribution": "Taux fournis par Exchange Rate API"
+  },
+  "expenses": {
+    "title": "Dépenses",
+    "add": "Ajouter une dépense",
+    "edit": "Modifier",
+    "with": "Partagée avec",
+    "chooseWith": "Choisissez un groupe ou un ami",
+    "amount": "Montant",
+    "currency": "Devise",
+    "note": "Note",
+    "notePlaceholder": "C'était pour quoi ?",
+    "category": "Catégorie",
+    "date": "Date",
+    "paidBy": "Payé par",
+    "split": "Répartition",
+    "equal": "Égale",
+    "percent": "En %",
+    "exact": "Exacte",
+    "remaining": "Reste {{value}} à répartir",
+    "over": "{{value}} en trop",
+    "balanced": "Le total est atteint",
+    "save": "Enregistrer la dépense",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer cette dépense pour tout le monde ?",
+    "you": "Vous",
+    "paidByLine": "{{name}} a payé {{amount}}",
+    "youLent": "vous avez avancé {{amount}}",
+    "youOwe": "vous devez {{amount}}",
+    "notInvolved": "non concerné",
+    "settledShare": "votre part",
+    "addedBy": "Ajoutée par {{name}}",
+    "empty": "Aucune dépense",
+    "emptyHint": "Ajoutez la première dépense pour commencer à partager.",
+    "noContext": "Créez un groupe ou ajoutez un ami d'abord pour partager une dépense."
+  },
+  "categories": {
+    "food": "Repas & boissons",
+    "groceries": "Courses",
+    "transport": "Transport",
+    "housing": "Logement",
+    "bills": "Factures",
+    "shopping": "Shopping",
+    "entertainment": "Loisirs",
+    "travel": "Voyage",
+    "health": "Santé",
+    "other": "Autre"
   }
 }

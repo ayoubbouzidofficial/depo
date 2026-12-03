@@ -45,3 +45,14 @@ export function relativeTime(iso: string, lang: string) {
   if (abs < 86400) return rtf.format(Math.round(sec / 3600), 'hour')
   return rtf.format(Math.round(sec / 86400), 'day')
 }
+
+/** Today as "YYYY-MM-DD" in the user's own time zone (for <input type="date">). */
+export const todayISO = () => new Date().toLocaleDateString('en-CA')
+
+/** Formats a "YYYY-MM-DD" date like "3 Dec" (adds the year if not this year). */
+export function formatDay(day: string, lang: string) {
+  const [y, m, d] = day.split('-').map(Number)
+  const date = new Date(y, m - 1, d)
+  const sameYear = y === new Date().getFullYear()
+  return new Intl.DateTimeFormat(intlLocale(lang), { day: 'numeric', month: 'short', ...(sameYear ? {} : { year: 'numeric' }) }).format(date)
+}

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Check, LogOut, MessageCircle, Pencil, Receipt, Trash2, UserPlus, Users, X } from 'lucide-react'
+import { Check, LogOut, MessageCircle, Pencil, Plus, Trash2, UserPlus, Users, X } from 'lucide-react'
 import { Avatar } from '../../components/ui/Avatar'
 import { Card } from '../../components/ui/Card'
 import { ListRow, ListSection } from '../../components/ui/List'
@@ -9,6 +9,7 @@ import { PageHeader } from '../../components/ui/PageHeader'
 import { FullScreenSpinner } from '../../components/ui/Spinner'
 import { FormError } from '../auth/AuthLayout'
 import { useUserId } from '../auth/useAuth'
+import { ExpenseList } from '../expenses/ExpenseList'
 import { useDeleteGroup, useGroup, useRemoveMember, useRenameGroup, type Group } from './api'
 
 export function GroupDetailPage() {
@@ -69,12 +70,15 @@ export function GroupDetailPage() {
         </Link>
       </div>
 
-      <Card className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-          <Receipt size={20} />
-        </span>
-        <p className="text-sm text-muted">{t('groups.expensesSoon')}</p>
-      </Card>
+      <section>
+        <div className="flex items-center justify-between px-1 pb-2">
+          <h2 className="text-[13px] font-medium text-muted">{t('expenses.title')}</h2>
+          <Link to={`/expenses/new?group=${group.id}`} className="flex items-center gap-1 text-sm font-medium text-accent">
+            <Plus size={16} /> {t('expenses.add')}
+          </Link>
+        </div>
+        <ExpenseList groupId={group.id} />
+      </section>
 
       <ListSection title={`${t('groups.members')} · ${group.members.length}`}>
         {group.members.map((m) => {

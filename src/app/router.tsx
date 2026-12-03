@@ -2,7 +2,6 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppShell } from './AppShell'
 import { AuthedRoot } from './AuthedRoot'
 import { HomePage } from '../pages/HomePage'
-import { PlaceholderPage } from '../pages/PlaceholderPage'
 import { RequireAuth, PublicOnly } from '../features/auth/guards'
 import { LoginPage } from '../features/auth/LoginPage'
 import { SignupPage } from '../features/auth/SignupPage'
@@ -18,6 +17,9 @@ import { GroupsPage } from '../features/groups/GroupsPage'
 import { NewGroupPage } from '../features/groups/NewGroupPage'
 import { GroupDetailPage } from '../features/groups/GroupDetailPage'
 import { AddMembersPage } from '../features/groups/AddMembersPage'
+import { ExpenseFormPage } from '../features/expenses/ExpenseFormPage'
+import { ExpenseDetailPage } from '../features/expenses/ExpenseDetailPage'
+import { ActivityPage } from '../pages/ActivityPage'
 import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
 import { LanguagePage } from '../features/settings/LanguagePage'
 import { CurrencyPage } from '../features/settings/CurrencyPage'
@@ -50,7 +52,10 @@ export const router = createBrowserRouter([
               { path: '/groups/:id/add', element: <AddMembersPage /> },
               { path: '/chat', element: <ChatListPage /> },
               { path: '/chat/new', element: <NewChatPage /> },
-              { path: '/activity', element: <PlaceholderPage titleKey="tabs.activity" /> },
+              { path: '/activity', element: <ActivityPage /> },
+              { path: '/expenses/new', element: <ExpenseFormPage /> },
+              { path: '/expenses/:id', element: <ExpenseDetailPage /> },
+              { path: '/expenses/:id/edit', element: <ExpenseFormPage /> },
               { path: '/profile', element: <ProfilePage /> },
               { path: '/profile/edit', element: <EditProfilePage /> },
               { path: '/friends', element: <FriendsPage /> },
