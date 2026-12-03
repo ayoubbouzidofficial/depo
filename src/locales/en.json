@@ -161,5 +161,10 @@
     "deleteConfirm": "Delete this group for everyone? Its chat will be deleted too.",
     "expensesSoon": "Shared expenses for this group are coming in the next phases.",
     "noFriendsToAdd": "No friends to add. Add friends first, or they are all already in this group."
+  },
+  "currency": {
+    "updated": "Exchange rates updated {{when}}",
+    "unavailable": "Exchange rates unavailable right now",
+    "attribution": "Rates by Exchange Rate API"
   }
 }

@@ -161,5 +161,10 @@
     "deleteConfirm": "¿Eliminar este grupo para todos? También se eliminará su chat.",
     "expensesSoon": "Los gastos compartidos de este grupo llegarán en las próximas fases.",
     "noFriendsToAdd": "No hay amigos para añadir. Añade amigos primero, o ya están todos en este grupo."
+  },
+  "currency": {
+    "updated": "Tipos de cambio actualizados {{when}}",
+    "unavailable": "Tipos de cambio no disponibles ahora",
+    "attribution": "Tipos por Exchange Rate API"
   }
 }

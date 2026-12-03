@@ -34,3 +34,14 @@ export function shortWhen(iso: string, lang: string) {
 }
 
 export const sameDay = (a: string, b: string) => startOfDay(new Date(a)) === startOfDay(new Date(b))
+
+/** "5 minutes ago", "3 hours ago", "yesterday"… in the user's language. */
+export function relativeTime(iso: string, lang: string) {
+  const rtf = new Intl.RelativeTimeFormat(intlLocale(lang), { numeric: 'auto' })
+  const sec = Math.round((new Date(iso).getTime() - Date.now()) / 1000)
+  const abs = Math.abs(sec)
+  if (abs < 60) return rtf.format(sec, 'second')
+  if (abs < 3600) return rtf.format(Math.round(sec / 60), 'minute')
+  if (abs < 86400) return rtf.format(Math.round(sec / 3600), 'hour')
+  return rtf.format(Math.round(sec / 86400), 'day')
+}

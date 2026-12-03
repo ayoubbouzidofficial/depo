@@ -161,5 +161,10 @@
     "deleteConfirm": "Supprimer ce groupe pour tout le monde ? Sa discussion sera aussi supprimée.",
     "expensesSoon": "Les dépenses partagées de ce groupe arrivent dans les prochaines phases.",
     "noFriendsToAdd": "Aucun ami à ajouter. Ajoutez d'abord des amis, ou ils sont déjà tous dans ce groupe."
+  },
+  "currency": {
+    "updated": "Taux de change mis à jour {{when}}",
+    "unavailable": "Taux de change indisponibles pour le moment",
+    "attribution": "Taux fournis par Exchange Rate API"
   }
 }
