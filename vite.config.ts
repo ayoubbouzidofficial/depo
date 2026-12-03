@@ -5,6 +5,20 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   server: { host: true }, // lets your phone open the dev server over Wi-Fi
+  build: {
+    rolldownOptions: {
+      output: {
+        // Big libraries in their own files: after an app update, phones only re-download what changed
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+            { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/ },
+            { name: 'vendor', test: /node_modules[\\/](zod|i18next|react-i18next|@tanstack|framer-motion|motion-dom|motion-utils)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

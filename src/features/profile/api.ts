@@ -55,12 +55,42 @@ export interface CropArea {
 }
 
 const AVATAR_SIZE = 512
+const PREVIEW_MAX = 2048
+
+/**
+ * Makes any picked photo safe for the cropper: decodes it (applying the phone's rotation),
+ * shrinks it to at most 2048 px and re-encodes it as JPEG.
+ * Big camera photos and formats the browser can't show directly would otherwise leave
+ * the cropper blank. Throws Error('unsupported-image') if the browser can't read it at all
+ * (e.g. an iPhone HEIC file opened in Chrome on Windows).
+ */
+export async function preparePhoto(file: Blob): Promise<Blob> {
+  let bitmap: ImageBitmap
+  try {
+    bitmap = await createImageBitmap(file)
+  } catch {
+    throw new Error('unsupported-image')
+  }
+  const scale = Math.min(1, PREVIEW_MAX / Math.max(bitmap.width, bitmap.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bitmap.width * scale)
+  canvas.height = Math.round(bitmap.height * scale)
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  bitmap.close()
+  return new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('unsupported-image'))), 'image/jpeg', 0.92),
+  )
+}
 
 /**
  * Cuts `area` out of the photo (or the centre square if no area), resizes it to 512×512,
  * compresses it as JPEG, uploads it and returns its public URL.
  */
-export async function uploadAvatar(userId: string, file: File, area?: CropArea): Promise<string> {
+export async function uploadAvatar(userId: string, file: Blob, area?: CropArea): Promise<string> {
   const bitmap = await createImageBitmap(file) // respects the phone's photo rotation (EXIF)
   const side = Math.min(bitmap.width, bitmap.height)
   const src = area ?? { x: (bitmap.width - side) / 2, y: (bitmap.height - side) / 2, width: side, height: side }

@@ -1,4 +1,6 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
+import { FullScreenSpinner } from '../components/ui/Spinner'
 import { ProfileSync } from '../features/profile/ProfileSync'
 import { useFriendshipsRealtime } from '../features/friends/api'
 import { useChatRealtime } from '../features/chat/api'
@@ -16,7 +18,10 @@ export function AuthedRoot() {
   return (
     <>
       <ProfileSync />
-      <Outlet />
+      {/* Shown while a screen's code downloads the first time */}
+      <Suspense fallback={<FullScreenSpinner />}>
+        <Outlet />
+      </Suspense>
     </>
   )
 }

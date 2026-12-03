@@ -1,4 +1,7 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Suspense } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { m } from 'framer-motion'
+import { FullScreenSpinner } from '../components/ui/Spinner'
 import { useTranslation } from 'react-i18next'
 import { House, Users, MessageCircle, ListOrdered, UserRound, type LucideIcon } from 'lucide-react'
 import { CountBadge } from '../components/ui/Badge'
@@ -15,12 +18,23 @@ const tabs: { to: string; key: string; icon: LucideIcon }[] = [
 
 export function AppShell() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const badges: Record<string, number> = { chat: useUnreadTotal(), profile: useIncomingCount() }
 
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col">
       <main className="flex-1 overflow-y-auto px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-28">
-        <Outlet />
+        {/* Gentle fade + rise between screens (skipped if the phone asks for reduced motion) */}
+        <m.div
+          key={pathname}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Suspense fallback={<FullScreenSpinner />}>
+            <Outlet />
+          </Suspense>
+        </m.div>
       </main>
       <nav className="fixed inset-x-0 bottom-0 border-t border-line bg-card/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg">
         <ul className="mx-auto flex max-w-lg justify-around">

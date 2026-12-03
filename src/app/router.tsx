@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppShell } from './AppShell'
 import { AuthedRoot } from './AuthedRoot'
@@ -5,30 +6,36 @@ import { HomePage } from '../pages/HomePage'
 import { RequireAuth, PublicOnly } from '../features/auth/guards'
 import { LoginPage } from '../features/auth/LoginPage'
 import { SignupPage } from '../features/auth/SignupPage'
-import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage'
-import { ResetPasswordPage } from '../features/auth/ResetPasswordPage'
-import { ProfilePage } from '../features/profile/ProfilePage'
-import { EditProfilePage } from '../features/profile/EditProfilePage'
-import { FriendsPage } from '../features/friends/FriendsPage'
-import { ChatListPage } from '../features/chat/ChatListPage'
-import { NewChatPage } from '../features/chat/NewChatPage'
-import { ChatRoomPage } from '../features/chat/ChatRoomPage'
-import { GroupsPage } from '../features/groups/GroupsPage'
-import { NewGroupPage } from '../features/groups/NewGroupPage'
-import { GroupDetailPage } from '../features/groups/GroupDetailPage'
-import { AddMembersPage } from '../features/groups/AddMembersPage'
-import { ExpenseFormPage } from '../features/expenses/ExpenseFormPage'
-import { ExpenseDetailPage } from '../features/expenses/ExpenseDetailPage'
-import { ActivityPage } from '../pages/ActivityPage'
-import { FriendBalancePage } from '../features/debts/FriendBalancePage'
-import { LoanFormPage } from '../features/debts/LoanFormPage'
-import { SettleUpPage } from '../features/debts/SettleUpPage'
-import { PersonalExpensePage } from '../features/personal/PersonalExpensePage'
-import { NotificationsPage } from '../features/settings/NotificationsPage'
-import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
-import { LanguagePage } from '../features/settings/LanguagePage'
-import { CurrencyPage } from '../features/settings/CurrencyPage'
-import { DeleteAccountPage } from '../features/settings/DeleteAccountPage'
+
+// Screens below are downloaded only when first opened (smaller, faster first load).
+// Home and the login screens stay in the main file so the app opens instantly.
+const page = <T extends Record<string, unknown>>(load: () => Promise<T>, name: keyof T) =>
+  lazy(() => load().then((m) => ({ default: m[name] as React.ComponentType })))
+
+const ForgotPasswordPage = page(() => import('../features/auth/ForgotPasswordPage'), 'ForgotPasswordPage')
+const ResetPasswordPage = page(() => import('../features/auth/ResetPasswordPage'), 'ResetPasswordPage')
+const ProfilePage = page(() => import('../features/profile/ProfilePage'), 'ProfilePage')
+const EditProfilePage = page(() => import('../features/profile/EditProfilePage'), 'EditProfilePage')
+const FriendsPage = page(() => import('../features/friends/FriendsPage'), 'FriendsPage')
+const ChatListPage = page(() => import('../features/chat/ChatListPage'), 'ChatListPage')
+const NewChatPage = page(() => import('../features/chat/NewChatPage'), 'NewChatPage')
+const ChatRoomPage = page(() => import('../features/chat/ChatRoomPage'), 'ChatRoomPage')
+const GroupsPage = page(() => import('../features/groups/GroupsPage'), 'GroupsPage')
+const NewGroupPage = page(() => import('../features/groups/NewGroupPage'), 'NewGroupPage')
+const GroupDetailPage = page(() => import('../features/groups/GroupDetailPage'), 'GroupDetailPage')
+const AddMembersPage = page(() => import('../features/groups/AddMembersPage'), 'AddMembersPage')
+const ExpenseFormPage = page(() => import('../features/expenses/ExpenseFormPage'), 'ExpenseFormPage')
+const ExpenseDetailPage = page(() => import('../features/expenses/ExpenseDetailPage'), 'ExpenseDetailPage')
+const ActivityPage = page(() => import('../pages/ActivityPage'), 'ActivityPage')
+const FriendBalancePage = page(() => import('../features/debts/FriendBalancePage'), 'FriendBalancePage')
+const LoanFormPage = page(() => import('../features/debts/LoanFormPage'), 'LoanFormPage')
+const SettleUpPage = page(() => import('../features/debts/SettleUpPage'), 'SettleUpPage')
+const PersonalExpensePage = page(() => import('../features/personal/PersonalExpensePage'), 'PersonalExpensePage')
+const NotificationsPage = page(() => import('../features/settings/NotificationsPage'), 'NotificationsPage')
+const ChangePasswordPage = page(() => import('../features/settings/ChangePasswordPage'), 'ChangePasswordPage')
+const LanguagePage = page(() => import('../features/settings/LanguagePage'), 'LanguagePage')
+const CurrencyPage = page(() => import('../features/settings/CurrencyPage'), 'CurrencyPage')
+const DeleteAccountPage = page(() => import('../features/settings/DeleteAccountPage'), 'DeleteAccountPage')
 
 export const router = createBrowserRouter([
   {

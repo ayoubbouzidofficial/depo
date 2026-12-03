@@ -13,7 +13,7 @@ import { ListRow, ListSection } from '../../components/ui/List'
 import { FullScreenSpinner } from '../../components/ui/Spinner'
 import { FormError } from '../auth/AuthLayout'
 import { useAuth } from '../auth/useAuth'
-import { uploadAvatar, useMyProfile, useUpdateProfile, type CropArea, type Profile } from './api'
+import { preparePhoto, uploadAvatar, useMyProfile, useUpdateProfile, type CropArea, type Profile } from './api'
 import { AvatarCropper } from './AvatarCropper'
 
 const themeOptions: { mode: ThemeMode; icon: typeof Sun }[] = [
@@ -94,20 +94,30 @@ function ProfileHeader({ profile }: { profile: Profile }) {
   const fileInput = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string>()
-  // The picked photo + a temporary local URL to preview it. While set, the cropper is shown.
-  const [picked, setPicked] = useState<{ file: File; url: string }>()
+  // The prepared photo + a temporary local URL to preview it. While set, the cropper is shown.
+  const [picked, setPicked] = useState<{ file: Blob; url: string }>()
+  const [preparing, setPreparing] = useState(false)
 
   function closeCropper() {
     if (picked) URL.revokeObjectURL(picked.url) // free the preview's memory
     setPicked(undefined)
   }
 
-  function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+  async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     e.target.value = '' // allow picking the same file again
     if (!file) return
     setUploadError(undefined)
-    setPicked({ file, url: URL.createObjectURL(file) })
+    setPreparing(true)
+    try {
+      // Decode + shrink first, so the cropper always gets an image it can show
+      const prepared = await preparePhoto(file)
+      setPicked({ file: prepared, url: URL.createObjectURL(prepared) })
+    } catch {
+      setUploadError('errors.photoFormat')
+    } finally {
+      setPreparing(false)
+    }
   }
 
   async function onCropConfirm(area: CropArea) {
@@ -129,11 +139,11 @@ function ProfileHeader({ profile }: { profile: Profile }) {
     <Card className="flex items-center gap-4">
       <button
         onClick={() => fileInput.current?.click()}
-        disabled={uploading}
+        disabled={uploading || preparing}
         className="relative shrink-0 rounded-full"
         aria-label={t('profile.changePhoto')}
       >
-        <Avatar url={profile.avatar_url} name={profile.full_name} size={72} className={uploading ? 'opacity-50' : ''} />
+        <Avatar url={profile.avatar_url} name={profile.full_name} size={72} className={uploading || preparing ? 'opacity-50' : ''} />
         <span className="absolute -end-0.5 -bottom-0.5 flex size-7 items-center justify-center rounded-full border-2 border-card bg-accent text-white">
           <Camera size={14} />
         </span>

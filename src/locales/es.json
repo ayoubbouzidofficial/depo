@@ -66,7 +66,8 @@
     "amount": "Introduce un importe mayor que 0",
     "noOne": "Elige al menos una persona",
     "percentSum": "Los porcentajes deben sumar 100 %",
-    "exactSum": "Los importes deben sumar el total"
+    "exactSum": "Los importes deben sumar el total",
+    "photoFormat": "Este formato de foto no se puede abrir aquí (por ejemplo HEIC de un iPhone). Elige un JPG o PNG."
   },
   "profile": {
     "title": "Perfil",
