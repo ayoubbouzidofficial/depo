@@ -1,6 +1,18 @@
 {
-  "tabs": { "home": "Home", "groups": "Groups", "chat": "Chat", "activity": "Activity", "profile": "Profile" },
-  "common": { "back": "Back", "save": "Save changes", "saved": "Saved", "comingSoon": "Coming in a later phase.", "soon": "Soon" },
+  "tabs": {
+    "home": "Home",
+    "groups": "Groups",
+    "chat": "Chat",
+    "activity": "Activity",
+    "profile": "Profile"
+  },
+  "common": {
+    "back": "Back",
+    "save": "Save changes",
+    "saved": "Saved",
+    "comingSoon": "Coming in a later phase.",
+    "soon": "Soon"
+  },
   "home": {
     "hello": "Hello",
     "totalBalance": "Total balance",
@@ -52,7 +64,11 @@
     "uploadFailed": "Upload failed",
     "generic": "Something went wrong"
   },
-  "profile": { "title": "Profile", "changePhoto": "Change profile photo", "edit": "Edit profile" },
+  "profile": {
+    "title": "Profile",
+    "changePhoto": "Change profile photo",
+    "edit": "Edit profile"
+  },
   "settings": {
     "account": "Account",
     "preferences": "Preferences",
@@ -71,5 +87,24 @@
     "deleteWarning": "This permanently deletes your account, profile and photo. This cannot be undone.",
     "deleteConfirm": "Type {{username}} to confirm",
     "deleteButton": "Delete my account"
+  },
+  "friends": {
+    "title": "Friends",
+    "searchPlaceholder": "Search by username",
+    "add": "Add",
+    "requested": "Requested",
+    "accept": "Accept",
+    "decline": "Decline",
+    "cancel": "Cancel",
+    "isFriend": "Friends",
+    "remove": "Remove friend",
+    "removeConfirm": "Remove {{name}} from your friends?",
+    "incoming": "Friend requests",
+    "sent": "Sent requests",
+    "list": "Your friends",
+    "empty": "No friends yet. Search for a username to add someone.",
+    "noResults": "No users found",
+    "minChars": "Type at least 2 characters",
+    "open": "Friends"
   }
 }

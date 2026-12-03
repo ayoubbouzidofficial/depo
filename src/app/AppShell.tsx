@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { House, Users, MessageCircle, ListOrdered, UserRound, type LucideIcon } from 'lucide-react'
 import { ProfileSync } from '../features/profile/ProfileSync'
+import { useFriendshipsRealtime } from '../features/friends/api'
 
 const tabs: { to: string; key: string; icon: LucideIcon }[] = [
   { to: '/', key: 'home', icon: House },
@@ -13,6 +14,7 @@ const tabs: { to: string; key: string; icon: LucideIcon }[] = [
 
 export function AppShell() {
   const { t } = useTranslation()
+  useFriendshipsRealtime()
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col">
       <ProfileSync />

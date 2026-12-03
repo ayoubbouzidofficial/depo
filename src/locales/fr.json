@@ -1,6 +1,18 @@
 {
-  "tabs": { "home": "Accueil", "groups": "Groupes", "chat": "Messages", "activity": "Activité", "profile": "Profil" },
-  "common": { "back": "Retour", "save": "Enregistrer", "saved": "Enregistré", "comingSoon": "Disponible dans une prochaine phase.", "soon": "Bientôt" },
+  "tabs": {
+    "home": "Accueil",
+    "groups": "Groupes",
+    "chat": "Messages",
+    "activity": "Activité",
+    "profile": "Profil"
+  },
+  "common": {
+    "back": "Retour",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "comingSoon": "Disponible dans une prochaine phase.",
+    "soon": "Bientôt"
+  },
   "home": {
     "hello": "Bonjour",
     "totalBalance": "Solde total",
@@ -52,7 +64,11 @@
     "uploadFailed": "Échec de l'envoi",
     "generic": "Une erreur s'est produite"
   },
-  "profile": { "title": "Profil", "changePhoto": "Changer la photo de profil", "edit": "Modifier le profil" },
+  "profile": {
+    "title": "Profil",
+    "changePhoto": "Changer la photo de profil",
+    "edit": "Modifier le profil"
+  },
   "settings": {
     "account": "Compte",
     "preferences": "Préférences",
@@ -71,5 +87,24 @@
     "deleteWarning": "Cela supprime définitivement votre compte, votre profil et votre photo. Action irréversible.",
     "deleteConfirm": "Tapez {{username}} pour confirmer",
     "deleteButton": "Supprimer mon compte"
+  },
+  "friends": {
+    "title": "Amis",
+    "searchPlaceholder": "Rechercher un nom d'utilisateur",
+    "add": "Ajouter",
+    "requested": "Demandé",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "cancel": "Annuler",
+    "isFriend": "Amis",
+    "remove": "Retirer cet ami",
+    "removeConfirm": "Retirer {{name}} de vos amis ?",
+    "incoming": "Demandes d'ami",
+    "sent": "Demandes envoyées",
+    "list": "Vos amis",
+    "empty": "Pas encore d'amis. Recherchez un nom d'utilisateur pour ajouter quelqu'un.",
+    "noResults": "Aucun utilisateur trouvé",
+    "minChars": "Tapez au moins 2 caractères",
+    "open": "Amis"
   }
 }

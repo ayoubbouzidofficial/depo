@@ -1,6 +1,18 @@
 {
-  "tabs": { "home": "Home", "groups": "Gruppi", "chat": "Chat", "activity": "Attività", "profile": "Profilo" },
-  "common": { "back": "Indietro", "save": "Salva modifiche", "saved": "Salvato", "comingSoon": "Disponibile in una fase successiva.", "soon": "Presto" },
+  "tabs": {
+    "home": "Home",
+    "groups": "Gruppi",
+    "chat": "Chat",
+    "activity": "Attività",
+    "profile": "Profilo"
+  },
+  "common": {
+    "back": "Indietro",
+    "save": "Salva modifiche",
+    "saved": "Salvato",
+    "comingSoon": "Disponibile in una fase successiva.",
+    "soon": "Presto"
+  },
   "home": {
     "hello": "Ciao",
     "totalBalance": "Saldo totale",
@@ -52,7 +64,11 @@
     "uploadFailed": "Caricamento non riuscito",
     "generic": "Qualcosa è andato storto"
   },
-  "profile": { "title": "Profilo", "changePhoto": "Cambia foto profilo", "edit": "Modifica profilo" },
+  "profile": {
+    "title": "Profilo",
+    "changePhoto": "Cambia foto profilo",
+    "edit": "Modifica profilo"
+  },
   "settings": {
     "account": "Account",
     "preferences": "Preferenze",
@@ -71,5 +87,24 @@
     "deleteWarning": "Questo elimina per sempre il tuo account, il profilo e la foto. Non si può annullare.",
     "deleteConfirm": "Scrivi {{username}} per confermare",
     "deleteButton": "Elimina il mio account"
+  },
+  "friends": {
+    "title": "Amici",
+    "searchPlaceholder": "Cerca per nome utente",
+    "add": "Aggiungi",
+    "requested": "Richiesto",
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "cancel": "Annulla",
+    "isFriend": "Amici",
+    "remove": "Rimuovi amico",
+    "removeConfirm": "Rimuovere {{name}} dagli amici?",
+    "incoming": "Richieste di amicizia",
+    "sent": "Richieste inviate",
+    "list": "I tuoi amici",
+    "empty": "Ancora nessun amico. Cerca un nome utente per aggiungere qualcuno.",
+    "noResults": "Nessun utente trovato",
+    "minChars": "Scrivi almeno 2 caratteri",
+    "open": "Amici"
   }
 }

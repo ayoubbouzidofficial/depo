@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { Bell, Camera, Coins, KeyRound, Languages, LogOut, Monitor, Moon, Sun, Trash2, UserPen } from 'lucide-react'
+import { Bell, Camera, Coins, KeyRound, Languages, LogOut, Monitor, Moon, Sun, Trash2, UserPen, Users } from 'lucide-react'
+import { CountBadge } from '../../components/ui/Badge'
+import { useIncomingCount } from '../friends/api'
 import { supabase } from '../../lib/supabase'
 import { useTheme, type ThemeMode } from '../../lib/theme'
 import { languages } from '../../lib/i18n'
@@ -26,6 +28,7 @@ export function ProfilePage() {
   const { mode, setMode } = useTheme()
   const update = useUpdateProfile()
   const qc = useQueryClient()
+  const incoming = useIncomingCount()
 
   if (isLoading) return <FullScreenSpinner />
   if (error || !profile) return <FormError message={error?.message ?? 'errors.generic'} />
@@ -48,6 +51,7 @@ export function ProfilePage() {
       <ProfileHeader profile={profile} />
 
       <ListSection title={t('settings.account')}>
+        <ListRow icon={Users} label={t('friends.title')} to="/friends" trailing={<CountBadge count={incoming} />} />
         <ListRow icon={UserPen} label={t('profile.edit')} to="/profile/edit" />
         <ListRow icon={KeyRound} label={t('settings.changePassword')} to="/settings/password" />
       </ListSection>

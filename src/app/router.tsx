@@ -9,6 +9,7 @@ import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage'
 import { ResetPasswordPage } from '../features/auth/ResetPasswordPage'
 import { ProfilePage } from '../features/profile/ProfilePage'
 import { EditProfilePage } from '../features/profile/EditProfilePage'
+import { FriendsPage } from '../features/friends/FriendsPage'
 import { ChangePasswordPage } from '../features/settings/ChangePasswordPage'
 import { LanguagePage } from '../features/settings/LanguagePage'
 import { CurrencyPage } from '../features/settings/CurrencyPage'
@@ -36,6 +37,7 @@ export const router = createBrowserRouter([
           { path: '/activity', element: <PlaceholderPage titleKey="tabs.activity" /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/profile/edit', element: <EditProfilePage /> },
+          { path: '/friends', element: <FriendsPage /> },
           { path: '/settings/password', element: <ChangePasswordPage /> },
           { path: '/settings/language', element: <LanguagePage /> },
           { path: '/settings/currency', element: <CurrencyPage /> },

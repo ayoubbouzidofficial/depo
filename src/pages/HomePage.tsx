@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDownLeft, ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, Plus, UserPlus } from 'lucide-react'
 import { Card } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
+import { CountBadge } from '../components/ui/Badge'
 import { useMyProfile } from '../features/profile/api'
+import { useIncomingCount } from '../features/friends/api'
 
 export function HomePage() {
   const { t } = useTranslation()
   const { data: profile } = useMyProfile()
+  const incoming = useIncomingCount()
   const firstName = profile?.full_name.split(' ')[0] || profile?.username
   const currency = profile?.main_currency ?? 'DZD'
 
@@ -21,6 +24,14 @@ export function HomePage() {
           <p className="text-sm text-muted">{t('home.hello')}</p>
           <h1 className="text-lg leading-tight font-semibold tracking-tight">{firstName ?? ' '}</h1>
         </div>
+        <Link
+          to="/friends"
+          aria-label={t('friends.open')}
+          className="relative ms-auto flex size-10 items-center justify-center rounded-full border border-line bg-card text-ink transition hover:bg-bg"
+        >
+          <UserPlus size={19} />
+          <CountBadge count={incoming} className="absolute -end-1 -top-1" />
+        </Link>
       </header>
 
       <section className="rounded-3xl bg-accent p-6 text-white">

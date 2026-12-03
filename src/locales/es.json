@@ -1,6 +1,18 @@
 {
-  "tabs": { "home": "Inicio", "groups": "Grupos", "chat": "Chat", "activity": "Actividad", "profile": "Perfil" },
-  "common": { "back": "Atrás", "save": "Guardar cambios", "saved": "Guardado", "comingSoon": "Disponible en una próxima fase.", "soon": "Pronto" },
+  "tabs": {
+    "home": "Inicio",
+    "groups": "Grupos",
+    "chat": "Chat",
+    "activity": "Actividad",
+    "profile": "Perfil"
+  },
+  "common": {
+    "back": "Atrás",
+    "save": "Guardar cambios",
+    "saved": "Guardado",
+    "comingSoon": "Disponible en una próxima fase.",
+    "soon": "Pronto"
+  },
   "home": {
     "hello": "Hola",
     "totalBalance": "Saldo total",
@@ -52,7 +64,11 @@
     "uploadFailed": "Error al subir",
     "generic": "Algo salió mal"
   },
-  "profile": { "title": "Perfil", "changePhoto": "Cambiar foto de perfil", "edit": "Editar perfil" },
+  "profile": {
+    "title": "Perfil",
+    "changePhoto": "Cambiar foto de perfil",
+    "edit": "Editar perfil"
+  },
   "settings": {
     "account": "Cuenta",
     "preferences": "Preferencias",
@@ -71,5 +87,24 @@
     "deleteWarning": "Esto elimina para siempre tu cuenta, tu perfil y tu foto. No se puede deshacer.",
     "deleteConfirm": "Escribe {{username}} para confirmar",
     "deleteButton": "Eliminar mi cuenta"
+  },
+  "friends": {
+    "title": "Amigos",
+    "searchPlaceholder": "Buscar por nombre de usuario",
+    "add": "Añadir",
+    "requested": "Solicitado",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "cancel": "Cancelar",
+    "isFriend": "Amigos",
+    "remove": "Eliminar amigo",
+    "removeConfirm": "¿Eliminar a {{name}} de tus amigos?",
+    "incoming": "Solicitudes de amistad",
+    "sent": "Solicitudes enviadas",
+    "list": "Tus amigos",
+    "empty": "Aún no tienes amigos. Busca un nombre de usuario para añadir a alguien.",
+    "noResults": "No se encontraron usuarios",
+    "minChars": "Escribe al menos 2 caracteres",
+    "open": "Amigos"
   }
 }
