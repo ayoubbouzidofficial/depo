@@ -16,6 +16,7 @@ const ForgotPasswordPage = page(() => import('../features/auth/ForgotPasswordPag
 const ResetPasswordPage = page(() => import('../features/auth/ResetPasswordPage'), 'ResetPasswordPage')
 const ProfilePage = page(() => import('../features/profile/ProfilePage'), 'ProfilePage')
 const EditProfilePage = page(() => import('../features/profile/EditProfilePage'), 'EditProfilePage')
+const UserProfilePage = page(() => import('../features/profile/UserProfilePage'), 'UserProfilePage')
 const FriendsPage = page(() => import('../features/friends/FriendsPage'), 'FriendsPage')
 const ChatListPage = page(() => import('../features/chat/ChatListPage'), 'ChatListPage')
 const NewChatPage = page(() => import('../features/chat/NewChatPage'), 'NewChatPage')
@@ -74,6 +75,7 @@ export const router = createBrowserRouter([
               { path: '/profile/edit', element: <EditProfilePage /> },
               { path: '/friends', element: <FriendsPage /> },
               { path: '/people/:id', element: <FriendBalancePage /> },
+              { path: '/users/:id', element: <UserProfilePage /> },
               { path: '/loans/new', element: <LoanFormPage /> },
               { path: '/settle', element: <SettleUpPage /> },
               { path: '/settings/password', element: <ChangePasswordPage /> },

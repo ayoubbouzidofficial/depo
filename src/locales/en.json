@@ -145,7 +145,19 @@
     "yesterday": "Yesterday",
     "loadOlder": "Load earlier messages",
     "noMessages": "No messages yet. Say hi!",
-    "groupFallback": "Group"
+    "groupFallback": "Group",
+    "options": "Chat options",
+    "react": "React",
+    "moreReactions": "More reactions",
+    "deleteForEveryone": "Delete for everyone",
+    "deleted": "This message was deleted",
+    "clearChat": "Clear chat",
+    "clearConfirm": "Clear this chat?",
+    "clear": "Clear",
+    "onlyForYou": "Only for you. The other people keep their messages.",
+    "deleteChat": "Delete chat",
+    "deleteChatConfirm": "Delete this chat?",
+    "longPressHint": "Long-press a chat for options"
   },
   "crop": {
     "title": "Adjust photo",
@@ -319,5 +331,11 @@
       "ios-needs-install": "On iPhone and iPad, add Depo to your Home Screen first (Share → Add to Home Screen), then open it from there to turn on notifications.",
       "no-key": "Notifications are not configured yet (missing VAPID public key)."
     }
+  },
+  "profileView": {
+    "message": "Message",
+    "ourBalance": "Your balance",
+    "sharedGroups": "Groups in common",
+    "noSharedGroups": "No groups in common yet."
   }
 }

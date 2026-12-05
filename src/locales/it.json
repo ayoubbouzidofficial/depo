@@ -145,7 +145,19 @@
     "yesterday": "Ieri",
     "loadOlder": "Carica messaggi precedenti",
     "noMessages": "Ancora nessun messaggio. Saluta!",
-    "groupFallback": "Gruppo"
+    "groupFallback": "Gruppo",
+    "options": "Opzioni chat",
+    "react": "Reagisci",
+    "moreReactions": "Altre reazioni",
+    "deleteForEveryone": "Elimina per tutti",
+    "deleted": "Questo messaggio è stato eliminato",
+    "clearChat": "Svuota chat",
+    "clearConfirm": "Svuotare questa chat?",
+    "clear": "Svuota",
+    "onlyForYou": "Solo per te. Gli altri conservano i loro messaggi.",
+    "deleteChat": "Elimina chat",
+    "deleteChatConfirm": "Eliminare questa chat?",
+    "longPressHint": "Tieni premuta una chat per le opzioni"
   },
   "crop": {
     "title": "Regola la foto",
@@ -319,5 +331,11 @@
       "ios-needs-install": "Su iPhone e iPad aggiungi prima Depo alla schermata Home (Condividi → Aggiungi alla schermata Home), poi aprilo da lì per attivare le notifiche.",
       "no-key": "Le notifiche non sono ancora configurate (manca la chiave pubblica VAPID)."
     }
+  },
+  "profileView": {
+    "message": "Messaggio",
+    "ourBalance": "Il vostro saldo",
+    "sharedGroups": "Gruppi in comune",
+    "noSharedGroups": "Ancora nessun gruppo in comune."
   }
 }

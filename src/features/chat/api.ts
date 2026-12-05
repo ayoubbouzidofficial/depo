@@ -12,6 +12,7 @@ export interface ConversationSummary {
   last_message_at: string | null
   last_body: string | null
   last_sender_id: string | null
+  last_deleted: boolean
   unread: number
   other_id: string | null
   other_username: string | null
@@ -25,7 +26,11 @@ export interface Message {
   sender_id: string
   body: string
   created_at: string
+  deleted_at: string | null
 }
+
+/** messageId → emoji → user ids who reacted */
+export type Reactions = Map<string, Map<string, string[]>>
 
 export interface ConversationDetail {
   id: string
@@ -102,6 +107,13 @@ export function useMessages(conversationId: string) {
   })
 }
 
+/** Replaces a message in the open chat's cache (e.g. it was deleted for everyone). */
+function replaceMessageInCache(qc: QueryClient, msg: Message) {
+  qc.setQueryData<InfiniteData<Message[], string | null>>(['messages', msg.conversation_id], (old) =>
+    old && { ...old, pages: old.pages.map((p) => p.map((m) => (m.id === msg.id ? { ...m, ...msg } : m))) },
+  )
+}
+
 /** Adds a message to the open chat's cache (skips duplicates from realtime + send). */
 function addMessageToCache(qc: QueryClient, msg: Message) {
   qc.setQueryData<InfiniteData<Message[], string | null>>(['messages', msg.conversation_id], (old) => {
@@ -164,9 +176,87 @@ export function useChatRealtime() {
         addMessageToCache(qc, payload.new as Message)
         qc.invalidateQueries({ queryKey: ['conversations'] })
       })
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages' }, (payload) => {
+        replaceMessageInCache(qc, payload.new as Message)
+        qc.invalidateQueries({ queryKey: ['conversations'] })
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'message_reactions' }, () => {
+        qc.invalidateQueries({ queryKey: ['reactions'] })
+      })
       .subscribe()
     return () => {
       supabase.removeChannel(channel)
     }
   }, [uid, qc])
+}
+
+/** All reactions in one conversation. */
+export function useReactions(conversationId: string) {
+  return useQuery({
+    queryKey: ['reactions', conversationId],
+    queryFn: async (): Promise<Reactions> => {
+      const { data, error } = await supabase
+        .from('message_reactions')
+        .select('message_id, user_id, emoji, created_at, messages!inner(conversation_id)')
+        .eq('messages.conversation_id', conversationId)
+        .order('created_at')
+      if (error) throw error
+      const map: Reactions = new Map()
+      for (const r of data as { message_id: string; user_id: string; emoji: string }[]) {
+        const byEmoji = map.get(r.message_id) ?? new Map<string, string[]>()
+        byEmoji.set(r.emoji, [...(byEmoji.get(r.emoji) ?? []), r.user_id])
+        map.set(r.message_id, byEmoji)
+      }
+      return map
+    },
+  })
+}
+
+/** Adds my reaction, or removes it if I already reacted with that emoji. */
+export function useToggleReaction(conversationId: string) {
+  const uid = useUserId()
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ messageId, emoji, mine }: { messageId: string; emoji: string; mine: boolean }) => {
+      const { error } = mine
+        ? await supabase.from('message_reactions').delete().match({ message_id: messageId, user_id: uid!, emoji })
+        : await supabase.from('message_reactions').insert({ message_id: messageId, user_id: uid!, emoji })
+      if (error && error.code !== '23505') throw error
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ['reactions', conversationId] }),
+  })
+}
+
+/** "Delete for everyone" (only my own messages; checked on the server). */
+export function useDeleteMessage() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (msg: Message) => {
+      const { error } = await supabase.rpc('delete_message', { p_message: msg.id })
+      if (error) throw error
+      return msg
+    },
+    onSuccess: (msg) => {
+      replaceMessageInCache(qc, { ...msg, body: '', deleted_at: new Date().toISOString() })
+      qc.invalidateQueries({ queryKey: ['conversations'] })
+      qc.invalidateQueries({ queryKey: ['reactions', msg.conversation_id] })
+    },
+  })
+}
+
+/** Clear chat (only for me) / delete chat from my list (only for me; comes back on a new message). */
+export function useClearConversation(mode: 'clear' | 'hide') {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (conversationId: string) => {
+      const { error } = await supabase.rpc(mode === 'clear' ? 'clear_conversation' : 'hide_conversation', { p_conversation: conversationId })
+      if (error) throw error
+      return conversationId
+    },
+    onSuccess: (id) => {
+      qc.removeQueries({ queryKey: ['messages', id] })
+      qc.invalidateQueries({ queryKey: ['messages', id] })
+      qc.invalidateQueries({ queryKey: ['conversations'] })
+    },
+  })
 }

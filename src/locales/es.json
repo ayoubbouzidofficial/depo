@@ -145,7 +145,19 @@
     "yesterday": "Ayer",
     "loadOlder": "Cargar mensajes anteriores",
     "noMessages": "Aún no hay mensajes. ¡Saluda!",
-    "groupFallback": "Grupo"
+    "groupFallback": "Grupo",
+    "options": "Opciones del chat",
+    "react": "Reaccionar",
+    "moreReactions": "Más reacciones",
+    "deleteForEveryone": "Eliminar para todos",
+    "deleted": "Este mensaje fue eliminado",
+    "clearChat": "Vaciar chat",
+    "clearConfirm": "¿Vaciar este chat?",
+    "clear": "Vaciar",
+    "onlyForYou": "Solo para ti. Los demás conservan sus mensajes.",
+    "deleteChat": "Eliminar chat",
+    "deleteChatConfirm": "¿Eliminar este chat?",
+    "longPressHint": "Mantén pulsado un chat para ver opciones"
   },
   "crop": {
     "title": "Ajustar foto",
@@ -319,5 +331,11 @@
       "ios-needs-install": "En iPhone y iPad, primero añade Depo a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrelo desde allí para activar las notificaciones.",
       "no-key": "Las notificaciones aún no están configuradas (falta la clave pública VAPID)."
     }
+  },
+  "profileView": {
+    "message": "Mensaje",
+    "ourBalance": "Vuestro saldo",
+    "sharedGroups": "Grupos en común",
+    "noSharedGroups": "Aún no hay grupos en común."
   }
 }

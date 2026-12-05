@@ -145,7 +145,19 @@
     "yesterday": "أمس",
     "loadOlder": "تحميل الرسائل السابقة",
     "noMessages": "لا توجد رسائل بعد. قل مرحبًا!",
-    "groupFallback": "مجموعة"
+    "groupFallback": "مجموعة",
+    "options": "خيارات المحادثة",
+    "react": "تفاعل",
+    "moreReactions": "تفاعلات أخرى",
+    "deleteForEveryone": "حذف لدى الجميع",
+    "deleted": "تم حذف هذه الرسالة",
+    "clearChat": "مسح المحادثة",
+    "clearConfirm": "مسح هذه المحادثة؟",
+    "clear": "مسح",
+    "onlyForYou": "لك فقط. يحتفظ الآخرون برسائلهم.",
+    "deleteChat": "حذف المحادثة",
+    "deleteChatConfirm": "حذف هذه المحادثة؟",
+    "longPressHint": "اضغط مطولًا على محادثة لعرض الخيارات"
   },
   "crop": {
     "title": "ضبط الصورة",
@@ -327,5 +339,11 @@
       "ios-needs-install": "على iPhone وiPad، أضف Depo إلى الشاشة الرئيسية أولًا (مشاركة ← إضافة إلى الشاشة الرئيسية)، ثم افتحه من هناك لتفعيل الإشعارات.",
       "no-key": "الإشعارات غير مُعدّة بعد (مفتاح VAPID العام مفقود)."
     }
+  },
+  "profileView": {
+    "message": "مراسلة",
+    "ourBalance": "رصيدكما",
+    "sharedGroups": "مجموعات مشتركة",
+    "noSharedGroups": "لا توجد مجموعات مشتركة بعد."
   }
 }

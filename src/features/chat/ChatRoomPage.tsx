@@ -1,13 +1,28 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ChevronLeft, SendHorizontal, Users } from 'lucide-react'
+import { Ban, ChevronLeft, Ellipsis, Eraser, Plus, SendHorizontal, Trash2, Users } from 'lucide-react'
 import { Avatar } from '../../components/ui/Avatar'
 import { FullScreenSpinner } from '../../components/ui/Spinner'
+import { ConfirmDialog, Sheet } from '../../components/ui/Sheet'
+import { useLongPress } from '../../lib/useLongPress'
 import { dayLabel, formatTime, sameDay } from '../../lib/dates'
 import { FormError } from '../auth/AuthLayout'
 import { useUserId } from '../auth/useAuth'
-import { useConversation, useMarkRead, useMessages, useSendMessage, type Message } from './api'
+import {
+  useClearConversation,
+  useConversation,
+  useDeleteMessage,
+  useMarkRead,
+  useMessages,
+  useReactions,
+  useSendMessage,
+  useToggleReaction,
+  type Message,
+} from './api'
+
+const QUICK = ['👍', '❤️', '😂', '😮', '😢', '🙏']
+const MORE = ['🔥', '🎉', '👏', '😍', '🤔', '😅', '😡', '👌', '💯', '🙌', '😎', '🥲', '🤝', '✅', '💸', '🍕']
 
 /** Full-screen chat (no tab bar): header, messages, and the message box at the bottom. */
 export function ChatRoomPage() {
@@ -17,7 +32,15 @@ export function ChatRoomPage() {
   const conversation = useConversation(id)
   const messagesQuery = useMessages(id)
   const markRead = useMarkRead()
+  const reactions = useReactions(id)
+  const toggle = useToggleReaction(id)
+  const del = useDeleteMessage()
+  const clear = useClearConversation('clear')
   const bottomRef = useRef<HTMLDivElement>(null)
+  const [selected, setSelected] = useState<Message>()
+  const [showMore, setShowMore] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const [confirmClear, setConfirmClear] = useState(false)
 
   const messages = useMemo(() => [...(messagesQuery.data?.pages ?? [])].reverse().flat(), [messagesQuery.data])
   const lastId = messages.at(-1)?.id
@@ -39,7 +62,7 @@ export function ChatRoomPage() {
 
   return (
     <div className="mx-auto flex h-dvh max-w-lg flex-col">
-      <header className="flex items-center gap-3 border-b border-line bg-card/90 px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 backdrop-blur-lg">
+      <header className="glass flex items-center gap-3 rounded-none! border-x-0! border-t-0! px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 backdrop-blur-lg">
         <Link to="/chat" aria-label={t('common.back')} className="flex size-10 items-center justify-center rounded-full hover:bg-raised">
           <ChevronLeft size={24} className="rtl:rotate-180" />
         </Link>
@@ -48,15 +71,19 @@ export function ChatRoomPage() {
             <Users size={18} />
           </span>
         ) : (
-          <Avatar url={other?.avatar_url} name={title} size={36} />
+          <Link to={other ? `/users/${other.id}` : '#'} aria-label={title} className="press rounded-full">
+            <Avatar url={other?.avatar_url} name={title} size={36} />
+          </Link>
         )}
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           {isGroup && conversation.data?.group_id ? (
             <Link to={`/groups/${conversation.data.group_id}`} className="block truncate font-semibold">
               {title}
             </Link>
           ) : (
-            <p className="truncate font-semibold">{title}</p>
+            <Link to={other ? `/users/${other.id}` : '#'} className="block truncate font-semibold">
+              {title}
+            </Link>
           )}
           {isGroup && (
             <p className="truncate text-xs text-muted">{t('groups.memberCount', { count: conversation.data?.participants.length ?? 0 })}</p>
@@ -67,6 +94,14 @@ export function ChatRoomPage() {
             </p>
           )}
         </div>
+        <button
+          type="button"
+          onClick={() => setMenu(true)}
+          aria-label={t('chat.options')}
+          className="press flex size-10 items-center justify-center rounded-full hover:bg-raised"
+        >
+          <Ellipsis size={22} />
+        </button>
       </header>
 
       <main className="flex-1 overflow-y-auto px-3 py-4">
@@ -105,6 +140,10 @@ export function ChatRoomPage() {
                   firstOfRun={firstOfRun}
                   senderName={isGroup && firstOfRun ? people.get(m.sender_id)?.full_name || people.get(m.sender_id)?.username : undefined}
                   time={formatTime(m.created_at, i18n.language)}
+                  reactions={reactions.data?.get(m.id)}
+                  uid={uid}
+                  onLongPress={() => !m.deleted_at && (setShowMore(false), setSelected(m))}
+                  onToggle={(emoji, mine) => toggle.mutate({ messageId: m.id, emoji, mine })}
                 />
               </li>
             )
@@ -114,7 +153,86 @@ export function ChatRoomPage() {
       </main>
 
       <Composer conversationId={id} />
+
+      {/* Long-press a message: react, or delete it for everyone (my own messages) */}
+      <Sheet open={!!selected} onClose={() => setSelected(undefined)} label={t('chat.react')}>
+        {selected && (
+          <div className="space-y-3 pb-1">
+            <div className="flex items-center justify-between gap-1">
+              {QUICK.map((e) => (
+                <EmojiButton key={e} emoji={e} onPick={() => pick(e)} />
+              ))}
+              <button
+                type="button"
+                onClick={() => setShowMore((v) => !v)}
+                aria-label={t('chat.moreReactions')}
+                aria-expanded={showMore}
+                className="press flex size-11 items-center justify-center rounded-full bg-raised text-muted"
+              >
+                <Plus size={20} />
+              </button>
+            </div>
+            {showMore && (
+              <div className="grid grid-cols-8 gap-1">
+                {MORE.map((e) => (
+                  <EmojiButton key={e} emoji={e} onPick={() => pick(e)} />
+                ))}
+              </div>
+            )}
+            {selected.sender_id === uid && (
+              <button
+                type="button"
+                onClick={() => {
+                  del.mutate(selected)
+                  setSelected(undefined)
+                }}
+                className="press flex h-12 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-semibold text-danger hover:bg-danger/5"
+              >
+                <Trash2 size={19} /> {t('chat.deleteForEveryone')}
+              </button>
+            )}
+          </div>
+        )}
+      </Sheet>
+
+      <Sheet open={menu} onClose={() => setMenu(false)} label={t('chat.options')}>
+        <button
+          type="button"
+          onClick={() => {
+            setMenu(false)
+            setConfirmClear(true)
+          }}
+          className="press flex h-12 w-full items-center gap-3 rounded-xl px-3 text-[15px] font-semibold hover:bg-raised"
+        >
+          <Eraser size={19} /> {t('chat.clearChat')}
+        </button>
+      </Sheet>
+      <ConfirmDialog
+        open={confirmClear}
+        danger
+        title={t('chat.clearConfirm')}
+        message={t('chat.onlyForYou')}
+        confirmLabel={t('chat.clear')}
+        loading={clear.isPending}
+        onCancel={() => setConfirmClear(false)}
+        onConfirm={() => clear.mutate(id, { onSuccess: () => setConfirmClear(false) })}
+      />
     </div>
+  )
+
+  function pick(emoji: string) {
+    if (!selected) return
+    const mine = !!reactions.data?.get(selected.id)?.get(emoji)?.includes(uid ?? '')
+    toggle.mutate({ messageId: selected.id, emoji, mine })
+    setSelected(undefined)
+  }
+}
+
+function EmojiButton({ emoji, onPick }: { emoji: string; onPick: () => void }) {
+  return (
+    <button type="button" onClick={onPick} className="press flex size-11 items-center justify-center rounded-full text-[26px] hover:bg-raised">
+      {emoji}
+    </button>
   )
 }
 
@@ -124,26 +242,71 @@ function Bubble({
   firstOfRun,
   senderName,
   time,
+  reactions,
+  uid,
+  onLongPress,
+  onToggle,
 }: {
   message: Message
   mine: boolean
   firstOfRun: boolean
   senderName?: string
   time: string
+  reactions?: Map<string, string[]>
+  uid?: string
+  onLongPress: () => void
+  onToggle: (emoji: string, mine: boolean) => void
 }) {
+  const { t } = useTranslation()
+  const press = useLongPress(onLongPress)
+  const deleted = !!message.deleted_at
+  const { consumeClick, ...handlers } = press
   return (
-    <div className={`flex ${mine ? 'justify-end' : 'justify-start'} ${firstOfRun ? 'mt-3' : ''}`}>
+    <div className={`flex flex-col ${mine ? 'items-end' : 'items-start'} ${firstOfRun ? 'mt-3' : ''}`}>
       <div
-        className={`max-w-[80%] rounded-2xl px-3.5 py-2 ${
-          mine ? 'rounded-ee-md bg-accent text-white' : 'rounded-es-md border border-line bg-card'
+        {...handlers}
+        onClick={consumeClick}
+        className={`max-w-[80%] touch-manipulation select-none rounded-2xl px-3.5 py-2 [-webkit-touch-callout:none] ${
+          deleted
+            ? 'border border-dashed border-line bg-transparent text-muted'
+            : mine
+              ? 'rounded-ee-md bg-accent text-white'
+              : 'glass rounded-es-md'
         }`}
       >
         {senderName && <p className="mb-0.5 text-xs font-semibold text-accent-fg">{senderName}</p>}
-        <p dir="auto" className="text-[15px] leading-snug break-words whitespace-pre-wrap">
-          {message.body}
-        </p>
-        <p className={`mt-1 text-end text-[11px] ${mine ? 'text-white/70' : 'text-muted'}`}>{time}</p>
+        {deleted ? (
+          <p className="flex items-center gap-1.5 text-[14px] italic">
+            <Ban size={14} /> {t('chat.deleted')}
+          </p>
+        ) : (
+          <p dir="auto" className="text-[15px] leading-snug break-words whitespace-pre-wrap">
+            {message.body}
+          </p>
+        )}
+        <p className={`mt-1 text-end text-[11px] ${mine && !deleted ? 'text-white/70' : 'text-muted'}`}>{time}</p>
       </div>
+      {!deleted && reactions && reactions.size > 0 && (
+        <div className="-mt-1.5 flex flex-wrap gap-1 px-1">
+          {[...reactions].map(([emoji, users]) => {
+            const iReacted = !!uid && users.includes(uid)
+            return (
+              <button
+                key={emoji}
+                type="button"
+                onClick={() => onToggle(emoji, iReacted)}
+                aria-pressed={iReacted}
+                className={`press flex h-7 items-center gap-1 rounded-full border px-2 text-[13px] font-semibold tabular-nums ${
+                  iReacted ? 'border-accent bg-accent-soft text-accent-fg' : 'glass'
+                }`}
+              >
+                <span>{emoji}</span>
+                <span>{users.length}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
@@ -185,7 +348,7 @@ function Composer({ conversationId }: { conversationId: string }) {
   return (
     <form
       onSubmit={submit}
-      className="border-t border-line bg-card px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="glass rounded-none! border-x-0! border-b-0! px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       {send.error && <p className="mb-2 text-sm text-danger">{send.error.message}</p>}
       <div className="flex items-end gap-2">
