@@ -61,7 +61,11 @@
     "newPasswordTitle": "Choisissez un nouveau mot de passe",
     "newPassword": "Nouveau mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
-    "savePassword": "Enregistrer le mot de passe"
+    "savePassword": "Enregistrer le mot de passe",
+    "usernameOrEmail": "Nom d’utilisateur ou e-mail",
+    "wrongCredentials": "Nom d’utilisateur ou mot de passe incorrect",
+    "tooManyAttempts": "Trop de tentatives. Patientez quelques minutes puis réessayez.",
+    "emailNotConfirmed": "Confirmez d’abord votre e-mail (vérifiez votre boîte de réception)."
   },
   "errors": {
     "email": "Saisissez un e-mail valide",
@@ -79,7 +83,8 @@
     "noOne": "Choisissez au moins une personne",
     "percentSum": "Les pourcentages doivent faire 100 %",
     "exactSum": "Les montants doivent égaler le total",
-    "photoFormat": "Ce format de photo ne peut pas être ouvert ici (par exemple HEIC d’un iPhone). Choisissez un JPG ou un PNG."
+    "photoFormat": "Ce format de photo ne peut pas être ouvert ici (par exemple HEIC d’un iPhone). Choisissez un JPG ou un PNG.",
+    "identifierRequired": "Saisissez votre nom d’utilisateur ou e-mail"
   },
   "profile": {
     "title": "Profil",

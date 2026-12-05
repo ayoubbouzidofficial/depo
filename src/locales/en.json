@@ -61,7 +61,11 @@
     "newPasswordTitle": "Choose a new password",
     "newPassword": "New password",
     "confirmPassword": "Confirm password",
-    "savePassword": "Save password"
+    "savePassword": "Save password",
+    "usernameOrEmail": "Username or email",
+    "wrongCredentials": "Wrong username or password",
+    "tooManyAttempts": "Too many attempts. Please wait a few minutes and try again.",
+    "emailNotConfirmed": "Please confirm your email first (check your inbox)."
   },
   "errors": {
     "email": "Enter a valid email",
@@ -79,7 +83,8 @@
     "noOne": "Choose at least one person",
     "percentSum": "Percentages must add up to 100%",
     "exactSum": "Amounts must add up to the total",
-    "photoFormat": "This photo format can’t be opened here (for example HEIC from an iPhone). Please choose a JPG or PNG."
+    "photoFormat": "This photo format can’t be opened here (for example HEIC from an iPhone). Please choose a JPG or PNG.",
+    "identifierRequired": "Enter your username or email"
   },
   "profile": {
     "title": "Profile",

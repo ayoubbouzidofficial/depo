@@ -8,9 +8,29 @@ import { Button } from '../../components/ui/Button'
 import { AuthLayout, FormError } from './AuthLayout'
 import { loginSchema } from './schemas'
 
+/**
+ * Email → normal Supabase login. Username → the "login" Edge Function finds the email on the server
+ * (the app never sees it) and returns the session. Returns a translation key on failure.
+ */
+async function logIn(identifier: string, password: string): Promise<string | undefined> {
+  if (identifier.includes('@')) {
+    const { error } = await supabase.auth.signInWithPassword({ email: identifier, password })
+    if (!error) return
+    if (error.code === 'email_not_confirmed') return 'auth.emailNotConfirmed'
+    return error.status === 429 ? 'auth.tooManyAttempts' : 'auth.wrongCredentials'
+  }
+  const { data, error } = await supabase.functions.invoke('login', { body: { username: identifier, password } })
+  if (error) {
+    const status = (error as { context?: Response }).context?.status
+    return status === 429 ? 'auth.tooManyAttempts' : status === 401 || status === 400 ? 'auth.wrongCredentials' : 'errors.generic'
+  }
+  const { error: sessionError } = await supabase.auth.setSession({ access_token: data.access_token, refresh_token: data.refresh_token })
+  return sessionError ? 'errors.generic' : undefined
+}
+
 export function LoginPage() {
   const { t } = useTranslation()
-  const [form, setForm] = useState({ email: '', password: '' })
+  const [form, setForm] = useState({ identifier: '', password: '' })
   const [errors, setErrors] = useState<FieldErrors>({})
   const [loading, setLoading] = useState(false)
 
@@ -21,9 +41,9 @@ export function LoginPage() {
     if (Object.keys(errs).length) return
 
     setLoading(true)
-    const { error } = await supabase.auth.signInWithPassword({ email: form.email.trim(), password: form.password })
+    const error = await logIn(form.identifier.trim(), form.password)
     setLoading(false)
-    if (error) setErrors({ form: error.message })
+    if (error) setErrors({ form: error })
     // On success the auth listener updates the session and the router sends you home.
   }
 
@@ -43,13 +63,16 @@ export function LoginPage() {
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <FormError message={errors.form} />
         <Input
-          label={t('auth.email')}
-          type="email"
+          label={t('auth.usernameOrEmail')}
+          type="text"
           dir="ltr"
-          autoComplete="email"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          error={errors.email}
+          autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          value={form.identifier}
+          onChange={(e) => setForm({ ...form, identifier: e.target.value })}
+          error={errors.identifier}
         />
         <Input
           label={t('auth.password')}

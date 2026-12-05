@@ -16,7 +16,10 @@ export const fullNameSchema = z
 const email = z.email({ error: 'errors.email' })
 const password = z.string().min(8, { error: 'errors.passwordLength' })
 
-export const loginSchema = z.object({ email, password: z.string().min(1, { error: 'errors.passwordRequired' }) })
+export const loginSchema = z.object({
+  identifier: z.string().trim().min(1, { error: 'errors.identifierRequired' }),
+  password: z.string().min(1, { error: 'errors.passwordRequired' }),
+})
 export const signupSchema = z.object({ fullName: fullNameSchema, username: usernameSchema, email, password })
 export const forgotSchema = z.object({ email })
 export const newPasswordSchema = z
