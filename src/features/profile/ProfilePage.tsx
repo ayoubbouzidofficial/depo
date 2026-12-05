@@ -9,6 +9,7 @@ import { useTheme, type ThemeMode } from '../../lib/theme'
 import { languages } from '../../lib/i18n'
 import { Card } from '../../components/ui/Card'
 import { Avatar } from '../../components/ui/Avatar'
+import { ViewableAvatar } from '../../components/ui/PhotoViewer'
 import { ListRow, ListSection } from '../../components/ui/List'
 import { FullScreenSpinner } from '../../components/ui/Spinner'
 import { FormError } from '../auth/AuthLayout'
@@ -137,17 +138,25 @@ function ProfileHeader({ profile }: { profile: Profile }) {
 
   return (
     <Card className="flex items-center gap-4">
-      <button
-        onClick={() => fileInput.current?.click()}
-        disabled={uploading || preparing}
-        className="relative shrink-0 rounded-full"
-        aria-label={t('profile.changePhoto')}
-      >
-        <Avatar url={profile.avatar_url} name={profile.full_name} size={72} className={uploading || preparing ? 'opacity-50' : ''} />
-        <span className="absolute -end-0.5 -bottom-0.5 flex size-7 items-center justify-center rounded-full border-2 border-card bg-accent text-white">
+      {/* Tap the photo to view it full screen (or to add one if there is none); the camera badge changes it */}
+      <div className="relative shrink-0">
+        {profile.avatar_url ? (
+          <ViewableAvatar url={profile.avatar_url} name={profile.full_name} size={72} className={uploading || preparing ? 'opacity-50' : ''} />
+        ) : (
+          <button onClick={() => fileInput.current?.click()} disabled={uploading || preparing} className="rounded-full" aria-label={t('profile.changePhoto')}>
+            <Avatar url={null} name={profile.full_name} size={72} className={uploading || preparing ? 'opacity-50' : ''} />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => fileInput.current?.click()}
+          disabled={uploading || preparing}
+          aria-label={t('profile.changePhoto')}
+          className="press absolute -end-0.5 -bottom-0.5 flex size-7 items-center justify-center rounded-full border-2 border-card bg-accent text-white"
+        >
           <Camera size={14} />
-        </span>
-      </button>
+        </button>
+      </div>
       <input ref={fileInput} type="file" accept="image/*" hidden onChange={onPick} />
       {picked && (
         <AvatarCropper src={picked.url} busy={uploading} onCancel={closeCropper} onConfirm={onCropConfirm} />

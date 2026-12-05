@@ -11,7 +11,8 @@
     "save": "Salva modifiche",
     "saved": "Salvato",
     "comingSoon": "Disponibile in una fase successiva.",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "close": "Chiudi"
   },
   "home": {
     "hello": "Ciao",
@@ -157,7 +158,9 @@
     "onlyForYou": "Solo per te. Gli altri conservano i loro messaggi.",
     "deleteChat": "Elimina chat",
     "deleteChatConfirm": "Eliminare questa chat?",
-    "longPressHint": "Tieni premuta una chat per le opzioni"
+    "longPressHint": "Tieni premuta una chat per le opzioni",
+    "reactions": "Reazioni",
+    "tapToRemove": "Tocca per rimuovere"
   },
   "crop": {
     "title": "Regola la foto",
@@ -411,5 +414,8 @@
       "confirmed": "Confermato",
       "rejected": "Segnato come non ricevuto"
     }
+  },
+  "photo": {
+    "view": "Vedi foto"
   }
 }

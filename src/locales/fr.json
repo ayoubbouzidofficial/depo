@@ -11,7 +11,8 @@
     "save": "Enregistrer",
     "saved": "Enregistré",
     "comingSoon": "Disponible dans une prochaine phase.",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "close": "Fermer"
   },
   "home": {
     "hello": "Bonjour",
@@ -157,7 +158,9 @@
     "onlyForYou": "Seulement pour vous. Les autres gardent leurs messages.",
     "deleteChat": "Supprimer la discussion",
     "deleteChatConfirm": "Supprimer cette discussion ?",
-    "longPressHint": "Appui long sur une discussion pour les options"
+    "longPressHint": "Appui long sur une discussion pour les options",
+    "reactions": "Réactions",
+    "tapToRemove": "Touchez pour retirer"
   },
   "crop": {
     "title": "Ajuster la photo",
@@ -411,5 +414,8 @@
       "confirmed": "Confirmé",
       "rejected": "Marqué comme non reçu"
     }
+  },
+  "photo": {
+    "view": "Voir la photo"
   }
 }

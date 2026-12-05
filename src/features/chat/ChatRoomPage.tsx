@@ -3,9 +3,11 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Ban, ChevronLeft, Ellipsis, Eraser, Plus, SendHorizontal, Trash2, Users } from 'lucide-react'
 import { Avatar } from '../../components/ui/Avatar'
+import { ViewableAvatar } from '../../components/ui/PhotoViewer'
 import { FullScreenSpinner } from '../../components/ui/Spinner'
 import { ConfirmDialog, Sheet } from '../../components/ui/Sheet'
 import { useLongPress } from '../../lib/useLongPress'
+import { m as motion } from 'framer-motion'
 import { dayLabel, formatTime, sameDay } from '../../lib/dates'
 import { FormError } from '../auth/AuthLayout'
 import { useUserId } from '../auth/useAuth'
@@ -41,6 +43,7 @@ export function ChatRoomPage() {
   const [showMore, setShowMore] = useState(false)
   const [menu, setMenu] = useState(false)
   const [confirmClear, setConfirmClear] = useState(false)
+  const [whoReacted, setWhoReacted] = useState<string>()
 
   const messages = useMemo(() => [...(messagesQuery.data?.pages ?? [])].reverse().flat(), [messagesQuery.data])
   const lastId = messages.at(-1)?.id
@@ -71,9 +74,13 @@ export function ChatRoomPage() {
             <Users size={18} />
           </span>
         ) : (
-          <Link to={other ? `/users/${other.id}` : '#'} aria-label={title} className="press rounded-full">
-            <Avatar url={other?.avatar_url} name={title} size={36} />
-          </Link>
+          other?.avatar_url ? (
+            <ViewableAvatar url={other.avatar_url} name={title} size={36} />
+          ) : (
+            <Link to={other ? `/users/${other.id}` : '#'} aria-label={title} className="press rounded-full">
+              <Avatar url={other?.avatar_url} name={title} size={36} />
+            </Link>
+          )
         )}
         <div className="min-w-0 flex-1">
           {isGroup && conversation.data?.group_id ? (
@@ -141,9 +148,8 @@ export function ChatRoomPage() {
                   senderName={isGroup && firstOfRun ? people.get(m.sender_id)?.full_name || people.get(m.sender_id)?.username : undefined}
                   time={formatTime(m.created_at, i18n.language)}
                   reactions={reactions.data?.get(m.id)}
-                  uid={uid}
                   onLongPress={() => !m.deleted_at && (setShowMore(false), setSelected(m))}
-                  onToggle={(emoji, mine) => toggle.mutate({ messageId: m.id, emoji, mine })}
+                  onShowReactions={() => setWhoReacted(m.id)}
                 />
               </li>
             )
@@ -195,6 +201,39 @@ export function ChatRoomPage() {
         )}
       </Sheet>
 
+      {/* Who reacted (tap the reaction pill). Tapping your own reaction removes it. */}
+      <Sheet open={!!whoReacted} onClose={() => setWhoReacted(undefined)} label={t('chat.reactions')}>
+        <h2 className="px-2 pb-2 text-center text-[15px] font-semibold">{t('chat.reactions')}</h2>
+        <ul className="max-h-[50dvh] overflow-y-auto">
+          {[...(reactions.data?.get(whoReacted ?? '') ?? [])].flatMap(([emoji, users]) =>
+            users.map((u) => {
+              const p = people.get(u)
+              const mine = u === uid
+              return (
+                <li key={`${emoji}-${u}`}>
+                  <button
+                    type="button"
+                    disabled={!mine}
+                    onClick={() => {
+                      toggle.mutate({ messageId: whoReacted!, emoji, mine: true })
+                      setWhoReacted(undefined)
+                    }}
+                    className="flex min-h-14 w-full items-center gap-3 rounded-xl px-2 text-start enabled:hover:bg-raised"
+                  >
+                    <Avatar url={p?.avatar_url} name={p?.full_name || p?.username} size={36} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15px] font-medium">{mine ? t('expenses.you') : p?.full_name || p?.username || '…'}</span>
+                      {mine && <span className="block text-xs text-muted">{t('chat.tapToRemove')}</span>}
+                    </span>
+                    <span className="text-2xl">{emoji}</span>
+                  </button>
+                </li>
+              )
+            }),
+          )}
+        </ul>
+      </Sheet>
+
       <Sheet open={menu} onClose={() => setMenu(false)} label={t('chat.options')}>
         <button
           type="button"
@@ -243,9 +282,8 @@ function Bubble({
   senderName,
   time,
   reactions,
-  uid,
   onLongPress,
-  onToggle,
+  onShowReactions,
 }: {
   message: Message
   mine: boolean
@@ -253,60 +291,64 @@ function Bubble({
   senderName?: string
   time: string
   reactions?: Map<string, string[]>
-  uid?: string
   onLongPress: () => void
-  onToggle: (emoji: string, mine: boolean) => void
+  onShowReactions: () => void
 }) {
   const { t } = useTranslation()
   const press = useLongPress(onLongPress)
   const deleted = !!message.deleted_at
   const { consumeClick, ...handlers } = press
+  const hasReactions = !deleted && !!reactions && reactions.size > 0
+  const total = [...(reactions?.values() ?? [])].reduce((n, u) => n + u.length, 0)
   return (
-    <div className={`flex flex-col ${mine ? 'items-end' : 'items-start'} ${firstOfRun ? 'mt-3' : ''}`}>
-      <div
-        {...handlers}
-        onClick={consumeClick}
-        className={`max-w-[80%] touch-manipulation select-none rounded-2xl px-3.5 py-2 [-webkit-touch-callout:none] ${
-          deleted
-            ? 'border border-dashed border-line bg-transparent text-muted'
-            : mine
-              ? 'rounded-ee-md bg-accent text-white'
-              : 'glass rounded-es-md'
-        }`}
-      >
-        {senderName && <p className="mb-0.5 text-xs font-semibold text-accent-fg">{senderName}</p>}
-        {deleted ? (
-          <p className="flex items-center gap-1.5 text-[14px] italic">
-            <Ban size={14} /> {t('chat.deleted')}
-          </p>
-        ) : (
-          <p dir="auto" className="text-[15px] leading-snug break-words whitespace-pre-wrap">
-            {message.body}
-          </p>
-        )}
-        <p className={`mt-1 text-end text-[11px] ${mine && !deleted ? 'text-white/70' : 'text-muted'}`}>{time}</p>
-      </div>
-      {!deleted && reactions && reactions.size > 0 && (
-        <div className="-mt-1.5 flex flex-wrap gap-1 px-1">
-          {[...reactions].map(([emoji, users]) => {
-            const iReacted = !!uid && users.includes(uid)
-            return (
-              <button
-                key={emoji}
-                type="button"
-                onClick={() => onToggle(emoji, iReacted)}
-                aria-pressed={iReacted}
-                className={`press flex h-7 items-center gap-1 rounded-full border px-2 text-[13px] font-semibold tabular-nums ${
-                  iReacted ? 'border-accent bg-accent-soft text-accent-fg' : 'glass'
-                }`}
-              >
-                <span>{emoji}</span>
-                <span>{users.length}</span>
-              </button>
-            )
-          })}
+    <div className={`flex ${mine ? 'justify-end' : 'justify-start'} ${firstOfRun ? 'mt-3' : ''} ${hasReactions ? 'mb-4' : ''}`}>
+      <div className="relative max-w-[80%]">
+        <div
+          {...handlers}
+          onClick={consumeClick}
+          className={`touch-manipulation select-none rounded-2xl px-3.5 py-2 [-webkit-touch-callout:none] ${
+            deleted
+              ? 'border border-dashed border-line bg-transparent text-muted'
+              : mine
+                ? 'rounded-ee-md bg-accent text-white'
+                : 'glass rounded-es-md'
+          } ${hasReactions ? 'pb-3' : ''}`}
+        >
+          {senderName && <p className="mb-0.5 text-xs font-semibold text-accent-fg">{senderName}</p>}
+          {deleted ? (
+            <p className="flex items-center gap-1.5 text-[14px] italic">
+              <Ban size={14} /> {t('chat.deleted')}
+            </p>
+          ) : (
+            <p dir="auto" className="text-[15px] leading-snug break-words whitespace-pre-wrap">
+              {message.body}
+            </p>
+          )}
+          <p className={`mt-1 text-end text-[11px] ${mine && !deleted ? 'text-white/70' : 'text-muted'}`}>{time}</p>
         </div>
-      )}
+        {/* Reaction pill: overlaps the bubble's bottom corner (end side for mine, start side for theirs) */}
+        {hasReactions && (
+          <motion.button
+            key={total}
+            type="button"
+            onClick={onShowReactions}
+            aria-label={t('chat.reactions')}
+            initial={{ scale: 0.4 }}
+            animate={{ scale: 1 }}
+            transition={{ type: 'spring', stiffness: 600, damping: 15 }}
+            className={`absolute -bottom-3.5 z-10 flex h-7 items-center gap-0.5 rounded-full border border-line bg-[var(--color-pill)] px-2 text-[13px] font-semibold tabular-nums shadow-[0_2px_8px_rgb(0_0_0/0.18)] ${
+              mine ? 'end-2' : 'start-2'
+            }`}
+          >
+            <span className="flex -space-x-0.5 rtl:space-x-reverse">
+              {[...reactions!.keys()].slice(0, 3).map((e) => (
+                <span key={e}>{e}</span>
+              ))}
+            </span>
+            {total > 1 && <span className="ms-1 text-muted">{total}</span>}
+          </motion.button>
+        )}
+      </div>
     </div>
   )
 }

@@ -11,7 +11,8 @@
     "save": "Save changes",
     "saved": "Saved",
     "comingSoon": "Coming in a later phase.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "home": {
     "hello": "Hello",
@@ -157,7 +158,9 @@
     "onlyForYou": "Only for you. The other people keep their messages.",
     "deleteChat": "Delete chat",
     "deleteChatConfirm": "Delete this chat?",
-    "longPressHint": "Long-press a chat for options"
+    "longPressHint": "Long-press a chat for options",
+    "reactions": "Reactions",
+    "tapToRemove": "Tap to remove"
   },
   "crop": {
     "title": "Adjust photo",
@@ -411,5 +414,8 @@
       "confirmed": "Confirmed",
       "rejected": "Marked as not received"
     }
+  },
+  "photo": {
+    "view": "View photo"
   }
 }

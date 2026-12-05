@@ -9,70 +9,74 @@ import { useEffect, useRef, useState } from 'react'
  *   falls back to a CSS gradient when WebGL is unavailable.
  */
 
-const CYCLE = 26 // seconds per loop
+const CYCLE = 30 // seconds per loop
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`
 
+// Large folded satin: a few broad waves (low frequency) with analytic slopes for crisp lighting.
+// All time terms are whole multiples of u_t (0..2π), so the loop is seamless.
 const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 u_res;
-uniform float u_t;      // 0..2π over one cycle
-uniform vec3 u_base;    // background colour
-uniform vec3 u_deep;    // colour in the folds
-uniform vec3 u_sheen;   // highlight colour
-uniform vec3 u_glow;    // violet glow
-uniform float u_sheenAmt;
-uniform float u_glowAmt;
+uniform float u_t;
+uniform vec3 u_deep;   // colour in the shadowed folds
+uniform vec3 u_base;   // colour of lit cloth
+uniform vec3 u_sheen;  // highlight colour
+uniform float u_spec;  // highlight strength
+uniform float u_contrast;
 
-// Height of the satin at point q, and its slope (analytic derivatives = smooth lighting, no extra samples)
 vec3 silk(vec2 q, float t) {
-  float h = 0.0; float dx = 0.0; float dy = 0.0;
-  // a slow diagonal warp so the folds bend
-  float wx = q.x + 0.35 * sin(q.y * 1.3 + t);
-  float dwx_dy = 0.35 * 1.3 * cos(q.y * 1.3 + t);
-  // three folds of decreasing size
-  float a1 = wx * 1.6 + q.y * 2.4 + 0.9 * sin(q.x * 0.9 - t);
-  float da1x = 1.6 + 0.9 * 0.9 * cos(q.x * 0.9 - t);
-  float da1y = 1.6 * dwx_dy + 2.4;
-  h += 0.55 * sin(a1); dx += 0.55 * cos(a1) * da1x; dy += 0.55 * cos(a1) * da1y;
-
-  float a2 = wx * -1.1 + q.y * 3.3 + 0.6 * sin(q.y * 1.7 + 2.0 * t) + t;
-  float da2x = -1.1;
-  float da2y = -1.1 * dwx_dy + 3.3 + 0.6 * 1.7 * cos(q.y * 1.7 + 2.0 * t);
-  h += 0.28 * sin(a2); dx += 0.28 * cos(a2) * da2x; dy += 0.28 * cos(a2) * da2y;
-
-  float a3 = q.x * 2.7 + q.y * 1.2 - t;
-  h += 0.12 * sin(a3); dx += 0.12 * cos(a3) * 2.7; dy += 0.12 * cos(a3) * 1.2;
+  // gentle drift of the whole drape
+  float wy = q.y + 0.22 * sin(q.x * 0.7 + t);
+  float dwy_dx = 0.22 * 0.7 * cos(q.x * 0.7 + t);
+  // main diagonal folds (big)
+  float a1 = q.x * 1.05 + wy * 1.7 + 0.8 * sin(wy * 0.8 - t);
+  float da1x = 1.05 + 1.7 * dwy_dx + 0.8 * cos(wy * 0.8 - t) * 0.8 * dwy_dx;
+  float da1y = 1.7 + 0.8 * cos(wy * 0.8 - t) * 0.8;
+  // a crossing fold that makes the cloth twist
+  float a2 = q.x * -0.6 + wy * 1.1 + 0.5 * sin(q.x * 0.9 + 2.0 * t) + t;
+  float da2x = -0.6 + 1.1 * dwy_dx + 0.5 * 0.9 * cos(q.x * 0.9 + 2.0 * t);
+  float da2y = 1.1;
+  float h = 0.75 * sin(a1) + 0.35 * sin(a2);
+  float dx = 0.75 * cos(a1) * da1x + 0.35 * cos(a2) * da2x;
+  float dy = 0.75 * cos(a1) * da1y + 0.35 * cos(a2) * da2y;
   return vec3(h, dx, dy);
 }
 
 void main() {
   vec2 uv = gl_FragCoord.xy / u_res;
-  vec2 q = vec2(uv.x * (u_res.x / u_res.y), uv.y) * 1.25;
+  vec2 q = vec2(uv.x * (u_res.x / u_res.y), uv.y) * 1.6;
   vec3 s = silk(q, u_t);
-  vec3 n = normalize(vec3(-s.y * 0.55, -s.z * 0.55, 1.0));
+  vec3 n = normalize(vec3(-s.y * 0.8, -s.z * 0.8, 1.0));
 
-  vec3 L = normalize(vec3(-0.45, 0.65, 0.62));
-  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+  vec3 L = normalize(vec3(-0.5, 0.7, 0.5));
+  vec3 V = vec3(0.0, 0.0, 1.0);
+  vec3 H = normalize(L + V);
   float diff = clamp(dot(n, L), 0.0, 1.0);
-  float spec = pow(clamp(dot(n, H), 0.0, 1.0), 38.0);   // tight satin highlight
-  float soft = pow(clamp(dot(n, H), 0.0, 1.0), 6.0);     // broad sheen around it
+  float nh = clamp(dot(n, H), 0.0, 1.0);
+  float spec = pow(nh, 70.0);           // crisp glossy streak
+  float sheen = pow(nh, 9.0);           // soft glow around it
+  float rim = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.0); // light catching the fold edges
 
-  vec3 col = mix(u_deep, u_base, smoothstep(0.15, 0.95, diff));
-  col += u_sheen * (spec * 0.9 + soft * 0.22) * u_sheenAmt;
-  // faint violet glow, strongest near the top-right
-  float g = 1.0 - smoothstep(0.0, 1.2, distance(uv, vec2(0.85, 0.9)));
-  col += u_glow * g * u_glowAmt * (0.6 + 0.4 * soft);
-  // soft vignette keeps the edges calm behind the content
-  col *= mix(1.0, 0.9, smoothstep(0.45, 1.05, distance(uv, vec2(0.5))));
+  float lit = pow(smoothstep(0.05, 1.0, diff), u_contrast);
+  vec3 col = mix(u_deep, u_base, lit);
+  col += u_sheen * (spec * 1.3 + sheen * 0.28 + rim * 0.12) * u_spec;
+  // soft vignette keeps the edges calm
+  col *= mix(1.0, 0.82, smoothstep(0.4, 1.1, distance(uv, vec2(0.5, 0.55))));
   gl_FragColor = vec4(col, 1.0);
 }`
 
-type Palette = { base: number[]; deep: number[]; sheen: number[]; glow: number[]; sheenAmt: number; glowAmt: number }
+type Palette = { deep: number[]; base: number[]; sheen: number[]; spec: number; contrast: number }
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
 const PALETTES: Record<'dark' | 'light', Palette> = {
-  dark: { base: hex('#101116'), deep: hex('#050507'), sheen: hex('#c9cdd8'), glow: hex('#5b3dd6'), sheenAmt: 0.55, glowAmt: 0.22 },
-  light: { base: hex('#f6f6f9'), deep: hex('#d9dbe3'), sheen: hex('#ffffff'), glow: hex('#b9a6ff'), sheenAmt: 0.75, glowAmt: 0.18 },
+  // Black satin: near-pure black folds, bright white/silver highlights
+  dark: { deep: hex('#000000'), base: hex('#16161a'), sheen: hex('#ffffff'), spec: 0.95, contrast: 1.8 },
+  // Pearl satin: white cloth with soft grey shadows
+  light: { deep: hex('#b9bcc4'), base: hex('#f6f6f8'), sheen: hex('#ffffff'), spec: 0.6, contrast: 0.9 },
 }
 
 const isDark = () => document.documentElement.classList.contains('dark')
@@ -131,9 +135,8 @@ export function SilkBackground() {
       gl!.uniform3fv(u('u_base'), p.base)
       gl!.uniform3fv(u('u_deep'), p.deep)
       gl!.uniform3fv(u('u_sheen'), p.sheen)
-      gl!.uniform3fv(u('u_glow'), p.glow)
-      gl!.uniform1f(u('u_sheenAmt'), p.sheenAmt)
-      gl!.uniform1f(u('u_glowAmt'), p.glowAmt)
+      gl!.uniform1f(u('u_spec'), p.spec)
+      gl!.uniform1f(u('u_contrast'), p.contrast)
     }
     function resize() {
       const w = Math.max(1, Math.round(window.innerWidth * scale))
@@ -193,6 +196,8 @@ export function SilkBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {fallback ? <div className="silk-fallback absolute inset-0" /> : <canvas ref={ref} className="absolute inset-0 size-full" />}
+      {/* Readability: a soft shade behind the top of the screen (greeting + balance) */}
+      <div className="silk-scrim absolute inset-0" />
     </div>
   )
 }

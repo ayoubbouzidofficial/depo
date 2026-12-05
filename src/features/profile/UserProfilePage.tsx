@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, MessageCircle, Users } from 'lucide-react'
-import { Avatar } from '../../components/ui/Avatar'
+import { ViewableAvatar } from '../../components/ui/PhotoViewer'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { ListSection } from '../../components/ui/List'
@@ -50,7 +50,7 @@ export function UserProfilePage() {
       <FormError message={start.error?.message} />
 
       <section className="flex flex-col items-center pt-2 text-center">
-        <Avatar url={person?.avatar_url} name={name} size={104} />
+        <ViewableAvatar url={person?.avatar_url} name={name} size={104} />
         <h2 className="mt-4 text-2xl font-bold tracking-tight">{name}</h2>
         {person && (
           <p className="text-muted" dir="ltr">
