@@ -345,5 +345,31 @@
     "ourBalance": "رصيدكما",
     "sharedGroups": "مجموعات مشتركة",
     "noSharedGroups": "لا توجد مجموعات مشتركة بعد."
+  },
+  "pending": {
+    "title": "قيد الانتظار",
+    "badge": "قيد الانتظار",
+    "accept": "قبول",
+    "decline": "رفض",
+    "approve": "موافقة",
+    "refuse": "رفض",
+    "confirm": "تأكيد",
+    "notReceived": "لم أستلم",
+    "accepted": "مقبولة",
+    "declined": "مرفوضة",
+    "anExpense": "مصروفًا",
+    "shareIn": "أضاف {{name}} «{{note}}» — هل تقبل حصتك {{amount}}؟",
+    "shareOut": "في انتظار قبول {{name}} لـ «{{note}}» ({{amount}})",
+    "deleteIn": "يريد {{name}} حذف «{{note}}»",
+    "deleteOut": "طلبت حذف «{{note}}» — في انتظار الموافقة",
+    "paidIn": "يقول {{name}} إنه دفع لك {{amount}} — هل تؤكد؟",
+    "paidOut": "في انتظار التأكيد: دفعت {{amount}} لـ {{name}}",
+    "seeAll": "عرض الكل ({{count}})",
+    "waitingForYou": "في انتظار ردك",
+    "yourShareQuestion": "هل تقبل حصتك البالغة {{amount}}؟",
+    "notCountedYet": "لا تُحتسب في رصيدك حتى تقبلها.",
+    "cancelRequest": "إلغاء الطلب",
+    "deleteRequested": "تم طلب الحذف. سيُحذف بعد موافقة الجميع.",
+    "deleteNeedsApproval": "سيُطلب من الذين قبلوا حصتهم الموافقة."
   }
 }

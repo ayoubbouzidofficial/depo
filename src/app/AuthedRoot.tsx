@@ -7,6 +7,9 @@ import { useChatRealtime } from '../features/chat/api'
 import { useGroupsRealtime } from '../features/groups/api'
 import { useExpensesRealtime } from '../features/expenses/api'
 import { useDebtsRealtime } from '../features/debts/api'
+import { usePendingRealtime } from '../features/pending/api'
+import { useUserId } from '../features/auth/useAuth'
+import { usePresenceAndDeepLinks } from '../lib/presence'
 
 /** Wraps every logged-in screen (with or without the tab bar): settings sync + live updates. */
 export function AuthedRoot() {
@@ -15,6 +18,8 @@ export function AuthedRoot() {
   useGroupsRealtime()
   useExpensesRealtime()
   useDebtsRealtime()
+  usePendingRealtime()
+  usePresenceAndDeepLinks(useUserId())
   return (
     <>
       <ProfileSync />

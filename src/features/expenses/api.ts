@@ -6,10 +6,14 @@ import { useUserId } from '../auth/useAuth'
 import type { PublicProfile } from '../friends/api'
 import type { Category } from './categories'
 
+export type ShareStatus = 'pending' | 'accepted' | 'declined'
+
 export interface ExpenseSplit {
   user_id: string
   share: number
   percent: number | null
+  /** Missing on old data = accepted */
+  status?: ShareStatus
   profile: PublicProfile
 }
 
@@ -29,14 +33,17 @@ export interface Expense {
   creator: PublicProfile | null
   splits: ExpenseSplit[]
   group: { id: string; name: string } | null
+  delete_requested_by?: string | null
+  delete_requested_at?: string | null
 }
 
 const P = 'id, username, full_name, avatar_url'
 const SELECT = `id, group_id, created_by, paid_by, amount, currency, category, note, spent_at, split_type, created_at,
+  delete_requested_by, delete_requested_at,
   payer:profiles!expenses_paid_by_fkey(${P}),
   creator:profiles!expenses_created_by_fkey(${P}),
   group:groups(id, name),
-  expense_splits(user_id, share, percent, profile:profiles!expense_splits_user_id_fkey(${P}))`
+  expense_splits(user_id, share, percent, status, profile:profiles!expense_splits_user_id_fkey(${P}))`
 
 type Row = Omit<Expense, 'splits'> & { expense_splits: ExpenseSplit[] }
 
@@ -99,6 +106,7 @@ function useInvalidateExpenses() {
     qc.invalidateQueries({ queryKey: ['expenses'] })
     qc.invalidateQueries({ queryKey: ['expense'] })
     qc.invalidateQueries({ queryKey: ['ledger'] })
+    qc.invalidateQueries({ queryKey: ['pending'] })
   }
 }
 
@@ -128,19 +136,30 @@ export function useSaveExpense() {
 export function useDeleteExpense() {
   const invalidate = useInvalidateExpenses()
   return useMutation({
+    /** 'deleted' = gone now; 'requested' = the others who already accepted must approve first */
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('expenses').delete().eq('id', id)
+      const { data, error } = await supabase.rpc('delete_expense', { p_expense: id })
       if (error) throw error
+      return data as 'deleted' | 'requested'
     },
     onSuccess: invalidate,
   })
 }
 
-/** My part of an expense: what I paid minus my share (positive = others owe me). */
+const accepted = (s: ExpenseSplit) => (s.status ?? 'accepted') === 'accepted'
+
+/**
+ * My part of an expense (positive = others owe me). Only ACCEPTED shares count:
+ * a pending or declined share is not a debt yet.
+ */
 export function myNet(e: Expense, uid: string | undefined) {
-  const myShare = e.splits.find((s) => s.user_id === uid)?.share ?? 0
-  const paid = e.paid_by === uid ? e.amount : 0
-  return { myShare, net: paid - myShare, involved: paid > 0 || myShare > 0 }
+  const mine = e.splits.find((s) => s.user_id === uid)
+  const myShare = mine?.share ?? 0
+  const iPaid = e.paid_by === uid
+  const owedToMe = iPaid ? e.splits.filter((s) => s.user_id !== uid && accepted(s)).reduce((sum, s) => sum + s.share, 0) : 0
+  const iOwe = !iPaid && mine && accepted(mine) ? myShare : 0
+  const pending = e.splits.some((s) => s.status === 'pending')
+  return { myShare, net: Math.round((owedToMe - iOwe) * 100) / 100, involved: iPaid || myShare > 0, pending, myStatus: mine?.status ?? 'accepted' }
 }
 
 export const canEditExpense = (e: Expense, uid: string | undefined) => !!uid && (e.created_by === uid || e.paid_by === uid)
@@ -154,6 +173,7 @@ export function useExpensesRealtime() {
     const channel = supabase
       .channel(`expenses:${uid}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'expenses' }, invalidate)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'expense_splits' }, invalidate)
       .subscribe()
     return () => {
       supabase.removeChannel(channel)

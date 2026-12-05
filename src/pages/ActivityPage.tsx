@@ -13,6 +13,7 @@ import { useConvert } from '../features/currency/api'
 import { categoryIcon, type Category } from '../features/expenses/categories'
 import { MonthlyChart } from '../features/personal/MonthlyChart'
 import { useMySpending } from '../features/personal/api'
+import { PendingSection } from '../features/pending/PendingSection'
 
 /** Activity tab: what I spent, by month and category, and every item of the month. */
 export function ActivityPage() {
@@ -44,6 +45,8 @@ export function ActivityPage() {
           <Plus size={20} />
         </Link>
       </header>
+
+      <PendingSection />
 
       {/* Month switcher */}
       <div className="flex items-center justify-between">

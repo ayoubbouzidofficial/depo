@@ -13,6 +13,7 @@ import { Sheet } from '../components/ui/Sheet'
 import { useMyProfile } from '../features/profile/api'
 import { useIncomingCount } from '../features/friends/api'
 import { firstNameOf } from '../lib/names'
+import { PendingSection } from '../features/pending/PendingSection'
 
 function RoundAction({ to, onClick, icon: Icon, label, badge }: { to?: string; onClick?: () => void; icon: LucideIcon; label: string; badge?: number }) {
   const inner: ReactNode = (
@@ -123,6 +124,8 @@ export function HomePage() {
           </dd>
         </div>
       </dl>
+
+      <PendingSection limit={4} />
 
       <MonthSpentCard />
 

@@ -337,5 +337,31 @@
     "ourBalance": "Vuestro saldo",
     "sharedGroups": "Grupos en común",
     "noSharedGroups": "Aún no hay grupos en común."
+  },
+  "pending": {
+    "title": "Pendiente",
+    "badge": "Pendiente",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "approve": "Aprobar",
+    "refuse": "Rechazar",
+    "confirm": "Confirmar",
+    "notReceived": "No recibido",
+    "accepted": "Aceptada",
+    "declined": "Rechazada",
+    "anExpense": "un gasto",
+    "shareIn": "{{name}} añadió «{{note}}» — ¿aceptas tu parte de {{amount}}?",
+    "shareOut": "Esperando a que {{name}} acepte «{{note}}» ({{amount}})",
+    "deleteIn": "{{name}} quiere eliminar «{{note}}»",
+    "deleteOut": "Pediste eliminar «{{note}}» — esperando aprobación",
+    "paidIn": "{{name}} dice que te pagó {{amount}} — ¿confirmar?",
+    "paidOut": "Esperando confirmación: pagaste {{amount}} a {{name}}",
+    "seeAll": "Ver los {{count}}",
+    "waitingForYou": "Esperando tu respuesta",
+    "yourShareQuestion": "¿Aceptas tu parte de {{amount}}?",
+    "notCountedYet": "No cuenta en tu saldo hasta que la aceptes.",
+    "cancelRequest": "Cancelar solicitud",
+    "deleteRequested": "Eliminación solicitada. Se eliminará cuando todos lo aprueben.",
+    "deleteNeedsApproval": "Quienes ya aceptaron su parte tendrán que aprobarlo."
   }
 }

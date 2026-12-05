@@ -337,5 +337,31 @@
     "ourBalance": "Il vostro saldo",
     "sharedGroups": "Gruppi in comune",
     "noSharedGroups": "Ancora nessun gruppo in comune."
+  },
+  "pending": {
+    "title": "In attesa",
+    "badge": "In attesa",
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "approve": "Approva",
+    "refuse": "Rifiuta",
+    "confirm": "Conferma",
+    "notReceived": "Non ricevuto",
+    "accepted": "Accettata",
+    "declined": "Rifiutata",
+    "anExpense": "una spesa",
+    "shareIn": "{{name}} ha aggiunto “{{note}}” — accetti la tua quota di {{amount}}?",
+    "shareOut": "In attesa che {{name}} accetti “{{note}}” ({{amount}})",
+    "deleteIn": "{{name}} vuole eliminare “{{note}}”",
+    "deleteOut": "Hai chiesto di eliminare “{{note}}” — in attesa di approvazione",
+    "paidIn": "{{name}} dice di averti pagato {{amount}} — confermi?",
+    "paidOut": "In attesa di conferma: hai pagato {{amount}} a {{name}}",
+    "seeAll": "Vedi tutti ({{count}})",
+    "waitingForYou": "In attesa della tua risposta",
+    "yourShareQuestion": "Accetti la tua quota di {{amount}}?",
+    "notCountedYet": "Non conta nel tuo saldo finché non la accetti.",
+    "cancelRequest": "Annulla richiesta",
+    "deleteRequested": "Eliminazione richiesta. Avverrà quando tutti avranno approvato.",
+    "deleteNeedsApproval": "Chi ha già accettato la propria quota dovrà approvare."
   }
 }

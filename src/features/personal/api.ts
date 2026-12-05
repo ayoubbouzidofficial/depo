@@ -84,7 +84,8 @@ export function useMySpending() {
   const items = useMemo<SpendingItem[]>(() => {
     const out: SpendingItem[] = []
     for (const e of shared.data ?? []) {
-      const mine = e.splits.find((s) => s.user_id === uid)?.share ?? 0
+      const split = e.splits.find((s) => s.user_id === uid)
+      const mine = split && split.status !== 'declined' ? split.share : 0 // a declined share isn't my spending
       if (mine > 0)
         out.push({ id: e.id, kind: 'shared', amount: mine, currency: e.currency, category: e.category, note: e.note, day: e.spent_at, groupName: e.group?.name ?? null })
     }

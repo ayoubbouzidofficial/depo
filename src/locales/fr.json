@@ -337,5 +337,31 @@
     "ourBalance": "Votre solde",
     "sharedGroups": "Groupes en commun",
     "noSharedGroups": "Aucun groupe en commun pour l’instant."
+  },
+  "pending": {
+    "title": "En attente",
+    "badge": "En attente",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "approve": "Approuver",
+    "refuse": "Refuser",
+    "confirm": "Confirmer",
+    "notReceived": "Pas reçu",
+    "accepted": "Acceptée",
+    "declined": "Refusée",
+    "anExpense": "une dépense",
+    "shareIn": "{{name}} a ajouté « {{note}} » — accepter votre part de {{amount}} ?",
+    "shareOut": "En attente de {{name}} pour « {{note}} » ({{amount}})",
+    "deleteIn": "{{name}} veut supprimer « {{note}} »",
+    "deleteOut": "Vous avez demandé à supprimer « {{note}} » — en attente d’approbation",
+    "paidIn": "{{name}} dit vous avoir payé {{amount}} — confirmer ?",
+    "paidOut": "En attente de confirmation : vous avez payé {{amount}} à {{name}}",
+    "seeAll": "Tout voir ({{count}})",
+    "waitingForYou": "Votre réponse est attendue",
+    "yourShareQuestion": "Accepter votre part de {{amount}} ?",
+    "notCountedYet": "Elle ne compte pas dans votre solde tant que vous ne l’acceptez pas.",
+    "cancelRequest": "Annuler la demande",
+    "deleteRequested": "Suppression demandée. Elle sera effectuée quand tout le monde aura approuvé.",
+    "deleteNeedsApproval": "Les personnes ayant déjà accepté leur part devront approuver."
   }
 }

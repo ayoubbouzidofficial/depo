@@ -337,5 +337,31 @@
     "ourBalance": "Your balance",
     "sharedGroups": "Groups in common",
     "noSharedGroups": "No groups in common yet."
+  },
+  "pending": {
+    "title": "Pending",
+    "badge": "Pending",
+    "accept": "Accept",
+    "decline": "Decline",
+    "approve": "Approve",
+    "refuse": "Refuse",
+    "confirm": "Confirm",
+    "notReceived": "Not received",
+    "accepted": "Accepted",
+    "declined": "Declined",
+    "anExpense": "an expense",
+    "shareIn": "{{name}} added “{{note}}” — accept your share {{amount}}?",
+    "shareOut": "Waiting for {{name}} to accept “{{note}}” ({{amount}})",
+    "deleteIn": "{{name}} wants to delete “{{note}}”",
+    "deleteOut": "You asked to delete “{{note}}” — waiting for approval",
+    "paidIn": "{{name}} says they paid you {{amount}} — confirm?",
+    "paidOut": "Awaiting confirmation: you paid {{name}} {{amount}}",
+    "seeAll": "See all {{count}}",
+    "waitingForYou": "Waiting for you",
+    "yourShareQuestion": "Accept your share of {{amount}}?",
+    "notCountedYet": "It doesn't count in your balance until you accept.",
+    "cancelRequest": "Cancel request",
+    "deleteRequested": "Deletion requested. It will be deleted once everyone approves.",
+    "deleteNeedsApproval": "People who already accepted their share will be asked to approve."
   }
 }

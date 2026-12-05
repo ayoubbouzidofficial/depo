@@ -116,10 +116,29 @@ describe('myNet (what an expense means for me)', () => {
   } as unknown as Expense
 
   it('the other person owes 0.25, not 0.50', () => {
-    expect(myNet(expense, B)).toEqual({ myShare: 0.25, net: -0.25, involved: true })
+    expect(myNet(expense, B)).toMatchObject({ myShare: 0.25, net: -0.25, involved: true, pending: false })
   })
 
   it('the payer lent 0.25', () => {
-    expect(myNet(expense, A)).toEqual({ myShare: 0.25, net: 0.25, involved: true })
+    expect(myNet(expense, A)).toMatchObject({ myShare: 0.25, net: 0.25, involved: true })
+  })
+
+  const pendingExpense = {
+    ...expense,
+    splits: [
+      { user_id: A, share: 0.25, percent: null, status: 'accepted', profile: profile(A) },
+      { user_id: B, share: 0.25, percent: null, status: 'pending', profile: profile(B) },
+    ],
+  } as unknown as Expense
+
+  it('a pending share does not count yet, for either side', () => {
+    expect(myNet(pendingExpense, A)).toMatchObject({ net: 0, pending: true })
+    expect(myNet(pendingExpense, B)).toMatchObject({ net: 0, pending: true, myStatus: 'pending' })
+  })
+
+  it('a declined share never counts', () => {
+    const declined = { ...pendingExpense, splits: pendingExpense.splits.map((s) => (s.user_id === B ? { ...s, status: 'declined' } : s)) } as Expense
+    expect(myNet(declined, A).net).toBe(0)
+    expect(myNet(declined, B).net).toBe(0)
   })
 })
