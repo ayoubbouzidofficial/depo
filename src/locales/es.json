@@ -10,7 +10,8 @@
     "back": "Atrás",
     "save": "Guardar cambios",
     "saved": "Guardado",
-    "comingSoon": "Disponible en una próxima fase."
+    "comingSoon": "Disponible en una próxima fase.",
+    "cancel": "Cancelar"
   },
   "home": {
     "hello": "Hola",
@@ -19,7 +20,18 @@
     "owe": "Debes",
     "addExpense": "Añadir gasto",
     "recent": "Actividad reciente",
-    "recentEmpty": "Aún no hay nada. Los gastos que añadas aparecerán aquí."
+    "recentEmpty": "Aún no hay nada. Los gastos que añadas aparecerán aquí.",
+    "helloName": "Hola, {{name}}",
+    "balanceLabel": "Total · {{currency}}",
+    "seeActivity": "Actividad",
+    "settleUp": "Saldar",
+    "friends": "Amigos",
+    "moreLabel": "Más",
+    "more": {
+      "loan": "Añadir préstamo",
+      "personal": "Solo yo",
+      "group": "Nuevo grupo"
+    }
   },
   "auth": {
     "email": "Correo electrónico",

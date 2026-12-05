@@ -10,7 +10,8 @@
     "back": "Indietro",
     "save": "Salva modifiche",
     "saved": "Salvato",
-    "comingSoon": "Disponibile in una fase successiva."
+    "comingSoon": "Disponibile in una fase successiva.",
+    "cancel": "Annulla"
   },
   "home": {
     "hello": "Ciao",
@@ -19,7 +20,18 @@
     "owe": "Devi",
     "addExpense": "Aggiungi spesa",
     "recent": "Attività recenti",
-    "recentEmpty": "Ancora niente. Le spese che aggiungi appariranno qui."
+    "recentEmpty": "Ancora niente. Le spese che aggiungi appariranno qui.",
+    "helloName": "Ciao, {{name}}",
+    "balanceLabel": "Totale · {{currency}}",
+    "seeActivity": "Attività",
+    "settleUp": "Salda",
+    "friends": "Amici",
+    "moreLabel": "Altro",
+    "more": {
+      "loan": "Aggiungi prestito",
+      "personal": "Solo io",
+      "group": "Nuovo gruppo"
+    }
   },
   "auth": {
     "email": "Email",

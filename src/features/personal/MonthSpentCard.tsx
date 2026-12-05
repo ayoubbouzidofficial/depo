@@ -18,7 +18,7 @@ export function MonthSpentCard() {
 
   if (isLoading) return null
   return (
-    <Link to="/activity" className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-card shadow-card p-4 transition hover:border-accent/40">
+    <Link to="/activity" className="flex items-center gap-3 glass rounded-[var(--radius-card)] p-4 transition hover:border-accent/40">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-fg">
         <ChartColumn size={20} />
       </span>

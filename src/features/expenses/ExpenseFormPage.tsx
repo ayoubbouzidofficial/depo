@@ -341,7 +341,7 @@ function ExpenseForm({ people, groupId, defaultCurrency, existing, onSaved }: Fo
           </p>
         )}
 
-        <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card">
+        <div className="divide-y divide-line overflow-hidden glass rounded-[var(--radius-card)]">
           {ordered.map((p) => {
             const share = split.byPerson[p.id]
             const shareText = share !== undefined ? formatMoney(share, currency, lang) : formatMoney(0, currency, lang)

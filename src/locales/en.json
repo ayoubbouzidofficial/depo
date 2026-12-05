@@ -10,7 +10,8 @@
     "back": "Back",
     "save": "Save changes",
     "saved": "Saved",
-    "comingSoon": "Coming in a later phase."
+    "comingSoon": "Coming in a later phase.",
+    "cancel": "Cancel"
   },
   "home": {
     "hello": "Hello",
@@ -19,7 +20,18 @@
     "owe": "You owe",
     "addExpense": "Add expense",
     "recent": "Recent activity",
-    "recentEmpty": "Nothing here yet. Expenses you add will show up here."
+    "recentEmpty": "Nothing here yet. Expenses you add will show up here.",
+    "helloName": "Hello, {{name}}",
+    "balanceLabel": "Total · {{currency}}",
+    "seeActivity": "Activity",
+    "settleUp": "Settle up",
+    "friends": "Friends",
+    "moreLabel": "More",
+    "more": {
+      "loan": "Add loan",
+      "personal": "Just me",
+      "group": "New group"
+    }
   },
   "auth": {
     "email": "Email",

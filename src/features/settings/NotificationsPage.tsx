@@ -155,7 +155,7 @@ export function NotificationsPage() {
       {s.enabled && (
         <>
           {!deviceOn && support === 'ok' && (
-            <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-card shadow-card p-4">
+            <div className="flex items-center gap-3 glass rounded-[var(--radius-card)] p-4">
               <Smartphone size={20} className="shrink-0 text-muted" />
               <p className="flex-1 text-sm text-muted">{t('notif.notOnThisDevice')}</p>
               <Button onClick={setupThisDevice} loading={busy} className="h-10 px-4 text-sm">

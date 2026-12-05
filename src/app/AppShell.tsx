@@ -23,47 +23,47 @@ export function AppShell() {
 
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col">
-      <main className="flex-1 overflow-y-auto px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-28">
-        {/* Gentle fade + rise between screens (skipped if the phone asks for reduced motion) */}
+      <main className="flex-1 overflow-y-auto px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-32">
+        {/* iOS-like spring between screens (skipped if the phone asks for reduced motion) */}
         <m.div
           key={pathname}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 14, scale: 0.992 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 32, mass: 1, opacity: { duration: 0.35 } }}
         >
           <Suspense fallback={<FullScreenSpinner />}>
             <Outlet />
           </Suspense>
         </m.div>
       </main>
-      <nav
-        aria-label="Depo"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150"
-      >
-        <ul className="mx-auto flex max-w-lg justify-around px-1">
+      {/* Floating glass pill tab bar */}
+      <nav aria-label="Depo" className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <ul className="glass pointer-events-auto mx-auto flex max-w-md justify-around rounded-full p-1.5">
           {tabs.map(({ to, key, icon: Icon }) => (
             <li key={to} className="flex-1">
               <NavLink
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `group flex min-h-14 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium transition-colors duration-200 ${
-                    isActive ? 'text-accent-fg' : 'text-muted hover:text-ink'
+                  `press relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] font-semibold ${
+                    isActive ? 'text-ink' : 'text-muted hover:text-ink'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    {/* Selected tab: soft violet pill behind the icon */}
+                    {/* Active tab: soft capsule */}
                     <span
-                      className={`relative flex h-8 w-12 items-center justify-center rounded-full transition-colors duration-200 ${
-                        isActive ? 'bg-accent-soft' : 'group-active:bg-raised'
+                      aria-hidden
+                      className={`absolute inset-0 rounded-full bg-ink/[0.07] transition-[opacity,transform] duration-[400ms] ease-[var(--ease-spring)] dark:bg-white/[0.11] ${
+                        isActive ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
                       }`}
-                    >
-                      <Icon size={21} strokeWidth={isActive ? 2 : 1.75} />
-                      <CountBadge count={badges[key] ?? 0} className="absolute -end-0.5 -top-1 h-4 min-w-4 px-1 text-[10px]" />
+                    />
+                    <span className="relative">
+                      <Icon size={21} strokeWidth={isActive ? 2.2 : 1.85} />
+                      <CountBadge count={badges[key] ?? 0} className="absolute -end-2.5 -top-1.5 h-4 min-w-4 px-1 text-[10px]" />
                     </span>
-                    <span className="max-w-full truncate">{t(`tabs.${key}`)}</span>
+                    <span className="relative max-w-full truncate px-1">{t(`tabs.${key}`)}</span>
                   </>
                 )}
               </NavLink>

@@ -10,7 +10,8 @@
     "back": "Retour",
     "save": "Enregistrer",
     "saved": "Enregistré",
-    "comingSoon": "Disponible dans une prochaine phase."
+    "comingSoon": "Disponible dans une prochaine phase.",
+    "cancel": "Annuler"
   },
   "home": {
     "hello": "Bonjour",
@@ -19,7 +20,18 @@
     "owe": "Vous devez",
     "addExpense": "Ajouter une dépense",
     "recent": "Activité récente",
-    "recentEmpty": "Rien pour l'instant. Vos dépenses apparaîtront ici."
+    "recentEmpty": "Rien pour l'instant. Vos dépenses apparaîtront ici.",
+    "helloName": "Bonjour, {{name}}",
+    "balanceLabel": "Total · {{currency}}",
+    "seeActivity": "Activité",
+    "settleUp": "Régler",
+    "friends": "Amis",
+    "moreLabel": "Plus",
+    "more": {
+      "loan": "Ajouter un prêt",
+      "personal": "Juste moi",
+      "group": "Nouveau groupe"
+    }
   },
   "auth": {
     "email": "E-mail",

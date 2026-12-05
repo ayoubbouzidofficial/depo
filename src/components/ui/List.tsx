@@ -6,7 +6,7 @@ export function ListSection({ title, children }: { title?: string; children: Rea
   return (
     <section>
       {title && <h2 className="px-1 pb-2 text-[13px] font-medium text-muted">{title}</h2>}
-      <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-card shadow-card">{children}</div>
+      <div className="divide-y divide-line overflow-hidden glass rounded-[var(--radius-card)]">{children}</div>
     </section>
   )
 }

@@ -11,12 +11,19 @@
 @theme {
   /* Inter: simple, slightly bold. Arabic letters fall back to Noto Sans Arabic. */
   --font-sans: 'Inter Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  /* A bit bolder everywhere: body 500, medium 560, headings (semibold) 680 */
+  --font-weight-medium: 560;
+  --font-weight-semibold: 680;
+  --font-weight-bold: 720;
+
+  /* iOS-like motion */
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Light theme (default) */
   --color-bg: #f5f6f8; /* canvas */
-  --color-card: #ffffff; /* surface */
-  --color-raised: #fafbfc; /* subtle fill inside a surface (segmented controls, inputs) */
-  --color-line: #e3e5ea; /* fine borders */
+  --color-card: rgb(255 255 255 / 0.66); /* frosted glass surface over the satin */
+  --color-raised: rgb(255 255 255 / 0.5); /* subtle fill inside a surface (segmented controls, inputs) */
+  --color-line: rgb(16 17 20 / 0.08); /* fine borders */
   --color-ink: #101114; /* primary text */
   --color-muted: #5d6270; /* secondary text */
 
@@ -37,22 +44,22 @@
   --radius-control: 0.75rem; /* 12px: buttons, inputs */
   --radius-card: 1rem; /* 16px: cards, lists */
 
-  --shadow-card: 0 1px 2px rgb(16 17 20 / 0.04), 0 6px 20px -8px rgb(16 17 20 / 0.08);
+  --shadow-card: 0 1px 2px rgb(16 17 20 / 0.04), 0 10px 30px -12px rgb(16 17 20 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.7);
   --shadow-pop: 0 10px 30px -10px rgb(16 17 20 / 0.25);
 
   /* Signature headline (light): graphite type, restrained silver sweep */
-  --headline-base: #24272e;
+  --headline-base: #15171c;
   --headline-glow: none;
-  --headline-shine: #8c93a1;
-  --headline-shine-edge: rgb(140 147 161 / 0.45);
-  --headline-shine-glow: rgb(255 255 255 / 0);
+  --headline-shine: #ffffff;
+  --headline-shine-edge: rgb(175 155 255 / 0.85);
+  --headline-shine-glow: rgb(140 110 255 / 0.55);
 }
 
 .dark {
   --color-bg: #08090b; /* ink black canvas */
-  --color-card: #14161b; /* charcoal surface */
-  --color-raised: #1b1e24;
-  --color-line: #252831;
+  --color-card: rgb(24 26 32 / 0.55); /* smoked glass surface */
+  --color-raised: rgb(255 255 255 / 0.06);
+  --color-line: rgb(255 255 255 / 0.09);
   --color-ink: #f7f8fa; /* soft white */
   --color-muted: #9ba1ad;
 
@@ -70,7 +77,7 @@
   --color-chart: #7c5cff;
   --color-chart-dim: #362a6e;
 
-  --shadow-card: none; /* dark surfaces separate by tone + border, not shadow */
+  --shadow-card: 0 10px 30px -14px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.06);
   --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.7);
 
   /* Signature headline (dark): softly luminous near-white with a bright white sweep */
@@ -78,8 +85,8 @@
   --headline-base: #cfd3dc;
   --headline-glow: 0 0 24px rgb(255 255 255 / 0.1), 0 0 2px rgb(255 255 255 / 0.16);
   --headline-shine: #ffffff;
-  --headline-shine-edge: rgb(255 255 255 / 0.8);
-  --headline-shine-glow: rgb(255 255 255 / 0.65);
+  --headline-shine-edge: rgb(255 255 255 / 0.9);
+  --headline-shine-glow: rgb(255 255 255 / 0.85);
 }
 
 /* =========================================================
@@ -93,6 +100,7 @@ body,
 
 body {
   @apply bg-bg font-sans text-ink antialiased;
+  font-weight: 500;
   font-feature-settings: 'cv11'; /* Inter's single-storey "a": a little more character */
   -webkit-tap-highlight-color: transparent;
 }
@@ -102,6 +110,43 @@ body {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
   border-radius: 0.5rem;
+}
+
+/* =========================================================
+   Frosted glass: floats over the animated satin
+   ========================================================= */
+.glass {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+/* Static satin used when WebGL is not available */
+.silk-fallback {
+  background:
+    radial-gradient(120% 70% at 85% 10%, rgb(120 90 255 / 0.18), transparent 60%),
+    linear-gradient(160deg, #ffffff 0%, #eceef3 35%, #f8f8fb 55%, #dfe2ea 80%, #f4f5f8 100%);
+}
+.dark .silk-fallback {
+  background:
+    radial-gradient(120% 70% at 85% 10%, rgb(91 61 214 / 0.22), transparent 60%),
+    linear-gradient(160deg, #0b0c10 0%, #1a1c22 35%, #08090b 55%, #22242b 78%, #08090b 100%);
+}
+/* Pressable: gentle iOS-like scale on touch */
+.press {
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s, filter 0.2s;
+}
+.press:active {
+  transform: scale(0.95);
+  transition-duration: 0.12s;
+}
+
+/* Big numbers: tight tracking */
+.num-xl {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Money and counters line up */
@@ -182,11 +227,11 @@ body {
   background-image: linear-gradient(
     105deg,
     transparent 0%,
-    transparent 44%,
-    var(--headline-shine-edge) 47.5%,
+    transparent 42%,
+    var(--headline-shine-edge) 46.5%,
     var(--headline-shine) 50%,
-    var(--headline-shine-edge) 52.5%,
-    transparent 56%,
+    var(--headline-shine-edge) 53.5%,
+    transparent 58%,
     transparent 100%
   );
   background-size: 240% 100%;
@@ -195,8 +240,8 @@ body {
   background-clip: text;
   /* the band "catches the edges" of the letters as it passes */
   filter: drop-shadow(0 0 1px var(--headline-shine-glow)) drop-shadow(0 0 8px var(--headline-shine-glow));
-  /* starts off-screen (before the text), waits briefly, travels ~1.1 s, ends off-screen after it */
-  animation: depo-sweep-ltr 1.1s cubic-bezier(0.45, 0, 0.55, 1) 0.55s 1 both;
+  /* every 6 s: travels across in ~1.3 s, then rests off-screen (text stays fully readable) */
+  animation: depo-sweep-ltr 6s cubic-bezier(0.45, 0, 0.55, 1) 0.6s infinite both;
 }
 
 /* Arabic: the light travels in the reading direction (right → left) */
@@ -204,26 +249,22 @@ body {
   animation-name: depo-sweep-rtl;
 }
 
-/* After the sweep has played once in this session: plain static type, no replay */
-.sweep--done .sweep-shine {
-  animation: none;
-  visibility: hidden;
-}
-
 @keyframes depo-sweep-ltr {
-  from {
+  0% {
     background-position: 100% 0; /* band sits left of the text */
   }
-  to {
-    background-position: 0% 0; /* band has passed beyond the right edge */
+  22%,
+  100% {
+    background-position: 0% 0; /* band has passed beyond the right edge, rests until the next loop */
   }
 }
 
 @keyframes depo-sweep-rtl {
-  from {
+  0% {
     background-position: 0% 0;
   }
-  to {
+  22%,
+  100% {
     background-position: 100% 0;
   }
 }

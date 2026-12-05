@@ -16,7 +16,7 @@ export function HomeBalances() {
   if (isLoading) return null
   if (people.length === 0)
     return (
-      <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-card shadow-card p-4 text-sm text-muted">
+      <div className="flex items-center gap-3 glass rounded-[var(--radius-card)] p-4 text-sm text-muted">
         <CircleCheck size={20} className="text-accent-fg" /> {t('debts.allSettled')}
       </div>
     )
