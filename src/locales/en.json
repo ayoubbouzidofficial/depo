@@ -325,11 +325,46 @@
     "enableHere": "Enable here",
     "denied": "Notifications are blocked. Allow them for Depo in your browser or phone settings, then try again.",
     "noServiceWorker": "Notifications need the installed app. In development, use \"npm run build\" then \"npm run preview\".",
-    "howItWorks": "Depo checks every hour and reminds you at the frequency you choose, with who you owe and how much. Nothing is sent if you owe nothing.",
+    "howItWorks": "Turn on notifications on each phone you use. Debt reminders are checked every hour and only sent when you owe someone money.",
     "support": {
       "unsupported": "This browser does not support push notifications.",
       "ios-needs-install": "On iPhone and iPad, add Depo to your Home Screen first (Share → Add to Home Screen), then open it from there to turn on notifications.",
       "no-key": "Notifications are not configured yet (missing VAPID public key)."
+    },
+    "thisDevice": "Notifications on this device",
+    "thisDeviceHint": "Expense approvals, payment confirmations, messages and reminders",
+    "diag": {
+      "title": "Diagnostics",
+      "refresh": "Refresh",
+      "yes": "Yes",
+      "no": "No",
+      "never": "Not run yet",
+      "permission": "Permission",
+      "perm": {
+        "granted": "Allowed",
+        "denied": "Blocked",
+        "default": "Not asked yet",
+        "unsupported": "Not supported"
+      },
+      "serviceWorker": "Service worker",
+      "sw": {
+        "active": "Running",
+        "installing": "Installing…",
+        "none": "Not registered",
+        "unsupported": "Not supported"
+      },
+      "subscribed": "Subscribed on this device",
+      "saved": "Subscription saved",
+      "key": "Push key",
+      "keyOld": "Made with an old key — turn notifications off and on",
+      "lastTest": "Last test",
+      "delivered": "Sent to {{sent}}/{{devices}} devices",
+      "serverKey": "Server key",
+      "serverKeyMismatch": "VITE_VAPID_PUBLIC_KEY (Vercel) ≠ VAPID_PUBLIC_KEY (Supabase)",
+      "lastDelivered": "Last delivery to this device",
+      "cron": "Hourly reminders job",
+      "secret": "Server secret (Vault)",
+      "lastCall": "Last server → function call"
     }
   },
   "profileView": {

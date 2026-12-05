@@ -325,11 +325,46 @@
     "enableHere": "Attiva qui",
     "denied": "Le notifiche sono bloccate. Consentile per Depo nelle impostazioni del browser o del telefono, poi riprova.",
     "noServiceWorker": "Le notifiche richiedono l’app installata. In sviluppo usa \"npm run build\" e poi \"npm run preview\".",
-    "howItWorks": "Depo controlla ogni ora e ti avvisa con la frequenza scelta, indicando a chi devi e quanto. Non viene inviato nulla se non devi niente.",
+    "howItWorks": "Attiva le notifiche su ogni telefono che usi. I promemoria dei debiti vengono controllati ogni ora e inviati solo se devi soldi a qualcuno.",
     "support": {
       "unsupported": "Questo browser non supporta le notifiche push.",
       "ios-needs-install": "Su iPhone e iPad aggiungi prima Depo alla schermata Home (Condividi → Aggiungi alla schermata Home), poi aprilo da lì per attivare le notifiche.",
       "no-key": "Le notifiche non sono ancora configurate (manca la chiave pubblica VAPID)."
+    },
+    "thisDevice": "Notifiche su questo dispositivo",
+    "thisDeviceHint": "Approvazione spese, conferme di pagamento, messaggi e promemoria",
+    "diag": {
+      "title": "Diagnostica",
+      "refresh": "Aggiorna",
+      "yes": "Sì",
+      "no": "No",
+      "never": "Non ancora eseguito",
+      "permission": "Permesso",
+      "perm": {
+        "granted": "Consentite",
+        "denied": "Bloccate",
+        "default": "Non ancora richiesto",
+        "unsupported": "Non supportate"
+      },
+      "serviceWorker": "Service worker",
+      "sw": {
+        "active": "Attivo",
+        "installing": "Installazione…",
+        "none": "Non registrato",
+        "unsupported": "Non supportato"
+      },
+      "subscribed": "Iscritto su questo dispositivo",
+      "saved": "Iscrizione salvata",
+      "key": "Chiave push",
+      "keyOld": "Creata con una chiave vecchia — disattiva e riattiva le notifiche",
+      "lastTest": "Ultimo test",
+      "delivered": "Inviato a {{sent}}/{{devices}} dispositivi",
+      "serverKey": "Chiave del server",
+      "serverKeyMismatch": "VITE_VAPID_PUBLIC_KEY (Vercel) ≠ VAPID_PUBLIC_KEY (Supabase)",
+      "lastDelivered": "Ultima consegna a questo dispositivo",
+      "cron": "Job orario dei promemoria",
+      "secret": "Segreto del server (Vault)",
+      "lastCall": "Ultima chiamata server → funzione"
     }
   },
   "profileView": {

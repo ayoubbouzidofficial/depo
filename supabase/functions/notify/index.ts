@@ -74,10 +74,15 @@ Deno.serve(async (req: Request) => {
       try {
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 24 * 3600, urgency: 'high' })
         sent++
+        await admin.from('push_subscriptions').update({ last_success_at: new Date().toISOString(), last_error: null }).eq('id', s.id)
       } catch (e) {
         const code = (e as { statusCode?: number }).statusCode
+        const message = String((e as { body?: string }).body || (e as Error).message || 'error').slice(0, 300)
         if (code === 404 || code === 410) await admin.from('push_subscriptions').delete().eq('id', s.id)
-        else console.error('notify: push failed', code, (e as Error).message)
+        else {
+          console.error('notify: push failed', code, message)
+          await admin.from('push_subscriptions').update({ last_error: `${code ?? ''} ${message}`.trim() }).eq('id', s.id)
+        }
       }
     }
     return sent

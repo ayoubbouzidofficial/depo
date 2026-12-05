@@ -68,21 +68,28 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false },
   })
 
-  /** Sends to every device of a user; forgets devices the browser says are gone. */
+  /** Sends to every device of a user; forgets devices the browser says are gone; records the result per device. */
   async function sendToUser(userId: string, payload: { title: string; body: string; url: string; tag: string }) {
     const { data: subs } = await admin.from('push_subscriptions').select('id, endpoint, p256dh, auth').eq('user_id', userId)
     let sent = 0
+    const errors: { status: number | null; message: string; endpoint: string }[] = []
     for (const s of subs ?? []) {
       try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 6 * 3600 })
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 6 * 3600, urgency: 'high' })
         sent++
+        await admin.from('push_subscriptions').update({ last_success_at: new Date().toISOString(), last_error: null }).eq('id', s.id)
       } catch (e) {
-        const code = (e as { statusCode?: number }).statusCode
+        const code = (e as { statusCode?: number }).statusCode ?? null
+        const message = String((e as { body?: string }).body || (e as Error).message || 'error').slice(0, 300)
+        errors.push({ status: code, message, endpoint: new URL(s.endpoint).host })
         if (code === 404 || code === 410) await admin.from('push_subscriptions').delete().eq('id', s.id)
-        else console.error('push failed', code, (e as Error).message)
+        else {
+          console.error('push failed', code, message)
+          await admin.from('push_subscriptions').update({ last_error: `${code ?? ''} ${message}`.trim() }).eq('id', s.id)
+        }
       }
     }
-    return { devices: subs?.length ?? 0, sent }
+    return { devices: subs?.length ?? 0, sent, errors }
   }
 
   const body = await req.json().catch(() => ({}))
@@ -98,7 +105,9 @@ Deno.serve(async (req: Request) => {
     const { data: prof } = await admin.from('profiles').select('language').eq('id', data.user.id).single()
     const T = TEXT[(prof?.language as Lang) ?? 'en'] ?? TEXT.en
     const result = await sendToUser(data.user.id, { title: T.testTitle, body: T.testBody, url: '/settings/notifications', tag: 'depo-test' })
-    return json({ ok: true, ...result })
+    // Does the app's public key (VITE_VAPID_PUBLIC_KEY) match this function's? A mismatch = every push is refused.
+    const keyMatches = typeof body.publicKey === 'string' ? body.publicKey.replace(/=+$/, '') === vapidPublic.replace(/=+$/, '') : null
+    return json({ ok: true, keyMatches, cronSecretSet: !!cronSecret, ...result })
   }
 
   // --- Mode 1: hourly job ---

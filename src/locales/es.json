@@ -325,11 +325,46 @@
     "enableHere": "Activar aquí",
     "denied": "Las notificaciones están bloqueadas. Permítelas para Depo en los ajustes del navegador o del teléfono y vuelve a intentarlo.",
     "noServiceWorker": "Las notificaciones necesitan la app instalada. En desarrollo usa \"npm run build\" y luego \"npm run preview\".",
-    "howItWorks": "Depo comprueba cada hora y te avisa con la frecuencia elegida, indicando a quién debes y cuánto. No se envía nada si no debes nada.",
+    "howItWorks": "Activa las notificaciones en cada teléfono que uses. Los recordatorios de deudas se revisan cada hora y solo se envían si debes dinero.",
     "support": {
       "unsupported": "Este navegador no admite notificaciones push.",
       "ios-needs-install": "En iPhone y iPad, primero añade Depo a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrelo desde allí para activar las notificaciones.",
       "no-key": "Las notificaciones aún no están configuradas (falta la clave pública VAPID)."
+    },
+    "thisDevice": "Notificaciones en este dispositivo",
+    "thisDeviceHint": "Aprobación de gastos, confirmación de pagos, mensajes y recordatorios",
+    "diag": {
+      "title": "Diagnóstico",
+      "refresh": "Actualizar",
+      "yes": "Sí",
+      "no": "No",
+      "never": "Aún no se ha probado",
+      "permission": "Permiso",
+      "perm": {
+        "granted": "Permitidas",
+        "denied": "Bloqueadas",
+        "default": "Aún no solicitado",
+        "unsupported": "No compatibles"
+      },
+      "serviceWorker": "Service worker",
+      "sw": {
+        "active": "Activo",
+        "installing": "Instalando…",
+        "none": "No registrado",
+        "unsupported": "No compatible"
+      },
+      "subscribed": "Suscrito en este dispositivo",
+      "saved": "Suscripción guardada",
+      "key": "Clave push",
+      "keyOld": "Creada con una clave antigua — desactiva y activa las notificaciones",
+      "lastTest": "Última prueba",
+      "delivered": "Enviado a {{sent}}/{{devices}} dispositivos",
+      "serverKey": "Clave del servidor",
+      "serverKeyMismatch": "VITE_VAPID_PUBLIC_KEY (Vercel) ≠ VAPID_PUBLIC_KEY (Supabase)",
+      "lastDelivered": "Última entrega a este dispositivo",
+      "cron": "Tarea horaria de recordatorios",
+      "secret": "Secreto del servidor (Vault)",
+      "lastCall": "Última llamada servidor → función"
     }
   },
   "profileView": {

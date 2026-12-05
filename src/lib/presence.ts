@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from './supabase'
+import { syncPushSubscription } from './push'
 
 /**
  * While Depo is on screen, tell the server every 30 s (so chat pushes are skipped: you see messages live).
@@ -8,6 +9,11 @@ import { supabase } from './supabase'
  */
 export function usePresenceAndDeepLinks(uid: string | undefined) {
   const navigate = useNavigate()
+
+  // Keep this device's push subscription valid and saved for the logged-in account
+  useEffect(() => {
+    if (uid) syncPushSubscription()
+  }, [uid])
 
   useEffect(() => {
     if (!uid) return

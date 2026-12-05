@@ -325,11 +325,46 @@
     "enableHere": "Activer ici",
     "denied": "Les notifications sont bloquées. Autorisez-les pour Depo dans les réglages du navigateur ou du téléphone, puis réessayez.",
     "noServiceWorker": "Les notifications nécessitent l’app installée. En développement, utilisez « npm run build » puis « npm run preview ».",
-    "howItWorks": "Depo vérifie toutes les heures et vous rappelle à la fréquence choisie, avec à qui vous devez et combien. Rien n’est envoyé si vous ne devez rien.",
+    "howItWorks": "Activez les notifications sur chaque téléphone que vous utilisez. Les rappels de dettes sont vérifiés toutes les heures et envoyés seulement si vous devez de l’argent.",
     "support": {
       "unsupported": "Ce navigateur ne prend pas en charge les notifications push.",
       "ios-needs-install": "Sur iPhone et iPad, ajoutez d’abord Depo à l’écran d’accueil (Partager → Sur l’écran d’accueil), puis ouvrez-le depuis là pour activer les notifications.",
       "no-key": "Les notifications ne sont pas encore configurées (clé publique VAPID manquante)."
+    },
+    "thisDevice": "Notifications sur cet appareil",
+    "thisDeviceHint": "Validation des dépenses, confirmations de paiement, messages et rappels",
+    "diag": {
+      "title": "Diagnostic",
+      "refresh": "Actualiser",
+      "yes": "Oui",
+      "no": "Non",
+      "never": "Pas encore lancé",
+      "permission": "Autorisation",
+      "perm": {
+        "granted": "Autorisées",
+        "denied": "Bloquées",
+        "default": "Pas encore demandée",
+        "unsupported": "Non prises en charge"
+      },
+      "serviceWorker": "Service worker",
+      "sw": {
+        "active": "Actif",
+        "installing": "Installation…",
+        "none": "Non enregistré",
+        "unsupported": "Non pris en charge"
+      },
+      "subscribed": "Abonné sur cet appareil",
+      "saved": "Abonnement enregistré",
+      "key": "Clé push",
+      "keyOld": "Créé avec une ancienne clé — désactivez puis réactivez les notifications",
+      "lastTest": "Dernier test",
+      "delivered": "Envoyé à {{sent}}/{{devices}} appareils",
+      "serverKey": "Clé du serveur",
+      "serverKeyMismatch": "VITE_VAPID_PUBLIC_KEY (Vercel) ≠ VAPID_PUBLIC_KEY (Supabase)",
+      "lastDelivered": "Dernière réception sur cet appareil",
+      "cron": "Tâche horaire des rappels",
+      "secret": "Secret serveur (Vault)",
+      "lastCall": "Dernier appel serveur → fonction"
     }
   },
   "profileView": {
