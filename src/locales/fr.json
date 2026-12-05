@@ -363,5 +363,18 @@
     "cancelRequest": "Annuler la demande",
     "deleteRequested": "Suppression demandée. Elle sera effectuée quand tout le monde aura approuvé.",
     "deleteNeedsApproval": "Les personnes ayant déjà accepté leur part devront approuver."
+  },
+  "payment": {
+    "title": "Paiement",
+    "line": "{{from}} a payé {{to}}",
+    "cancel": "Annuler ce paiement",
+    "awaiting": "Enregistré. Il comptera quand l’autre personne aura confirmé l’avoir reçu.",
+    "needsConfirmation": "{{name}} devra confirmer. Le paiement compte dans votre solde une fois confirmé.",
+    "chooseFriend": "Avec qui réglez-vous ?",
+    "status": {
+      "pending": "En attente de confirmation",
+      "confirmed": "Confirmé",
+      "rejected": "Marqué comme non reçu"
+    }
   }
 }

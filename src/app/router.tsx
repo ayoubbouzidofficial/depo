@@ -30,6 +30,7 @@ const ExpenseDetailPage = page(() => import('../features/expenses/ExpenseDetailP
 const ActivityPage = page(() => import('../pages/ActivityPage'), 'ActivityPage')
 const FriendBalancePage = page(() => import('../features/debts/FriendBalancePage'), 'FriendBalancePage')
 const LoanFormPage = page(() => import('../features/debts/LoanFormPage'), 'LoanFormPage')
+const PaymentPage = page(() => import('../features/debts/PaymentPage'), 'PaymentPage')
 const SettleUpPage = page(() => import('../features/debts/SettleUpPage'), 'SettleUpPage')
 const PersonalExpensePage = page(() => import('../features/personal/PersonalExpensePage'), 'PersonalExpensePage')
 const NotificationsPage = page(() => import('../features/settings/NotificationsPage'), 'NotificationsPage')
@@ -78,6 +79,7 @@ export const router = createBrowserRouter([
               { path: '/users/:id', element: <UserProfilePage /> },
               { path: '/loans/new', element: <LoanFormPage /> },
               { path: '/settle', element: <SettleUpPage /> },
+              { path: '/payments/:id', element: <PaymentPage /> },
               { path: '/settings/password', element: <ChangePasswordPage /> },
               { path: '/settings/language', element: <LanguagePage /> },
               { path: '/settings/currency', element: <CurrencyPage /> },

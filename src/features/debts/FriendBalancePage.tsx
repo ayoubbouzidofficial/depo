@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CircleCheck, HandCoins, Plus, Receipt, Trash2 } from 'lucide-react'
 import { Avatar } from '../../components/ui/Avatar'
@@ -13,6 +13,7 @@ import { FormError } from '../auth/AuthLayout'
 import { useUserId } from '../auth/useAuth'
 import { useFriends } from '../friends/api'
 import { BalanceText } from './BalanceText'
+import { PendingSection } from '../pending/PendingSection'
 import { useDeleteLedgerEntry, useLedger, useProfiles } from './api'
 
 /** My balance and history with one person (/people/:id). */
@@ -25,6 +26,7 @@ export function FriendBalancePage() {
   const profiles = useProfiles([id])
   const { data: friends } = useFriends()
   const del = useDeleteLedgerEntry()
+  const notice = (useLocation().state as { notice?: string } | null)?.notice
 
   const person = profiles.data?.get(id)
   const name = person ? person.full_name || person.username : ''
@@ -55,6 +57,8 @@ export function FriendBalancePage() {
     <div className="space-y-5">
       <PageHeader title={name} back="/" />
       <FormError message={ledger.error?.message ?? del.error?.message} />
+      {notice && <p className="rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-fg">{t(notice)}</p>}
+      <PendingSection otherId={id} />
 
       <Card className="flex flex-col items-center text-center">
         <Avatar url={person?.avatar_url} name={name} size={64} />

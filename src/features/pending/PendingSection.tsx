@@ -11,10 +11,10 @@ import { usePending, useRespondDelete, useRespondSettlement, useRespondShare, ty
  * "Pending": things waiting for an answer. Incoming items (mine to answer) get Accept / Decline buttons;
  * outgoing ones (waiting on someone else) are shown greyed out. Hidden when there is nothing.
  */
-export function PendingSection({ limit }: { limit?: number }) {
+export function PendingSection({ limit, otherId }: { limit?: number; otherId?: string }) {
   const { t } = useTranslation()
   const { data } = usePending()
-  const items = data ?? []
+  const items = (data ?? []).filter((i) => !otherId || i.other_id === otherId)
   const profiles = useProfiles(items.map((i) => i.other_id).filter((x): x is string => !!x))
   const share = useRespondShare()
   const del = useRespondDelete()

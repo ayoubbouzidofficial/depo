@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
 import { Avatar } from '../../components/ui/Avatar'
@@ -13,6 +13,7 @@ import { parseAmount } from '../../lib/split'
 import { FormError } from '../auth/AuthLayout'
 import { useUserId } from '../auth/useAuth'
 import { useGroup } from '../groups/api'
+import { useFriends } from '../friends/api'
 import { useMyProfile } from '../profile/api'
 import { MoneyFields, Toggle } from './MoneyFields'
 import { useCreateSettlement, useLedger, useProfiles } from './api'
@@ -32,6 +33,7 @@ export function SettleUpPage() {
   const group = useGroup(groupId ?? '')
   const { data: me } = useMyProfile()
 
+  if (!otherId) return <ChooseFriend />
   if (ledger.isLoading || profiles.isLoading || (groupId && group.isLoading) || !me) return <FullScreenSpinner />
 
   // Suggestion: from the URL (group page), otherwise the biggest open balance with this person
@@ -92,7 +94,8 @@ function SettleForm({
     if (!amount || amount <= 0) return setError('errors.amount')
     setError(undefined)
     await create.mutateAsync({ otherId, direction, groupId, amount, currency, note })
-    navigate(back, { replace: true })
+    // "I paid" waits for the other person's confirmation; "I received" counts at once
+    navigate(back, { replace: true, state: direction === 'pay' ? { notice: 'payment.awaiting' } : undefined })
   }
 
   return (
@@ -124,11 +127,39 @@ function SettleForm({
           <Info size={16} className="mt-0.5 shrink-0" />
           {groupId ? t('debts.groupSettleHint', { group: groupName ?? '' }) : t('debts.settleHint')}
         </p>
+        {direction === 'pay' && <p className="px-1 text-sm text-muted">{t('payment.needsConfirmation', { name: otherName })}</p>}
 
         <Button type="submit" loading={create.isPending} className="w-full">
           {t('debts.save')}
         </Button>
       </form>
+    </div>
+  )
+}
+
+/** /settle without a friend: pick who you settle with. */
+function ChooseFriend() {
+  const { t } = useTranslation()
+  const { data: friends, isLoading } = useFriends()
+  if (isLoading) return <FullScreenSpinner />
+  return (
+    <div>
+      <PageHeader title={t('debts.settleUp')} back="/" />
+      <p className="mb-3 px-1 text-sm text-muted">{t('payment.chooseFriend')}</p>
+      <div className="glass divide-y divide-line overflow-hidden rounded-[var(--radius-card)]">
+        {friends.map((f) => (
+          <Link key={f.id} to={`/settle?friend=${f.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-raised">
+            <Avatar url={f.avatar_url} name={f.full_name || f.username} size={40} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[15px] font-medium">{f.full_name || f.username}</p>
+              <p className="truncate text-sm text-muted" dir="ltr">
+                @{f.username}
+              </p>
+            </div>
+          </Link>
+        ))}
+        {friends.length === 0 && <p className="px-4 py-6 text-center text-sm text-muted">{t('groups.noFriendsToAdd')}</p>}
+      </div>
     </div>
   )
 }

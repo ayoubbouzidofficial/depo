@@ -363,5 +363,18 @@
     "cancelRequest": "Cancel request",
     "deleteRequested": "Deletion requested. It will be deleted once everyone approves.",
     "deleteNeedsApproval": "People who already accepted their share will be asked to approve."
+  },
+  "payment": {
+    "title": "Payment",
+    "line": "{{from}} paid {{to}}",
+    "cancel": "Cancel this payment",
+    "awaiting": "Saved. It will count once they confirm they received it.",
+    "needsConfirmation": "{{name}} will be asked to confirm. It counts in your balance once confirmed.",
+    "chooseFriend": "Who are you settling up with?",
+    "status": {
+      "pending": "Awaiting confirmation",
+      "confirmed": "Confirmed",
+      "rejected": "Marked as not received"
+    }
   }
 }

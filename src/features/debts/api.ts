@@ -67,7 +67,10 @@ export function useMyBalances() {
 
 function useInvalidateLedger() {
   const qc = useQueryClient()
-  return () => qc.invalidateQueries({ queryKey: ['ledger'] })
+  return () => {
+    qc.invalidateQueries({ queryKey: ['ledger'] })
+    qc.invalidateQueries({ queryKey: ['pending'] })
+  }
 }
 
 export function useCreateLoan() {
