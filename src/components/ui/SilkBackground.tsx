@@ -81,40 +81,56 @@ const PALETTES: Record<'dark' | 'light', Palette> = {
 
 const isDark = () => document.documentElement.classList.contains('dark')
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+/** Only genuinely low-end phones (few cores AND little memory). Flagships like the Galaxy S24 never match. */
 function isWeakDevice() {
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-  return (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 3 || !!nav.connection?.saveData
+  const nav = navigator as Navigator & { deviceMemory?: number }
+  return (nav.hardwareConcurrency ?? 8) <= 4 && (nav.deviceMemory ?? 8) <= 2
 }
+
+type Mode = 'webgl' | 'webgl-lite' | 'fallback' | 'reduced-motion'
+const debug = () => new URLSearchParams(window.location.search).get('silk') === 'debug'
 
 function compile(gl: WebGLRenderingContext, type: number, src: string) {
   const sh = gl.createShader(type)!
   gl.shaderSource(sh, src)
   gl.compileShader(sh)
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) ?? 'shader')
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(sh) ?? 'unknown error'
+    console.error(`[silk] ${type === gl.VERTEX_SHADER ? 'vertex' : 'fragment'} shader failed to compile:`, log)
+    throw new Error(log)
+  }
   return sh
 }
 
 export function SilkBackground() {
   const ref = useRef<HTMLCanvasElement>(null)
   const [fallback, setFallback] = useState(false)
+  const [mode, setMode] = useState<Mode>()
+  const [info, setInfo] = useState('')
 
   useEffect(() => {
     const canvas = ref.current!
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: false })
-    if (!gl) {
+    const fail = (why: string) => {
+      console.warn(`[silk] WebGL unavailable (${why}) — showing the static satin fallback`)
+      setInfo(why)
+      setMode('fallback')
       setFallback(true)
-      return
     }
+    const gl = (canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'default', preserveDrawingBuffer: false }) ??
+      canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null
+    if (!gl) return fail('no WebGL context')
     let prog: WebGLProgram
     try {
       prog = gl.createProgram()!
       gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT))
       gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG))
       gl.linkProgram(prog)
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link')
-    } catch {
-      setFallback(true)
-      return
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        console.error('[silk] program failed to link:', gl.getProgramInfoLog(prog))
+        throw new Error('link')
+      }
+    } catch (e) {
+      return fail(`shader: ${(e as Error).message.slice(0, 80)}`)
     }
     gl.useProgram(prog)
     const buf = gl.createBuffer()
@@ -163,6 +179,9 @@ export function SilkBackground() {
       draw(now)
     }
     const still = reducedMotion()
+    setMode(still ? 'reduced-motion' : weak ? 'webgl-lite' : 'webgl')
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info')
+    setInfo(`${dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)} · ${Math.round(window.innerWidth * scale)}×${Math.round(window.innerHeight * scale)}`)
     const play = () => {
       cancelAnimationFrame(raf)
       if (still || document.hidden) draw(start + CYCLE * 250)
@@ -194,10 +213,17 @@ export function SilkBackground() {
   }, [])
 
   return (
+    <>
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {fallback ? <div className="silk-fallback absolute inset-0" /> : <canvas ref={ref} className="absolute inset-0 size-full" />}
       {/* Readability: a soft shade behind the top of the screen (greeting + balance) */}
       <div className="silk-scrim absolute inset-0" />
     </div>
+    {debug() && mode && (
+      <p className="pointer-events-none fixed start-2 top-[max(0.5rem,env(safe-area-inset-top))] z-[70] rounded-md bg-black/75 px-2 py-1 font-mono text-[11px] text-white">
+        silk: {mode} · {info}
+      </p>
+    )}
+    </>
   )
 }

@@ -57,7 +57,7 @@
 }
 
 .dark {
-  --color-bg: #08090b; /* ink black canvas */
+  --color-bg: #000000; /* pure black canvas */
   --color-card: rgb(24 26 32 / 0.55); /* smoked glass surface */
   --color-raised: rgb(255 255 255 / 0.06);
   --color-line: rgb(255 255 255 / 0.09);
@@ -100,8 +100,11 @@ body,
   height: 100%;
 }
 
+/* The page colour lives on <html> (set by theme.ts). <body> must stay TRANSPARENT: an opaque body
+   background paints above the fixed -z-10 satin canvas and hides it completely. */
 body {
-  @apply bg-bg font-sans text-ink antialiased;
+  @apply font-sans text-ink antialiased;
+  background: transparent;
   font-weight: 500;
   font-feature-settings: 'cv11'; /* Inter's single-storey "a": a little more character */
   -webkit-tap-highlight-color: transparent;

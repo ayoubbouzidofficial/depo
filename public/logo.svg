@@ -1,5 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="116" fill="#6236F0"/>
-  <path d="M168 132h84c68.5 0 124 55.5 124 124s-55.5 124-124 124h-84z" fill="none" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
-  <rect x="146" y="234" width="132" height="44" rx="22" fill="#fff"/>
+  <defs>
+    <!-- Brushed silver: light at top-left, a bright satin streak across the middle, darker at bottom -->
+    <linearGradient id="silver" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.28" stop-color="#c9ccd3"/>
+      <stop offset="0.46" stop-color="#f7f8fa"/>
+      <stop offset="0.52" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#9ea2ab"/>
+      <stop offset="1" stop-color="#e4e6ea"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="0.3" cy="0.2" r="1">
+      <stop offset="0" stop-color="#1c1c20"/>
+      <stop offset="0.6" stop-color="#050506"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- squircle -->
+  <path d="M256 0C437 0 512 75 512 256S437 512 256 512 0 437 0 256 75 0 256 0Z" fill="url(#bg)"/>
+  <path d="M256 2C436 2 510 76 510 256S436 510 256 510 2 436 2 256 76 2 256 2Z" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <!-- geometric D: straight stem + perfect half-round bowl, hollow counter -->
+  <path fill="url(#silver)" fill-rule="evenodd"
+        d="M150 128h104c70.7 0 128 57.3 128 128s-57.3 128-128 128H150Z
+           M208 182v148h46c40.9 0 74-33.1 74-74s-33.1-74-74-74Z"/>
 </svg>

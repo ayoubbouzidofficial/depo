@@ -30,8 +30,8 @@ export default defineConfig({
         name: 'Depo',
         short_name: 'Depo',
         description: 'Split expenses, track debts and chat with friends.',
-        theme_color: '#6236F0',
-        background_color: '#08090B',
+        theme_color: '#000000',
+        background_color: '#000000',
         display: 'standalone',
         start_url: '/',
         icons: [

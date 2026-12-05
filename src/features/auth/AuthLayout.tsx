@@ -19,7 +19,7 @@ export function AuthLayout({ title, subtitle, children, footer }: Props) {
       className="mx-auto flex min-h-full max-w-sm flex-col justify-center px-4 py-10"
     >
       <div className="flex flex-col items-center text-center">
-        <img src="/logo.svg" alt="Depo" className="size-14 drop-shadow-[0_8px_24px_rgb(98_54_240/0.35)]" />
+        <img src="/logo.svg" alt="Depo" className="size-14 drop-shadow-[0_10px_28px_rgb(0_0_0/0.45)]" />
         <SweepHeadline className="mt-6 text-[32px] leading-tight font-bold tracking-[-0.03em]">{title}</SweepHeadline>
         {subtitle && <p className="mt-1.5 text-muted">{subtitle}</p>}
       </div>

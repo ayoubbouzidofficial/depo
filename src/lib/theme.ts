@@ -20,7 +20,9 @@ function apply(mode: ThemeMode) {
   const root = document.documentElement
   root.classList.toggle('dark', dark)
   root.style.colorScheme = dark ? 'dark' : 'light' // native scrollbars, date pickers, selects follow the theme
-  root.style.backgroundColor = dark ? '#08090b' : '#f5f6f8'
+  root.style.backgroundColor = dark ? '#000000' : '#f5f6f8'
+  // Android status + navigation bar colour follows the app's theme (not the phone's)
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#000000' : '#F5F6F8'))
 }
 
 /** Call once at startup: keeps the <html> "dark" class in sync with the setting and the OS. */
