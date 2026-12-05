@@ -108,7 +108,9 @@
     "deleteAccount": "Eliminar cuenta",
     "deleteWarning": "Esto elimina para siempre tu cuenta, tu perfil y tu foto. No se puede deshacer.",
     "deleteConfirm": "Escribe {{username}} para confirmar",
-    "deleteButton": "Eliminar mi cuenta"
+    "deleteButton": "Eliminar mi cuenta",
+    "deleteConfirmTitle": "¿Eliminar tu cuenta? No se puede deshacer.",
+    "deleteShort": "Eliminar"
   },
   "friends": {
     "title": "Amigos",

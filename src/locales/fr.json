@@ -108,7 +108,9 @@
     "deleteAccount": "Supprimer le compte",
     "deleteWarning": "Cela supprime définitivement votre compte, votre profil et votre photo. Action irréversible.",
     "deleteConfirm": "Tapez {{username}} pour confirmer",
-    "deleteButton": "Supprimer mon compte"
+    "deleteButton": "Supprimer mon compte",
+    "deleteConfirmTitle": "Supprimer votre compte ? Cette action est irréversible.",
+    "deleteShort": "Supprimer"
   },
   "friends": {
     "title": "Amis",

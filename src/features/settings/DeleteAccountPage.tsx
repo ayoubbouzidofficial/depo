@@ -4,21 +4,17 @@ import { useTranslation } from 'react-i18next'
 import { TriangleAlert } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { Card } from '../../components/ui/Card'
-import { Input } from '../../components/ui/Input'
 import { Button } from '../../components/ui/Button'
 import { PageHeader } from '../../components/ui/PageHeader'
+import { ConfirmDialog } from '../../components/ui/Sheet'
 import { FormError } from '../auth/AuthLayout'
-import { useMyProfile } from '../profile/api'
 
 export function DeleteAccountPage() {
   const { t } = useTranslation()
-  const { data: profile } = useMyProfile()
   const qc = useQueryClient()
-  const [typed, setTyped] = useState('')
+  const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string>()
-
-  const confirmed = !!profile && typed.trim().toLowerCase() === profile.username
 
   async function onDelete() {
     setLoading(true)
@@ -42,24 +38,23 @@ export function DeleteAccountPage() {
           <TriangleAlert size={20} className="shrink-0" />
           <p>{t('settings.deleteWarning')}</p>
         </div>
-        <FormError message={error} />
-        <Input
-          label={t('settings.deleteConfirm', { username: profile?.username ?? '' })}
-          dir="ltr"
-          autoCapitalize="none"
-          autoCorrect="off"
-          value={typed}
-          onChange={(e) => setTyped(e.target.value)}
-        />
-        <Button
-          onClick={onDelete}
-          disabled={!confirmed}
-          loading={loading}
-          className="w-full bg-danger! text-white! hover:brightness-110"
-        >
+        <Button onClick={() => setOpen(true)} className="w-full bg-danger! text-white! hover:brightness-110">
           {t('settings.deleteButton')}
         </Button>
       </Card>
+      <ConfirmDialog
+        open={open}
+        danger
+        title={t('settings.deleteConfirmTitle')}
+        confirmLabel={t('settings.deleteShort')}
+        loading={loading}
+        error={<FormError message={error} />}
+        onConfirm={onDelete}
+        onCancel={() => {
+          setOpen(false)
+          setError(undefined)
+        }}
+      />
     </div>
   )
 }

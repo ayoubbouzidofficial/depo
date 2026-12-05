@@ -108,7 +108,9 @@
     "deleteAccount": "حذف الحساب",
     "deleteWarning": "سيؤدي هذا إلى حذف حسابك وملفك الشخصي وصورتك نهائيًا. لا يمكن التراجع عن ذلك.",
     "deleteConfirm": "اكتب {{username}} للتأكيد",
-    "deleteButton": "حذف حسابي"
+    "deleteButton": "حذف حسابي",
+    "deleteConfirmTitle": "حذف حسابك؟ لا يمكن التراجع عن ذلك.",
+    "deleteShort": "حذف"
   },
   "friends": {
     "title": "الأصدقاء",

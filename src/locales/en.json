@@ -108,7 +108,9 @@
     "deleteAccount": "Delete account",
     "deleteWarning": "This permanently deletes your account, profile and photo. This cannot be undone.",
     "deleteConfirm": "Type {{username}} to confirm",
-    "deleteButton": "Delete my account"
+    "deleteButton": "Delete my account",
+    "deleteConfirmTitle": "Delete your account? This can't be undone.",
+    "deleteShort": "Delete"
   },
   "friends": {
     "title": "Friends",

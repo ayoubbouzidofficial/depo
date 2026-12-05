@@ -108,7 +108,9 @@
     "deleteAccount": "Elimina account",
     "deleteWarning": "Questo elimina per sempre il tuo account, il profilo e la foto. Non si può annullare.",
     "deleteConfirm": "Scrivi {{username}} per confermare",
-    "deleteButton": "Elimina il mio account"
+    "deleteButton": "Elimina il mio account",
+    "deleteConfirmTitle": "Eliminare il tuo account? Non si può annullare.",
+    "deleteShort": "Elimina"
   },
   "friends": {
     "title": "Amici",
